@@ -1,0 +1,17 @@
+<svg width="980" height="620" viewBox="0 0 980 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="620" fill="#fff"/>
+  <rect y="0" width="980" height="48" fill="#fff"/>
+  <text x="28" y="32" fill="#202124" font-family="Arial" font-size="18" font-weight="700">Analytics</text>
+  <text x="150" y="32" fill="#444" font-family="Arial" font-size="18">Posts</text>
+  <text x="250" y="32" fill="#008761" font-family="Arial" font-size="18" font-weight="700">Audience</text>
+  <line x1="250" y1="45" x2="328" y2="45" stroke="#008761" stroke-width="4"/>
+  <rect x="28" y="86" width="924" height="486" rx="8" fill="#fff" stroke="#ddd"/>
+  <text x="58" y="138" fill="#202124" font-family="Arial" font-size="28" font-weight="700">2,793</text>
+  <text x="58" y="166" fill="#686868" font-family="Arial" font-size="17">Total followers</text>
+  <text x="58" y="194" fill="#008761" font-family="Arial" font-size="16" font-weight="700">▲ 20% vs. prior 30 days</text>
+  <text x="58" y="244" fill="#202124" font-family="Arial" font-size="26" font-weight="700">New followers</text>
+  <rect x="58" y="262" width="136" height="38" rx="19" fill="#008761"/><text x="85" y="287" fill="#fff" font-family="Arial" font-size="16" font-weight="700">April 1 - 30</text>
+  <rect x="208" y="262" width="88" height="38" rx="19" fill="#008761"/><text x="238" y="287" fill="#fff" font-family="Arial" font-size="16" font-weight="700">Daily</text>
+  <g stroke="#999" stroke-width="2"><line x1="86" y1="350" x2="900" y2="350"/><line x1="86" y1="410" x2="900" y2="410"/><line x1="86" y1="470" x2="900" y2="470"/><line x1="86" y1="530" x2="900" y2="530"/></g>
+  <path d="M86 522 L130 516 L168 500 L214 528 L252 512 L282 506 L318 348 L354 454 L394 482 L430 528 L476 522 L518 394 L552 466 L598 500 L646 498 L684 516 L724 490 L764 528 L802 506 L842 464 L876 506 L910 444" stroke="#5a9dfc" stroke-width="4" fill="none"/>
+</svg>

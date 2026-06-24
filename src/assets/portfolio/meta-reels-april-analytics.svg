@@ -1,0 +1,18 @@
+<svg width="760" height="300" viewBox="0 0 760 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="760" height="300" rx="8" fill="#F4F6FA"/>
+  <text x="16" y="27" fill="#111827" font-family="Arial" font-size="12" font-weight="800">All views</text>
+  <text x="80" y="27" fill="#1479FF" font-family="Arial" font-size="12" font-weight="800">Reels</text>
+  <text x="125" y="27" fill="#111827" font-family="Arial" font-size="12" font-weight="700">Posts</text>
+  <text x="172" y="27" fill="#111827" font-family="Arial" font-size="12" font-weight="700">Stories</text>
+  <rect x="622" y="13" width="120" height="25" rx="6" fill="#E8EBF0"/>
+  <text x="635" y="30" fill="#111827" font-family="Arial" font-size="11" font-weight="800">Custom: Apr 1 - Apr 30</text>
+  <rect x="14" y="55" width="392" height="56" rx="6" fill="#FFFFFF" stroke="#1479FF" stroke-width="2"/>
+  <rect x="422" y="55" width="323" height="56" rx="6" fill="#FFFFFF" stroke="#E6E8EE"/>
+  <text x="32" y="82" fill="#111827" font-family="Arial" font-size="17" font-weight="800">15,278</text><text x="94" y="82" fill="#18A957" font-family="Arial" font-size="13" font-weight="800">+26%</text>
+  <text x="32" y="99" fill="#4B5563" font-family="Arial" font-size="11" font-weight="700">Total views from previous 28 days</text>
+  <text x="443" y="82" fill="#111827" font-family="Arial" font-size="17" font-weight="800">1d 11h</text><text x="497" y="82" fill="#18A957" font-family="Arial" font-size="13" font-weight="800">+2%</text>
+  <text x="443" y="99" fill="#4B5563" font-family="Arial" font-size="11" font-weight="700">Watch time</text>
+  <g stroke="#DDE2EA" stroke-width="1"><line x1="35" y1="150" x2="720" y2="150"/><line x1="35" y1="190" x2="720" y2="190"/><line x1="35" y1="230" x2="720" y2="230"/></g>
+  <path d="M45 206 L72 224 L100 220 L128 136 L154 226 L184 206 L218 202 L252 194 L282 170 L314 178 L344 150 L372 230 L402 102 L432 218 L466 196 L500 168 L530 198 L560 136 L590 210 L620 214 L650 202 L680 164 L708 216 L736 232" stroke="#2E86FF" stroke-width="2.2" fill="none"/>
+  <path d="M45 206 L72 224 L100 220 L128 136 L154 226 L184 206 L218 202 L252 194 L282 170 L314 178 L344 150 L372 230 L402 102 L432 218 L466 196 L500 168 L530 198 L560 136 L590 210 L620 214 L650 202 L680 164 L708 216 L736 232 L736 250 L45 250Z" fill="#2E86FF" opacity="0.12"/>
+</svg>

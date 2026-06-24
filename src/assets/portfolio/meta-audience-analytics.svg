@@ -1,0 +1,19 @@
+<svg width="760" height="300" viewBox="0 0 760 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="760" height="300" rx="8" fill="#F4F6FA"/>
+  <text x="14" y="26" fill="#111827" font-family="Arial" font-size="15" font-weight="800">Audience overview</text>
+  <rect x="612" y="13" width="132" height="25" rx="6" fill="#E8EBF0"/>
+  <text x="626" y="30" fill="#111827" font-family="Arial" font-size="11" font-weight="800">Custom: Mar 1 - Mar 31</text>
+  <rect x="14" y="48" width="732" height="238" rx="7" fill="#FFFFFF"/>
+  <text x="28" y="74" fill="#111827" font-family="Arial" font-size="16" font-weight="800">3,085 Total followers</text>
+  <text x="28" y="92" fill="#18A957" font-family="Arial" font-size="12" font-weight="800">+2.4%</text>
+  <text x="66" y="92" fill="#4B5563" font-family="Arial" font-size="12" font-weight="700">from previous 31 days</text>
+  <g stroke="#E3E7EE" stroke-width="1"><line x1="38" y1="130" x2="710" y2="130"/><line x1="38" y1="164" x2="710" y2="164"/><line x1="38" y1="198" x2="710" y2="198"/></g>
+  <path d="M38 210 L95 208 L150 207 L202 203 L260 203 L318 201 L365 193 L398 170 L430 166 L456 154 L492 134 L520 130 L548 128 L575 123 L610 112 L646 110 L675 113 L710 105" stroke="#2E86FF" stroke-width="2.4" fill="none"/>
+  <path d="M38 210 L95 208 L150 207 L202 203 L260 203 L318 201 L365 193 L398 170 L430 166 L456 154 L492 134 L520 130 L548 128 L575 123 L610 112 L646 110 L675 113 L710 105 L710 230 L38 230Z" fill="#2E86FF" opacity="0.12"/>
+  <rect x="14" y="232" width="355" height="54" fill="#F7F8FB"/>
+  <rect x="380" y="232" width="355" height="54" fill="#F7F8FB"/>
+  <text x="42" y="257" fill="#111827" font-family="Arial" font-size="19" font-weight="800">70</text>
+  <text x="42" y="276" fill="#4B5563" font-family="Arial" font-size="12" font-weight="800">Net follows</text>
+  <text x="410" y="257" fill="#111827" font-family="Arial" font-size="19" font-weight="800">4</text>
+  <text x="410" y="276" fill="#4B5563" font-family="Arial" font-size="12" font-weight="800">Unfollows</text>
+</svg>

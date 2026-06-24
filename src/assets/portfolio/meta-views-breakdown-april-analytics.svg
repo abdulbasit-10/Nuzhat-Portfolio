@@ -1,0 +1,17 @@
+<svg width="760" height="300" viewBox="0 0 760 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="760" height="300" fill="#F4F6FA"/>
+  <rect x="6" y="8" width="370" height="284" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <rect x="386" y="8" width="368" height="284" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="22" y="34" fill="#111827" font-family="Arial" font-size="15" font-weight="800">Views by content type</text>
+  <circle cx="24" cy="66" r="4" fill="#1479FF"/><text x="34" y="70" fill="#4B5563" font-family="Arial" font-size="11">Followers</text>
+  <circle cx="94" cy="66" r="4" fill="#72B7FF"/><text x="104" y="70" fill="#4B5563" font-family="Arial" font-size="11">Non-followers</text>
+  <text x="22" y="104" fill="#111827" font-family="Arial" font-size="12" font-weight="800">Reel</text><rect x="22" y="114" width="290" height="7" fill="#1479FF"/><text x="326" y="107" fill="#111827" font-family="Arial" font-size="12" font-weight="800">68.4%</text>
+  <text x="22" y="149" fill="#111827" font-family="Arial" font-size="12" font-weight="800">Photo</text><rect x="22" y="159" width="94" height="7" fill="#1479FF"/><text x="326" y="152" fill="#111827" font-family="Arial" font-size="12" font-weight="800">20.8%</text>
+  <text x="22" y="194" fill="#111827" font-family="Arial" font-size="12" font-weight="800">Multi photo</text><rect x="22" y="204" width="38" height="7" fill="#1479FF"/><text x="326" y="197" fill="#111827" font-family="Arial" font-size="12" font-weight="800">8.3%</text>
+  <text x="22" y="239" fill="#111827" font-family="Arial" font-size="12" font-weight="800">Other</text><rect x="22" y="249" width="8" height="7" fill="#1479FF"/><text x="326" y="242" fill="#111827" font-family="Arial" font-size="12" font-weight="800">1.8%</text>
+  <text x="402" y="34" fill="#111827" font-family="Arial" font-size="15" font-weight="800">Views by followers vs. non-followers</text>
+  <circle cx="570" cy="150" r="43" stroke="#1479FF" stroke-width="10"/>
+  <path d="M570 107A43 43 0 0 1 598 118" stroke="#72B7FF" stroke-width="10"/>
+  <text x="530" y="226" fill="#111827" font-family="Arial" font-size="14" font-weight="800">62.9%</text><text x="568" y="226" fill="#4B5563" font-family="Arial" font-size="11">Followers</text>
+  <text x="610" y="226" fill="#111827" font-family="Arial" font-size="14" font-weight="800">37.1%</text><text x="648" y="226" fill="#4B5563" font-family="Arial" font-size="11">Non-followers</text>
+</svg>

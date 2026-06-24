@@ -1,0 +1,18 @@
+<svg width="980" height="620" viewBox="0 0 980 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="620" fill="#fff"/>
+  <text x="34" y="58" fill="#202124" font-family="Arial, sans-serif" font-size="28" font-weight="700">Social engagement</text>
+  <circle cx="278" cy="47" r="10" fill="#4b4b4b"/><text x="274" y="52" fill="#fff" font-family="Arial" font-size="13" font-weight="700">?</text>
+  <g font-family="Arial, sans-serif" font-size="18">
+    <text x="34" y="128" fill="#686868">Reactions</text><text x="910" y="128" fill="#202124" text-anchor="end" font-weight="700">574</text>
+    <line x1="34" y1="158" x2="946" y2="158" stroke="#e3e3e3"/>
+    <text x="34" y="208" fill="#686868">Comments</text><text x="910" y="208" fill="#202124" text-anchor="end" font-weight="700">327</text>
+    <line x1="34" y1="238" x2="946" y2="238" stroke="#e3e3e3"/>
+    <text x="34" y="288" fill="#686868">Reposts</text><text x="910" y="288" fill="#202124" text-anchor="end" font-weight="700">5</text>
+    <line x1="34" y1="318" x2="946" y2="318" stroke="#e3e3e3"/>
+    <text x="34" y="368" fill="#686868">Saves</text><text x="910" y="368" fill="#202124" text-anchor="end" font-weight="700">1</text>
+    <line x1="34" y1="398" x2="946" y2="398" stroke="#e3e3e3"/>
+    <text x="34" y="448" fill="#686868">Sends on LinkedIn</text><text x="910" y="448" fill="#202124" text-anchor="end" font-weight="700">4</text>
+  </g>
+  <rect x="34" y="514" width="912" height="74" rx="12" fill="#f7f6f3" stroke="#e5e5e5"/>
+  <text x="62" y="558" fill="#202124" font-family="Arial" font-size="24" font-weight="700">April engagement mix: 574 reactions, 327 comments, 5 reposts</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg width="980" height="620" viewBox="0 0 980 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="620" fill="#f7f6f3"/>
+  <rect y="0" width="980" height="48" fill="#fff"/>
+  <text x="28" y="32" fill="#202124" font-family="Arial" font-size="18" font-weight="700">Analytics</text>
+  <text x="150" y="32" fill="#008761" font-family="Arial" font-size="18" font-weight="700">Posts</text>
+  <text x="250" y="32" fill="#444" font-family="Arial" font-size="18">Audience</text>
+  <line x1="150" y1="45" x2="196" y2="45" stroke="#008761" stroke-width="4"/>
+  <rect x="22" y="76" width="936" height="74" rx="8" fill="#fff" stroke="#ddd"/>
+  <rect x="48" y="94" width="136" height="38" rx="19" fill="#008761"/><text x="75" y="119" fill="#fff" font-family="Arial" font-size="16" font-weight="700">April 1 - 30</text>
+  <rect x="196" y="94" width="128" height="38" rx="19" fill="#008761"/><text x="224" y="119" fill="#fff" font-family="Arial" font-size="16" font-weight="700">Impressions</text>
+  <rect x="22" y="168" width="936" height="420" rx="8" fill="#fff" stroke="#ddd"/>
+  <text x="52" y="218" fill="#202124" font-family="Arial" font-size="22" font-weight="700">Content performance</text>
+  <text x="52" y="278" fill="#202124" font-family="Arial" font-size="28" font-weight="700">12,915</text>
+  <text x="52" y="304" fill="#686868" font-family="Arial" font-size="15">Impressions</text>
+  <text x="52" y="330" fill="#008761" font-family="Arial" font-size="15" font-weight="700">▲ 41.2% vs. prior 30 days</text>
+  <g stroke="#999" stroke-width="2">
+    <line x1="84" y1="376" x2="900" y2="376"/><line x1="84" y1="446" x2="900" y2="446"/><line x1="84" y1="516" x2="900" y2="516"/>
+  </g>
+  <path d="M86 536 C132 510 168 498 214 494 C278 486 314 474 362 458 C420 444 466 448 520 426 C578 402 626 398 680 382 C724 362 770 354 816 330 C850 316 872 306 902 300" stroke="#5a9dfc" stroke-width="4" fill="none"/>
+  <g fill="#686868" font-family="Arial" font-size="14"><text x="94" y="560">Apr 1</text><text x="238" y="560">Apr 6</text><text x="386" y="560">Apr 11</text><text x="536" y="560">Apr 16</text><text x="686" y="560">Apr 21</text><text x="830" y="560">Apr 26</text></g>
+</svg>

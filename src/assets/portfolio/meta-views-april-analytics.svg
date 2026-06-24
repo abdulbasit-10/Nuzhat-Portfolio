@@ -1,0 +1,22 @@
+<svg width="760" height="300" viewBox="0 0 760 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="760" height="300" rx="8" fill="#F4F6FA"/>
+  <text x="16" y="27" fill="#1479FF" font-family="Arial" font-size="12" font-weight="800">All views</text>
+  <text x="80" y="27" fill="#111827" font-family="Arial" font-size="12" font-weight="700">Reels</text>
+  <text x="125" y="27" fill="#111827" font-family="Arial" font-size="12" font-weight="700">Posts</text>
+  <text x="172" y="27" fill="#111827" font-family="Arial" font-size="12" font-weight="700">Stories</text>
+  <rect x="622" y="13" width="120" height="25" rx="6" fill="#E8EBF0"/>
+  <text x="635" y="30" fill="#111827" font-family="Arial" font-size="11" font-weight="800">Custom: Apr 1 - Apr 30</text>
+  <rect x="14" y="55" width="178" height="56" rx="6" fill="#FFFFFF" stroke="#1479FF" stroke-width="2"/>
+  <rect x="205" y="55" width="178" height="56" rx="6" fill="#FFFFFF" stroke="#E6E8EE"/>
+  <rect x="396" y="55" width="178" height="56" rx="6" fill="#FFFFFF" stroke="#E6E8EE"/>
+  <rect x="587" y="55" width="158" height="56" rx="6" fill="#FFFFFF" stroke="#E6E8EE"/>
+  <text x="26" y="82" fill="#111827" font-family="Arial" font-size="17" font-weight="800">22,389</text><text x="86" y="82" fill="#18A957" font-family="Arial" font-size="13" font-weight="800">+21%</text><text x="26" y="99" fill="#4B5563" font-family="Arial" font-size="11" font-weight="700">Views</text>
+  <text x="222" y="82" fill="#111827" font-family="Arial" font-size="17" font-weight="800">6,096</text><text x="270" y="82" fill="#18A957" font-family="Arial" font-size="13" font-weight="800">+12%</text><text x="222" y="99" fill="#4B5563" font-family="Arial" font-size="11" font-weight="700">3-second views</text>
+  <text x="414" y="82" fill="#111827" font-family="Arial" font-size="17" font-weight="800">146</text><text x="449" y="82" fill="#E22B2B" font-family="Arial" font-size="13" font-weight="800">-17%</text><text x="414" y="99" fill="#4B5563" font-family="Arial" font-size="11" font-weight="700">1-minute views</text>
+  <text x="604" y="82" fill="#111827" font-family="Arial" font-size="17" font-weight="800">1d 13h</text><text x="660" y="82" fill="#18A957" font-family="Arial" font-size="13" font-weight="800">+4%</text><text x="604" y="99" fill="#4B5563" font-family="Arial" font-size="11" font-weight="700">Watch time</text>
+  <g stroke="#DDE2EA" stroke-width="1"><line x1="35" y1="150" x2="710" y2="150"/><line x1="35" y1="190" x2="710" y2="190"/><line x1="35" y1="230" x2="710" y2="230"/></g>
+  <path d="M45 156 L64 236 L98 236 L124 154 L150 224 L180 204 L210 205 L245 150 L280 182 L315 164 L350 164 L382 170 L412 206 L442 120 L470 190 L498 164 L526 124 L552 194 L578 164 L605 136 L632 182 L662 146 L692 128 L718 164" stroke="#2E86FF" stroke-width="2.2" fill="none"/>
+  <path d="M45 190 L64 198 L98 236 L124 230 L150 220 L180 205 L210 204 L245 184 L280 178 L315 152 L350 166 L382 160 L412 176 L442 164 L470 126 L498 180 L526 144 L552 178 L578 152 L605 132 L632 168 L662 220 L692 138 L718 176" stroke="#0B4EA2" stroke-width="1.7" fill="none"/>
+  <text x="34" y="276" fill="#4B5563" font-family="Arial" font-size="11">Apr 1</text>
+  <text x="690" y="276" fill="#4B5563" font-family="Arial" font-size="11">Apr 30</text>
+</svg>

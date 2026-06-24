@@ -1,0 +1,20 @@
+<svg width="980" height="620" viewBox="0 0 980 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="620" fill="#fff"/>
+  <text x="34" y="58" fill="#202124" font-family="Arial, sans-serif" font-size="28" font-weight="700">Top demographics of followers</text>
+  <circle cx="432" cy="47" r="10" fill="#4b4b4b"/><text x="428" y="52" fill="#fff" font-family="Arial" font-size="13" font-weight="700">?</text>
+  <rect x="34" y="102" width="912" height="88" rx="10" fill="#fff" stroke="#ececec"/>
+  <rect x="34" y="102" width="425" height="88" rx="10" fill="#fdebe6"/>
+  <text x="68" y="142" fill="#202124" font-family="Arial" font-size="28">Senior</text>
+  <text x="68" y="168" fill="#202124" font-family="Arial" font-size="15">With this experience level</text>
+  <text x="910" y="154" fill="#202124" font-family="Arial" font-size="24" text-anchor="end">44%</text>
+  <rect x="34" y="230" width="912" height="88" rx="10" fill="#fff" stroke="#ececec"/>
+  <rect x="34" y="230" width="365" height="88" rx="10" fill="#fde7f7"/>
+  <text x="68" y="270" fill="#202124" font-family="Arial" font-size="28">Hospitals and Health Care</text>
+  <text x="68" y="296" fill="#202124" font-family="Arial" font-size="15">In this industry</text>
+  <text x="910" y="282" fill="#202124" font-family="Arial" font-size="24" text-anchor="end">38%</text>
+  <rect x="34" y="358" width="912" height="88" rx="10" fill="#fff" stroke="#ececec"/>
+  <rect x="34" y="358" width="192" height="88" rx="10" fill="#f3eaff"/>
+  <text x="68" y="398" fill="#202124" font-family="Arial" font-size="28">10,001+ employees</text>
+  <text x="68" y="424" fill="#202124" font-family="Arial" font-size="15">At companies of this size</text>
+  <text x="910" y="410" fill="#202124" font-family="Arial" font-size="24" text-anchor="end">20%</text>
+</svg>

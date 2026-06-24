@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #e040fb;        /* Purple CTA buttons */
+  --color-secondary: #7c3aed;      /* Darker purple hover/gradient */
+  --color-background: #0d0720;     /* Deep dark navy-black background */
+  --color-surface: #1e1b3a;        /* Card/section dark purple surface */
+  --color-text-primary: #e8e0ff;   /* Off-white headings */
+  --color-text-secondary: #9d8ec0; /* Muted blue-grey body text */
+  --color-accent: #a855f7;         /* Light lavender accent */
+}
+
+html {
+  background: var(--color-background);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+.icon-theme {
+  background: rgba(168, 85, 247, 0.16) !important;
+  border: 1px solid rgba(168, 85, 247, 0.38) !important;
+  border-radius: 12px !important;
+  color: #c084fc !important;
+  box-shadow: none !important;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.icon-theme svg {
+  color: currentColor;
+  stroke: currentColor;
+}
+
+.icon-theme:hover,
+.service-card:hover .icon-theme,
+.card-hover:hover .icon-theme,
+.strength-hover:hover .icon-theme,
+.contact-card:hover .icon-theme,
+.portfolio-card:hover .icon-theme,
+.icon-hover-group:hover .icon-theme {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(112, 163, 243, 0.38), transparent 34%),
+    linear-gradient(145deg, #3157ff 0%, #7c3aed 46%, #e040fb 100%) !important;
+  border-color: rgba(224, 64, 251, 0.7) !important;
+  border-radius: 12px !important;
+  color: #f8f5ff !important;
+  box-shadow: none !important;
+}

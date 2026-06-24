@@ -1,0 +1,15 @@
+<svg width="760" height="300" viewBox="0 0 760 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="760" height="300" rx="8" fill="#F4F6FA"/>
+  <text x="14" y="26" fill="#111827" font-family="Arial" font-size="15" font-weight="800">Engagement overview</text>
+  <rect x="612" y="13" width="132" height="25" rx="6" fill="#E8EBF0"/>
+  <text x="626" y="30" fill="#111827" font-family="Arial" font-size="11" font-weight="800">Custom: Apr 1 - Apr 30</text>
+  <rect x="14" y="48" width="732" height="238" rx="7" fill="#FFFFFF"/>
+  <text x="28" y="74" fill="#111827" font-family="Arial" font-size="16" font-weight="800">2,431 Engagement</text>
+  <text x="28" y="92" fill="#18A957" font-family="Arial" font-size="12" font-weight="800">+95.9%</text><text x="80" y="92" fill="#4B5563" font-family="Arial" font-size="12" font-weight="700">from previous 30 days</text>
+  <g stroke="#E3E7EE" stroke-width="1"><line x1="38" y1="120" x2="710" y2="120"/><line x1="38" y1="152" x2="710" y2="152"/><line x1="38" y1="184" x2="710" y2="184"/><line x1="38" y1="216" x2="710" y2="216"/></g>
+  <path d="M42 226 L90 222 L115 188 L140 222 L190 220 L230 210 L270 218 L315 216 L365 212 L395 190 L420 216 L445 198 L470 216 L520 210 L570 208 L594 82 L620 212 L660 216 L695 188 L720 208" stroke="#2E86FF" stroke-width="2.2" fill="none"/>
+  <rect x="14" y="236" width="240" height="50" fill="#F7F8FB"/><rect x="260" y="236" width="240" height="50" fill="#F7F8FB"/><rect x="506" y="236" width="240" height="50" fill="#F7F8FB"/>
+  <text x="44" y="258" fill="#111827" font-family="Arial" font-size="19" font-weight="800">763</text><text x="44" y="278" fill="#4B5563" font-family="Arial" font-size="12" font-weight="800">Reactions</text>
+  <text x="290" y="258" fill="#111827" font-family="Arial" font-size="19" font-weight="800">248</text><text x="290" y="278" fill="#4B5563" font-family="Arial" font-size="12" font-weight="800">Comments</text>
+  <text x="536" y="258" fill="#111827" font-family="Arial" font-size="19" font-weight="800">7</text><text x="536" y="278" fill="#4B5563" font-family="Arial" font-size="12" font-weight="800">Shares</text>
+</svg>

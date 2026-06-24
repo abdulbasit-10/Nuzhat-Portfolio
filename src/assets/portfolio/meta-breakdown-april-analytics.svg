@@ -1,0 +1,21 @@
+<svg width="760" height="300" viewBox="0 0 760 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="760" height="300" fill="#F4F6FA"/>
+  <rect x="10" y="10" width="238" height="280" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <rect x="261" y="10" width="238" height="280" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <rect x="512" y="10" width="238" height="280" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="28" y="35" fill="#111827" font-family="Arial" font-size="14" font-weight="800">By content type</text>
+  <circle cx="30" cy="66" r="4" fill="#1479FF"/><text x="40" y="70" fill="#4B5563" font-family="Arial" font-size="11">Followers</text>
+  <circle cx="98" cy="66" r="4" fill="#72B7FF"/><text x="108" y="70" fill="#4B5563" font-family="Arial" font-size="11">Non-followers</text>
+  <text x="28" y="100" fill="#111827" font-family="Arial" font-size="12" font-weight="800">Reel</text><rect x="28" y="110" width="180" height="7" fill="#1479FF"/><rect x="208" y="110" width="22" height="7" fill="#72B7FF"/><text x="205" y="102" fill="#111827" font-family="Arial" font-size="12" font-weight="800">72.9%</text>
+  <text x="28" y="145" fill="#111827" font-family="Arial" font-size="12" font-weight="800">Photo</text><rect x="28" y="155" width="48" height="7" fill="#1479FF"/><text x="205" y="147" fill="#111827" font-family="Arial" font-size="12" font-weight="800">18.1%</text>
+  <text x="28" y="190" fill="#111827" font-family="Arial" font-size="12" font-weight="800">Other</text><rect x="28" y="200" width="17" height="7" fill="#1479FF"/><text x="205" y="192" fill="#111827" font-family="Arial" font-size="12" font-weight="800">6%</text>
+  <text x="28" y="235" fill="#111827" font-family="Arial" font-size="12" font-weight="800">Live</text><rect x="28" y="245" width="7" height="7" fill="#1479FF"/><text x="205" y="237" fill="#111827" font-family="Arial" font-size="12" font-weight="800">1.9%</text>
+  <text x="279" y="35" fill="#111827" font-family="Arial" font-size="14" font-weight="800">By interaction type</text>
+  <circle cx="380" cy="150" r="43" stroke="#1479FF" stroke-width="10"/><path d="M380 107A43 43 0 0 1 410 120" stroke="#72B7FF" stroke-width="10"/>
+  <text x="315" y="225" fill="#111827" font-family="Arial" font-size="14" font-weight="800">75%</text><text x="340" y="225" fill="#4B5563" font-family="Arial" font-size="11">Reactions</text>
+  <text x="390" y="225" fill="#111827" font-family="Arial" font-size="14" font-weight="800">24.4%</text><text x="428" y="225" fill="#4B5563" font-family="Arial" font-size="11">Comments</text>
+  <text x="530" y="35" fill="#111827" font-family="Arial" font-size="14" font-weight="800">By followers vs non-followers</text>
+  <circle cx="625" cy="150" r="43" stroke="#1479FF" stroke-width="10"/><path d="M625 107A43 43 0 0 1 660 124" stroke="#72B7FF" stroke-width="10"/>
+  <text x="590" y="225" fill="#111827" font-family="Arial" font-size="14" font-weight="800">58.3%</text><text x="628" y="225" fill="#4B5563" font-family="Arial" font-size="11">Followers</text>
+  <text x="668" y="225" fill="#111827" font-family="Arial" font-size="14" font-weight="800">41.7%</text><text x="705" y="225" fill="#4B5563" font-family="Arial" font-size="11">Non-followers</text>
+</svg>

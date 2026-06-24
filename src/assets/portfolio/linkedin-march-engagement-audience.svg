@@ -1,0 +1,25 @@
+<svg width="980" height="620" viewBox="0 0 980 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="620" fill="#f7f6f3"/>
+  <rect x="0.5" y="0.5" width="979" height="619" rx="10" stroke="#d8d8d8"/>
+  <text x="34" y="58" fill="#202124" font-family="Arial, sans-serif" font-size="28" font-weight="700">Social engagement</text>
+  <circle cx="278" cy="47" r="10" fill="#4b4b4b"/><text x="274" y="52" fill="#fff" font-family="Arial" font-size="13" font-weight="700">?</text>
+  <g font-family="Arial, sans-serif" font-size="18">
+    <text x="34" y="128" fill="#686868">Reactions</text><text x="910" y="128" fill="#202124" text-anchor="end" font-weight="700">292</text>
+    <line x1="34" y1="158" x2="946" y2="158" stroke="#e3e3e3"/>
+    <text x="34" y="208" fill="#686868">Comments</text><text x="910" y="208" fill="#202124" text-anchor="end" font-weight="700">41</text>
+    <line x1="34" y1="238" x2="946" y2="238" stroke="#e3e3e3"/>
+    <text x="34" y="288" fill="#686868">Reposts</text><text x="910" y="288" fill="#202124" text-anchor="end" font-weight="700">3</text>
+    <line x1="34" y1="318" x2="946" y2="318" stroke="#e3e3e3"/>
+    <text x="34" y="368" fill="#686868">Saves</text><text x="910" y="368" fill="#202124" text-anchor="end" font-weight="700">0</text>
+    <line x1="34" y1="398" x2="946" y2="398" stroke="#e3e3e3"/>
+    <text x="34" y="448" fill="#686868">Sends on LinkedIn</text><text x="910" y="448" fill="#202124" text-anchor="end" font-weight="700">7</text>
+  </g>
+  <rect x="0" y="488" width="980" height="132" fill="#f1f0ec"/>
+  <text x="34" y="538" fill="#202124" font-family="Arial, sans-serif" font-size="20" font-weight="700">Analytics</text>
+  <text x="146" y="538" fill="#4f4f4f" font-family="Arial, sans-serif" font-size="18">Posts</text>
+  <text x="236" y="538" fill="#008761" font-family="Arial, sans-serif" font-size="18" font-weight="700">Audience</text>
+  <line x1="236" y1="554" x2="318" y2="554" stroke="#008761" stroke-width="4"/>
+  <text x="34" y="588" fill="#202124" font-family="Arial, sans-serif" font-size="26" font-weight="700">2,793</text>
+  <text x="112" y="588" fill="#444" font-family="Arial, sans-serif" font-size="16">Total followers</text>
+  <text x="34" y="612" fill="#008761" font-family="Arial, sans-serif" font-size="15" font-weight="700">▲ 38.7%</text>
+</svg>

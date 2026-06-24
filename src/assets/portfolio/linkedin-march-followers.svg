@@ -1,0 +1,18 @@
+<svg width="980" height="620" viewBox="0 0 980 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="980" height="620" fill="#fff"/>
+  <text x="34" y="58" fill="#202124" font-family="Arial, sans-serif" font-size="28" font-weight="700">New followers</text>
+  <rect x="34" y="82" width="144" height="38" rx="19" fill="#008761"/><text x="58" y="107" fill="#fff" font-family="Arial" font-size="17" font-weight="700">March 1 - 31</text>
+  <rect x="190" y="82" width="132" height="38" rx="19" fill="#008761"/><text x="218" y="107" fill="#fff" font-family="Arial" font-size="17" font-weight="700">Cumulative</text>
+  <g stroke="#a7a7a7" stroke-width="2">
+    <line x1="70" y1="180" x2="900" y2="180"/><line x1="70" y1="250" x2="900" y2="250"/>
+    <line x1="70" y1="320" x2="900" y2="320"/><line x1="70" y1="390" x2="900" y2="390"/>
+    <line x1="70" y1="460" x2="900" y2="460"/>
+  </g>
+  <g fill="#686868" font-family="Arial" font-size="15">
+    <text x="48" y="185">1000</text><text x="58" y="255">750</text><text x="58" y="325">500</text><text x="58" y="395">250</text><text x="66" y="465">0</text>
+    <text x="114" y="508">Mar 1</text><text x="266" y="508">Mar 6</text><text x="420" y="508">Mar 11</text><text x="570" y="508">Mar 16</text><text x="724" y="508">Mar 21</text><text x="846" y="508">Mar 26</text>
+  </g>
+  <path d="M75 460 C115 458 125 454 154 446 C185 438 208 424 252 416 C276 412 300 412 318 398 C350 370 362 314 394 314 C420 314 412 190 472 180 C530 174 560 176 606 166 C690 160 742 160 804 154 C848 151 878 151 902 151" stroke="#5a9dfc" stroke-width="4" fill="none"/>
+  <rect x="34" y="535" width="912" height="1" fill="#e6e6e6"/>
+  <text x="34" y="580" fill="#202124" font-family="Arial" font-size="23" font-weight="700">March audience growth: 2,793 total followers</text>
+</svg>
