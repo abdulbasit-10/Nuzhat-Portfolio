@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ScaleCta from "../components/ScaleCta";
+import { Reveal } from "../components/MotionPrimitives";
 
 const contactCards = [
   { label: "Email", value: "ceo@nuzhatqureshi.com", icon: MailIcon },
@@ -104,9 +105,9 @@ export default function Contact() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff]">
+    <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff] pt-17">
       <style>{pageStyles}</style>
-      <section className="relative px-6 pb-20 pt-16">
+      <Reveal as="section" className="relative px-6 pb-20 pt-12">
         <Glow className="glow-float left-1/2 top-[-180px] h-[360px] w-[420px] -translate-x-1/2 bg-[#7c3aed]" />
         <Glow className="glow-float-reverse left-[-120px] top-16 h-[360px] w-[360px] bg-[#7c3aed]" />
         <Glow className="glow-float right-[-120px] bottom-0 h-[300px] w-[300px] bg-[#7c3aed]" />
@@ -240,7 +241,7 @@ export default function Contact() {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
       <ScaleCta />
     </main>
   );

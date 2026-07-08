@@ -18,6 +18,8 @@ import laibaImage from "../assets/testimonials/laiba.jpg";
 import hajraImage from "../assets/testimonials/hajra-bibi.jpg";
 import rajaFaizanImage from "../assets/testimonials/raja-faizan.jpg";
 import ScaleCta from "../components/ScaleCta";
+import { motion as Motion } from "framer-motion";
+import { MotionCard, Reveal } from "../components/MotionPrimitives";
 
 
 const globalStyles = `
@@ -52,9 +54,22 @@ const globalStyles = `
   .blob2 { animation: blobFloat2 12s ease-in-out infinite; }
   .blob3 { animation: blobFloat  14s ease-in-out infinite reverse; }
 
-  .card-hover { transition: border-color .3s; }
+  .card-hover {
+    box-shadow: 0 18px 55px rgba(13,7,32,.22);
+    transition: border-color .3s, background .3s, box-shadow .3s, transform .3s;
+  }
   .card-hover:hover {
-    border-color: rgba(168,85,247,.45) !important;
+    border-color: rgba(168,85,247,.58) !important;
+    background: linear-gradient(180deg, rgba(53,20,75,.94), rgba(70,15,76,.9)) !important;
+    box-shadow: 0 24px 70px rgba(124,58,237,.24);
+    transform: translateY(-6px);
+  }
+  .service-image {
+    transition: transform .8s cubic-bezier(.22,1,.36,1), filter .8s cubic-bezier(.22,1,.36,1);
+  }
+  .card-hover:hover .service-image {
+    transform: scale(1.06);
+    filter: saturate(1.08) contrast(1.03);
   }
 
   .btn-primary {
@@ -130,21 +145,29 @@ const Badge = ({ children }) => (
 );
 
 // ── Service Card ──
-const ServiceCard = ({ title, desc, image }) => (
-  <Link
-    to="/services"
-    className="card-hover overflow-hidden rounded-2xl p-3 backdrop-blur-sm"
-    style={{ background: "linear-gradient(180deg, rgba(30,27,58,.86), rgba(84,18,82,.62))", border: "1px solid rgba(124,58,237,.2)" }}
+const ServiceCard = ({ title, desc, image, path = "/services", index = 0 }) => (
+  <Motion.div
+    initial={{ opacity: 0, y: 34, scale: 0.92 }}
+    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+    viewport={{ once: true, amount: 0.4 }}
+    transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+    className="h-full"
   >
-    <div className="relative mb-4 aspect-[16/8.2] overflow-hidden rounded-xl bg-[#1e1b3a]">
-      {image && <img src={image} alt={title} className="h-full w-full object-cover" />}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0d0720]/25 via-transparent to-transparent" />
-    </div>
-    <div className="px-1 pb-2">
-      <h3 className="mb-2 text-sm font-semibold text-[#e8e0ff]">{title}</h3>
-      <p className="text-xs leading-relaxed" style={{ color: "#9d8ec0" }}>{desc}</p>
-    </div>
-  </Link>
+    <Link
+      to={path}
+      className="card-hover block h-full min-h-[292px] overflow-hidden rounded-2xl border border-[#7c3aed]/35 p-3"
+      style={{ background: "linear-gradient(180deg, rgba(35,18,61,.94), rgba(63,13,69,.88))" }}
+    >
+      <div className="relative aspect-[16/8.1] overflow-hidden rounded-xl bg-[#1e1b3a]">
+        {image && <img src={image} alt={title} className="service-image h-full w-full object-cover" />}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0720]/20 via-transparent to-transparent" />
+      </div>
+      <div className="px-1.5 pb-3 pt-5">
+        <h3 className="mb-3 text-sm font-black leading-tight text-[#f3ecff]">{title}</h3>
+        <p className="text-xs leading-6 text-[#b7a9da]">{desc}</p>
+      </div>
+    </Link>
+  </Motion.div>
 );
 
 // ── Why Card ──
@@ -241,8 +264,16 @@ function CheckIcon() {
 
 const TestimonialCard = ({ image, initials, name, role, quote, featured = false }) => (
   <article
-    className={`relative min-h-[178px] overflow-hidden rounded-2xl px-5 py-4 transition-all duration-500 ${featured ? "scale-100 opacity-100" : "scale-95 opacity-65"}`}
-    style={{ background: "rgba(76,54,116,.78)", border: "1px solid rgba(168,85,247,.36)", boxShadow: featured ? "0 18px 55px rgba(124,58,237,.24)" : "none" }}
+    className={`relative overflow-hidden rounded-2xl px-5 py-4 transition-all duration-500 md:origin-center ${
+      featured
+        ? "z-20 min-h-[205px] scale-100 opacity-100 md:scale-110 md:px-6 md:py-5"
+        : "z-10 min-h-[178px] scale-95 opacity-55 md:scale-90"
+    }`}
+    style={{
+      background: featured ? "rgba(83,58,130,.9)" : "rgba(76,54,116,.68)",
+      border: featured ? "1px solid rgba(168,85,247,.68)" : "1px solid rgba(168,85,247,.28)",
+      boxShadow: featured ? "0 24px 70px rgba(124,58,237,.34)" : "none",
+    }}
   >
     <span className="absolute right-4 top-1 text-[6.5rem] font-black leading-none text-[#e8e0ff]/12">”</span>
     <div className="relative z-10 mb-3 flex items-center gap-3">
@@ -404,7 +435,7 @@ export default function Home() {
           <div className="blob3 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 300, height: 300, background: "#7c3aed", filter: "blur(80px)", bottom: "60px", left: "30%" }} />
 
-          <div className="relative z-10 mx-auto max-w-5xl">
+          <div className="relative z-10 mx-auto max-w-5xl pt-5">
             <div className="mb-6 flex justify-center fade-up">
               <Badge>CEO &amp; Founder</Badge>
             </div>
@@ -456,7 +487,13 @@ export default function Home() {
             style={{ width: 400, height: 400, background: "#7c3aed", filter: "blur(100px)", bottom: 0, right: "-80px" }} />
 
           <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-            <div className="flex justify-center md:justify-start">
+            <Motion.div
+              initial={{ opacity: 0, x: -90 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="flex justify-center md:justify-start"
+            >
               <div
                 className="relative aspect-square w-full max-w-[390px] rounded-full p-1"
                 style={{ background: "linear-gradient(145deg, #3157ff 0%, #8b3bd1 48%, #e040fb 100%)" }}
@@ -465,9 +502,15 @@ export default function Home() {
                   <img src={founderImage} alt="Nuzhat Qureshi portrait" className="h-full w-full object-cover" />
                 </div>
               </div>
-            </div>
+            </Motion.div>
 
-            <div className="text-center md:text-left">
+            <Motion.div
+              initial={{ opacity: 0, x: 90 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="text-center md:text-left"
+            >
               <div className="mb-4"><Badge>About Me</Badge></div>
               <p className="mb-4 text-sm font-semibold text-[#e8e0ff]">
                 Building brands that perform, not just exist
@@ -485,7 +528,7 @@ export default function Home() {
               <div className="mt-8">
                 <Link to="/about" className="btn-ghost">Learn More About Me &rarr;</Link>
               </div>
-            </div>
+            </Motion.div>
           </div>
         </section>
 
@@ -495,7 +538,7 @@ export default function Home() {
             style={{ width: 450, height: 450, background: "#1e1b3a", filter: "blur(100px)", top: 0, left: "-120px" }} />
 
           <div className="relative z-10 mx-auto max-w-6xl">
-            <div className="text-center mb-14">
+            <Reveal className="text-center mb-14">
               <div className="flex justify-center mb-4"><Badge>What We Do</Badge></div>
               <h2 className="mb-3 text-2xl font-semibold text-[#e8e0ff] md:text-3xl">
                 Services that drive growth
@@ -503,10 +546,10 @@ export default function Home() {
               <p className="text-sm" style={{ color: "#9d8ec0" }}>
                 A complete content + performance stack from strategy to scale.
               </p>
-            </div>
+            </Reveal>
 
             <div className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((s) => <ServiceCard key={s.title} {...s} />)}
+              {services.map((s, index) => <ServiceCard key={s.title} {...s} index={index} />)}
             </div>
 
             <div className="flex justify-center">
@@ -518,16 +561,16 @@ export default function Home() {
         {/* ══════════ RESULTS ══════════ */}
         <section className="relative py-20 px-6" style={{ background: "#1e1b3a" }}>
           <div className="mx-auto max-w-6xl">
-            <div className="text-center mb-14">
+            <Reveal className="text-center mb-14">
               <div className="flex justify-center mb-4"><Badge>Case Studies</Badge></div>
               <h2 className="text-2xl font-semibold text-[#e8e0ff] md:text-3xl">
                 Real Results. <span className="text-[#e040fb]">Real Impact.</span>
               </h2>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {results.map((r) => (
-                <div key={r.label} className="stat-card flex min-h-[320px] flex-col items-center justify-center rounded-2xl px-8 py-10 text-center"
+                <MotionCard key={r.label} delay={results.indexOf(r) * 0.08} className="stat-card flex min-h-[320px] flex-col items-center justify-center rounded-2xl px-8 py-10 text-center"
                   style={{ background: "rgba(255,255,255,.04)", border: "1px solid rgba(124,58,237,.15)" }}>
                   <div
                     className="mb-8 flex h-36 w-36 items-center justify-center rounded-full md:h-40 md:w-40"
@@ -543,7 +586,7 @@ export default function Home() {
                   <p className="max-w-[190px] text-xl font-semibold uppercase leading-[1.05] tracking-wide text-[#7c8cff] md:text-2xl">
                     {r.label}
                   </p>
-                </div>
+                </MotionCard>
               ))}
             </div>
             <div className="flex justify-center mt-10">
@@ -558,14 +601,14 @@ export default function Home() {
             style={{ width: 400, height: 400, background: "#7c3aed", filter: "blur(90px)", bottom: 80, right: "-80px" }} />
 
           <div className="relative z-10 mx-auto max-w-6xl">
-            <div className="mb-12 text-center">
+            <Reveal className="mb-12 text-center">
               <div className="mb-4 flex justify-center"><Badge>Authority</Badge></div>
               <h2 className="text-2xl font-semibold text-[#e8e0ff] md:text-3xl">Why choose me</h2>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-6">
               {whyItems.map((w, index) => (
-                <div key={w.text} className={`why-item relative pt-6 lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}>
+                <MotionCard key={w.text} delay={index * 0.06} className={`why-item relative pt-6 lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}>
                   <div
                     className="why-icon absolute left-1/2 top-0 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center"
                   >
@@ -579,7 +622,7 @@ export default function Home() {
                       {w.text}
                     </p>
                   </div>
-                </div>
+                </MotionCard>
               ))}
             </div>
           </div>
@@ -590,7 +633,7 @@ export default function Home() {
             style={{ width: 380, height: 380, background: "#a855f7", filter: "blur(90px)", top: "-80px", right: "-120px" }} />
 
           <div className="relative z-10 mx-auto max-w-6xl">
-            <div className="relative mb-14 text-center">
+            <Reveal className="relative mb-14 text-center">
               <h2 className="mx-auto max-w-xl text-3xl font-medium leading-tight text-[#e8e0ff] md:text-4xl">
                 Testimonials That<br />
                 Speak to <span className="text-[#7c3aed]">My Results</span>
@@ -598,10 +641,10 @@ export default function Home() {
               <p className="mx-auto mt-4 max-w-xl text-sm" style={{ color: "#9d8ec0" }}>
                 A few words from brands and founders who have worked through the strategy with me.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="mx-auto max-w-6xl overflow-hidden">
-              <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-3">
+            <div className="mx-auto max-w-6xl overflow-visible py-5">
+              <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-3 md:gap-7">
                 {visibleTestimonials.map((testimonial, index) => (
                   <div key={`${testimonial.name}-${testimonialIndex}-${index}`} className={index === 1 ? "" : "hidden md:block"}>
                     <TestimonialCard {...testimonial} featured={index === 1} />

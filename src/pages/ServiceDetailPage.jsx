@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import projectImageOne from "../assets/portfolio/gallery-website-growth.jpg";
 import projectImageTwo from "../assets/portfolio/gallery-brand-sprint.jpg";
 import projectImageThree from "../assets/portfolio/gallery-ad-creative-meta.jpg";
+import { Reveal } from "../components/MotionPrimitives";
 
 const fallbackImages = [projectImageOne, projectImageTwo, projectImageThree];
 
@@ -29,6 +31,23 @@ const serviceStyles = `
   .service-delay-5 { animation-delay: 0.48s; }
   .service-glow { animation: serviceGlowFloat 10s ease-in-out infinite; }
   .service-glow-reverse { animation: serviceGlowFloatReverse 13s ease-in-out infinite; }
+  .detail-card {
+    transition: border-color .3s, box-shadow .3s, transform .3s;
+  }
+  .detail-card:hover {
+    border-color: rgba(168,85,247,.5) !important;
+    box-shadow: 0 22px 70px rgba(124,58,237,.2);
+    transform: translateY(-5px);
+  }
+  .tool-pill {
+    transition: border-color .25s, color .25s, background .25s, transform .25s;
+  }
+  .tool-pill:hover {
+    border-color: rgba(224,64,251,.75) !important;
+    background: rgba(168,85,247,.12);
+    color: #e8e0ff;
+    transform: translateY(-2px);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .service-fade,
@@ -52,7 +71,7 @@ export default function ServiceDetailPage({
   return (
     <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff]">
       <style>{serviceStyles}</style>
-      <section className="relative overflow-hidden bg-[#1e1b3a] px-6 pb-16 pt-10 text-center">
+      <Reveal as="section" className="relative overflow-hidden bg-[#1e1b3a] px-6 pb-16 pt-10 text-center">
 
         <div className="service-fade relative z-10 mx-auto mb-8 flex max-w-6xl items-center gap-2 text-left text-xs font-semibold">
           <Link to="/services" className="text-[#9d8ec0] transition-colors hover:text-[#e8e0ff]">
@@ -70,12 +89,12 @@ export default function ServiceDetailPage({
             {description}
           </p>
         </div>
-      </section>
+      </Reveal>
 
       <Section title="Key Features">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => (
-            <FeatureCard key={feature}>{feature}</FeatureCard>
+          {features.map((feature, index) => (
+            <FeatureCard key={feature} index={index}>{feature}</FeatureCard>
           ))}
         </div>
       </Section>
@@ -85,7 +104,7 @@ export default function ServiceDetailPage({
           {tools.map((tool) => (
             <span
               key={tool}
-              className="rounded-lg border border-[#7c3aed]/25 bg-[#1e1b3a]/70 px-5 py-3 text-sm font-semibold text-[#cdd5e0] shadow-[0_10px_30px_rgba(13,7,32,0.25)]"
+              className="tool-pill rounded-lg border border-[#7c3aed]/25 bg-[#1e1b3a]/70 px-5 py-3 text-sm font-semibold text-[#cdd5e0] shadow-[0_10px_30px_rgba(13,7,32,0.25)]"
             >
               {tool}
             </span>
@@ -96,10 +115,16 @@ export default function ServiceDetailPage({
       <Section title="Related Work">
         <div className="grid gap-6 md:grid-cols-3">
           {relatedProjects.map((project, index) => (
-            <article
+            <Motion.div
               key={project.title}
-              className="service-fade overflow-hidden rounded-2xl border border-[#7c3aed]/20 bg-[#1e1b3a]/80 shadow-[0_24px_70px_rgba(0,0,0,0.25)]"
-              style={{ animationDelay: `${0.08 * index + 0.22}s` }}
+              initial={{ opacity: 0, y: 34, scale: 0.92 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.28 }}
+              transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full"
+            >
+            <article
+              className="detail-card h-full overflow-hidden rounded-2xl border border-[#7c3aed]/20 bg-[#1e1b3a]/80 shadow-[0_24px_70px_rgba(0,0,0,0.25)]"
             >
               <div className="aspect-[16/10] overflow-hidden bg-[#0d0720]">
                 <img
@@ -123,6 +148,7 @@ export default function ServiceDetailPage({
                 </div>
               </div>
             </article>
+            </Motion.div>
           ))}
         </div>
         <div className="mt-10 text-center">
@@ -137,10 +163,17 @@ export default function ServiceDetailPage({
 
       <Section title="Benefits You'll Get" muted>
         <div className="grid gap-5 md:grid-cols-4">
-          {benefits.map((benefit) => (
-            <article
+          {benefits.map((benefit, index) => (
+            <Motion.div
               key={benefit.title}
-              className="service-fade rounded-2xl border border-[#7c3aed]/20 bg-[#0d0720]/70 p-7 text-center shadow-[0_20px_60px_rgba(0,0,0,0.2)]"
+              initial={{ opacity: 0, y: 34, scale: 0.92 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full"
+            >
+            <article
+              className="detail-card h-full rounded-2xl border border-[#7c3aed]/20 bg-[#0d0720]/70 p-7 text-center shadow-[0_20px_60px_rgba(0,0,0,0.2)]"
             >
               <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#a855f7]/30 bg-[#a855f7]/15 text-[#e040fb]">
                 {CheckIcon()}
@@ -148,6 +181,7 @@ export default function ServiceDetailPage({
               <h3 className="mb-3 text-base font-bold text-[#e8e0ff]">{benefit.title}</h3>
               <p className="text-sm leading-7 text-[#9d8ec0]">{benefit.description}</p>
             </article>
+            </Motion.div>
           ))}
         </div>
       </Section>
@@ -158,23 +192,31 @@ export default function ServiceDetailPage({
 
 function Section({ title, children, muted = false }) {
   return (
-    <section className={`px-6 py-20 ${muted ? "bg-[#1e1b3a]" : "bg-[#0d0720]"}`}>
+    <Reveal as="section" className={`px-6 py-20 ${muted ? "bg-[#1e1b3a]" : "bg-[#0d0720]"}`}>
       <div className="mx-auto max-w-6xl">
         <h2 className="service-fade mb-12 text-center text-3xl font-black text-[#e8e0ff] md:text-4xl">{title}</h2>
         {children}
       </div>
-    </section>
+    </Reveal>
   );
 }
 
-function FeatureCard({ children }) {
+function FeatureCard({ children, index = 0 }) {
   return (
-    <article className="service-fade flex min-h-24 items-center gap-4 rounded-2xl border border-[#7c3aed]/20 bg-[#1e1b3a]/80 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
+    <Motion.div
+      initial={{ opacity: 0, y: 34, scale: 0.92 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.68, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      className="h-full"
+    >
+    <article className="detail-card flex h-full min-h-24 items-center gap-4 rounded-2xl border border-[#7c3aed]/20 bg-[#1e1b3a]/80 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#a855f7]/30 bg-[#a855f7]/15 text-[#e040fb]">
         {CheckIcon()}
       </span>
       <p className="text-sm font-semibold leading-6 text-[#e8e0ff]">{children}</p>
     </article>
+    </Motion.div>
   );
 }
 

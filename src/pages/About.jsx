@@ -1,5 +1,7 @@
 import founderImage from "../assets/portfolio/founder-portrait.jpeg";
 import ScaleCta from "../components/ScaleCta";
+import { motion as Motion } from "framer-motion";
+import { Reveal } from "../components/MotionPrimitives";
 
 // ── Inline keyframe styles (Tailwind doesn't cover custom animations) ──
 const globalStyles = `
@@ -27,17 +29,21 @@ const globalStyles = `
   .playfair { font-family: 'Playfair Display', serif; }
 
   .card-hover {
-    transition: border-color 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
   }
   .card-hover:hover {
     border-color: rgba(232, 224, 255, 0.82) !important;
+    box-shadow: 0 22px 70px rgba(124, 58, 237, 0.22);
+    transform: translateY(-5px);
   }
 
   .strength-hover {
-    transition: border-color 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
   }
   .strength-hover:hover {
     border-color: rgba(232, 224, 255, 0.82) !important;
+    box-shadow: 0 18px 55px rgba(124, 58, 237, 0.2);
+    transform: translateY(-5px);
   }
 
   .about-icon {
@@ -94,9 +100,13 @@ const Badge = ({ children }) => (
 );
 
 // ── Info Card ──
-const InfoCard = ({ label, title, description, delay }) => (
-  <div
-    className={`card-hover fade-up ${delay} rounded-2xl p-7 backdrop-blur-md`}
+const InfoCard = ({ label, title, description, index = 0 }) => (
+  <Motion.div
+    initial={{ opacity: 0, x: index === 0 ? -70 : 70 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    viewport={{ once: true, amount: 0.35 }}
+    transition={{ duration: 0.82, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+    className="card-hover rounded-2xl p-7 backdrop-blur-md"
     style={{
       background: "rgba(255,255,255,0.04)",
       border: "1px solid rgba(124,58,237,0.15)",
@@ -117,12 +127,16 @@ const InfoCard = ({ label, title, description, delay }) => (
     <p className="text-sm leading-relaxed" style={{ color: "#9d8ec0" }}>
       {description}
     </p>
-  </div>
+  </Motion.div>
 );
 
 // ── Strength Item ──
-const StrengthItem = ({ label }) => (
-  <div
+const StrengthItem = ({ label, index = 0 }) => (
+  <Motion.div
+    initial={{ opacity: 0, y: 34, scale: 0.92 }}
+    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+    viewport={{ once: true, amount: 0.4 }}
+    transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
     className="strength-hover rounded-2xl flex flex-col items-center gap-3 py-6 px-4 backdrop-blur-md cursor-default"
     style={{
       background: "rgba(255,255,255,0.04)",
@@ -138,7 +152,7 @@ const StrengthItem = ({ label }) => (
     <span className="text-xs font-medium text-center leading-snug" style={{ color: "#9d8ec0" }}>
       {label}
     </span>
-  </div>
+  </Motion.div>
 );
 
 // ── Main Component ──
@@ -230,7 +244,7 @@ export default function AboutPage() {
         style={{ background: "#0d0720", color: "#e8e0ff" }}
       >
         {/* ════════════ ABOUT SECTION ════════════ */}
-        <section className="relative overflow-hidden">
+        <Reveal as="section" className="relative overflow-hidden">
           {/* Glow blobs */}
           <div
             className="blob-pulse pointer-events-none absolute -top-24 -left-32 rounded-full opacity-25"
@@ -256,7 +270,7 @@ export default function AboutPage() {
             {/* ── Photo + Story ── */}
             <div className="mb-20 grid grid-cols-1 items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
               {/* Photo */}
-              <div className="fade-up delay-1 flex justify-center md:justify-start">
+              <div className="fade-up delay-1 flex justify-center md:justify-start pt-10">
                 <div
                   className="relative aspect-square w-full max-w-[420px] rounded-full p-1"
                   style={{ background: "linear-gradient(145deg, #3157ff 0%, #8b3bd1 48%, #e040fb 100%)" }}
@@ -268,7 +282,7 @@ export default function AboutPage() {
               </div>
 
               {/* Story */}
-              <div className="fade-up delay-2 text-center md:text-left">
+              <div className="fade-up delay-2 text-center md:text-left pt-10">
                 <div className="mb-5">
                   <Badge>About Me</Badge>
                 </div>
@@ -296,21 +310,21 @@ export default function AboutPage() {
                 label="Mission"
                 title="Mission Statement"
                 description="To help brands grow through meaningful content, strategic thinking, and measurable performance."
-                delay="delay-3"
+                index={0}
               />
               <InfoCard
                 icon="👁️"
                 label="Vision"
                 title="My Vision"
                 description="To build impactful digital brands that lead their industries through content and innovation."
-                delay="delay-4"
+                index={1}
               />
             </div>
           </div>
-        </section>
+        </Reveal>
 
         {/* ════════════ STRENGTHS SECTION ════════════ */}
-        <section
+        <Reveal as="section"
           className="relative pt-16 pb-20"
           style={{ background: "linear-gradient(180deg, #0d0720 0%, #1e1b3a 100%)" }}
         >
@@ -340,14 +354,14 @@ export default function AboutPage() {
                 { icon: "📊", label: "Data Analysis" },
                 { icon: "📈", label: "Performance Marketing" },
                 { icon: "✍️", label: "Storytelling" },
-              ].map((s) => (
-                <StrengthItem key={s.label} {...s} />
+              ].map((s, index) => (
+                <StrengthItem key={s.label} {...s} index={index} />
               ))}
             </div>
 
             {/* ── CTA Banner ── */}
           </div>
-        </section>
+        </Reveal>
         <ScaleCta />
       </main>
     </>

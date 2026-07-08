@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import ScaleCta from "../components/ScaleCta";
+import { Reveal } from "../components/MotionPrimitives";
 
 const globalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
@@ -38,22 +40,26 @@ const globalStyles = `
   .blob3 { animation: blobFloat  11s ease-in-out infinite reverse; }
 
   .service-card {
-    transition: border-color .3s;
+    transition: border-color .3s, box-shadow .3s, transform .3s;
     cursor: pointer;
   }
   .service-card:hover {
     border-color: rgba(168,85,247,.5) !important;
+    box-shadow: 0 22px 70px rgba(124,58,237,.2);
+    transform: translateY(-5px);
   }
   .service-card:hover .learn-arrow {
     transform: none;
   }
 
   .process-card {
-    transition: border-color .3s, background .3s;
+    transition: border-color .3s, background .3s, box-shadow .3s, transform .3s;
   }
   .process-card:hover {
     border-color: rgba(168,85,247,.45) !important;
     background: rgba(168,85,247,.09) !important;
+    box-shadow: 0 18px 55px rgba(124,58,237,.18);
+    transform: translateY(-5px);
   }
 
   .btn-primary {
@@ -354,7 +360,7 @@ export default function Services() {
         style={{ background: "#0d0720", color: "#e8e0ff" }}
       >
         {/* ══════════ SERVICES SECTION ══════════ */}
-        <section className="relative overflow-hidden px-6 pb-20 pt-16">
+        <Reveal as="section" className="relative overflow-hidden px-6 pb-20 pt-16">
           {/* Blobs */}
           <div
             className="blob1 pointer-events-none absolute rounded-full opacity-25"
@@ -369,7 +375,7 @@ export default function Services() {
             style={{ width: 360, height: 360, background: "#7c3aed", filter: "blur(100px)", bottom: "60px", left: "40%" }}
           />
 
-          <div className="relative z-10 mx-auto max-w-7xl">
+          <div className="relative z-10 mx-auto max-w-7xl pt-14">
             {/* Header */}
             <div className="mx-auto mb-14 max-w-2xl text-center">
               <div className="flex justify-center mb-5 fade-up">
@@ -389,14 +395,20 @@ export default function Services() {
             {/* Services Grid */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               {services.map((svc, i) => (
-                <Link
+                <Motion.div
                   key={svc.title}
+                  initial={{ opacity: 0, y: 34, scale: 0.92 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.28 }}
+                  transition={{ duration: 0.68, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full"
+                >
+                <Link
                   to={svc.path}
-                  className="service-card flex min-h-[455px] flex-col rounded-2xl p-6 fade-up"
+                  className="service-card flex min-h-[455px] flex-col rounded-2xl p-6"
                   style={{
                     background: "rgba(255,255,255,.045)",
                     border: "1px solid rgba(168,85,247,.22)",
-                    animationDelay: `${0.05 * i + 0.3}s`,
                   }}
                 >
                   <div
@@ -448,13 +460,15 @@ export default function Services() {
                     </svg>
                   </span>
                 </Link>
+                </Motion.div>
               ))}
             </div>
           </div>
-        </section>
+        </Reveal>
 
         {/* ══════════ PROCESS SECTION ══════════ */}
-        <section
+        <Reveal
+          as="section"
           className="relative overflow-hidden px-6 pb-20 pt-16"
           style={{ background: "#1e1b3a" }}
         >
@@ -481,7 +495,14 @@ export default function Services() {
             {/* Process Steps */}
             <div className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
               {processSteps.map((step, i) => (
-                <div key={step.num} className="relative">
+                <Motion.div
+                  key={step.num}
+                  initial={{ opacity: 0, y: 34, scale: 0.92 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.68, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative"
+                >
                   <div
                     className="process-card flex min-h-[190px] flex-col rounded-2xl p-6"
                     style={{
@@ -515,13 +536,13 @@ export default function Services() {
                       &rarr;
                     </div>
                   )}
-                </div>
+                </Motion.div>
               ))}
             </div>
 
             {/* CTA Banner */}
           </div>
-        </section>
+        </Reveal>
         <ScaleCta />
       </main>
     </>

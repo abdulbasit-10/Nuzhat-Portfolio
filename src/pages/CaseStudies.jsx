@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion as Motion } from "framer-motion";
 import ScaleCta from "../components/ScaleCta";
 import instagramViewsAnalytics from "../assets/portfolio/instagram-views-analytics.svg";
 import instagramFollowersAnalytics from "../assets/portfolio/instagram-followers-analytics.svg";
@@ -67,9 +68,11 @@ const globalStyles = `
   .blob2 { animation: blobFloat2 13s ease-in-out infinite; }
   .blob3 { animation: blobFloat 11s ease-in-out infinite reverse; }
 
-  .case-card { transition: border-color .3s; }
+  .case-card { transition: border-color .3s, box-shadow .3s, transform .3s; }
   .case-card:hover {
     border-color: rgba(168,85,247,.55) !important;
+    box-shadow: 0 22px 70px rgba(124,58,237,.2);
+    transform: translateY(-5px);
   }
   .stat-pill { transition: border-color .25s, background .25s; }
   .stat-pill:hover {
@@ -127,8 +130,8 @@ function Badge({ children }) {
     <span
       className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-widest"
       style={{
-        background: "rgba(168,85,247,.18)",
-        border: "1px solid rgba(168,85,247,.45)",
+        background: "rgba(168,85,247,.10)",
+        border: "1px solid rgba(168,85,247,.35)",
         color: "#a855f7",
         letterSpacing: "0.12em",
       }}
@@ -301,12 +304,15 @@ function CaseCard({ study, index }) {
   };
 
   return (
-    <div
+    <Motion.article
+      initial={{ opacity: 0, y: 34, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.18, margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.58, delay: Math.min(index * 0.08, 0.26), ease: [0.22, 1, 0.36, 1] }}
       className="case-card relative overflow-hidden rounded-2xl"
       style={{
         background: "linear-gradient(135deg, rgba(30,27,58,.82), rgba(42,8,68,.72))",
         border: "1px solid rgba(124,58,237,.14)",
-        animationDelay: `${0.1 * index}s`,
       }}
     >
       <span className="absolute left-3 top-5 hidden text-xs font-semibold text-[#7c3aed]/45 md:block">
@@ -316,7 +322,7 @@ function CaseCard({ study, index }) {
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_280px]">
         <div className="flex flex-col justify-center px-6 py-8 md:pl-12 md:pr-8">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#a855f7]">
-            <span className="mr-3 text-[#7c3aed]">—</span>{category}
+            <span className="mr-3 text-[#7c3aed]">-</span>{category}
           </p>
           <h2 className="mb-5 text-2xl font-bold leading-tight text-[#e8e0ff] md:text-3xl">
             {title}
@@ -389,7 +395,7 @@ function CaseCard({ study, index }) {
           )}
         </div>
       </div>
-    </div>
+    </Motion.article>
   );
 }
 
@@ -424,7 +430,7 @@ export default function CaseStudies() {
             style={{ width: 320, height: 320, background: "#a855f7", filter: "blur(90px)", top: "40px", right: "-80px" }}
           />
 
-          <div className="relative z-10 mx-auto max-w-3xl text-center">
+          <div className="relative z-10 mx-auto max-w-3xl text-center pt-5">
             <div className="fade-up mb-5 flex justify-center">
               <Badge>Case Studies</Badge>
             </div>

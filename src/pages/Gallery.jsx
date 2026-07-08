@@ -13,7 +13,9 @@ import galleryThumbnailsBts from "../assets/portfolio/gallery-thumbnails-bts.jpg
 import galleryBlogSamples from "../assets/portfolio/gallery-blog-samples.jpg";
 import galleryWebsiteCopy from "../assets/portfolio/gallery-website-copy.jpg";
 import galleryLandingPages from "../assets/portfolio/gallery-landing-pages.jpg";
+import { motion as Motion } from "framer-motion";
 import ScaleCta from "../components/ScaleCta";
+import { Reveal } from "../components/MotionPrimitives";
 
 const sections = [
   {
@@ -93,18 +95,20 @@ const pageStyles = `
   .delay-5 { animation-delay: .4s; }
   .glow-float { animation: glowFloat 10s ease-in-out infinite; }
   .glow-float-reverse { animation: glowFloatReverse 13s ease-in-out infinite; }
-  .portfolio-card { transition: border-color .3s; }
+  .portfolio-card { transition: border-color .3s, box-shadow .3s, transform .3s; }
   .portfolio-card:hover {
     border-color: rgba(168,85,247,.55);
+    box-shadow: 0 22px 70px rgba(124,58,237,.2);
+    transform: translateY(-5px);
   }
   .portfolio-card:hover .visual-float { animation: tileFloat 1.8s ease-in-out infinite; }
 `;
 
 export default function Gallery() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff]">
+    <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff] pt-17 ">
       <style>{pageStyles}</style>
-      <section className="relative px-4 pb-20 pt-20 sm:px-6">
+      <Reveal as="section" className="relative px-4 pb-20 pt-12 sm:px-6">
         <div className="glow-float pointer-events-none absolute left-1/2 top-[-170px] h-[360px] w-[420px] -translate-x-1/2 rounded-full bg-[#7c3aed] opacity-25 blur-[95px]" />
         <div className="glow-float-reverse pointer-events-none absolute left-[-120px] top-16 h-[320px] w-[320px] rounded-full bg-[#7c3aed] opacity-20 blur-[90px]" />
         <div className="glow-float pointer-events-none absolute right-[-130px] bottom-10 h-[360px] w-[360px] rounded-full bg-[#7c3aed] opacity-20 blur-[90px]" />
@@ -122,7 +126,7 @@ export default function Gallery() {
 
           <div className="space-y-10">
             {sections.map((section, sectionIndex) => (
-              <section key={`${section.label}-${sectionIndex}`} className={`fade-up delay-${Math.min(sectionIndex + 1, 5)}`}>
+              <Reveal as="section" key={`${section.label}-${sectionIndex}`} delay={sectionIndex * 0.06} className={`fade-up delay-${Math.min(sectionIndex + 1, 5)}`}>
                 <div className="mb-5 flex items-start gap-4">
                   <div className="icon-theme mt-1 flex h-9 w-9 shrink-0 items-center justify-center">
                     <FolderIcon />
@@ -136,9 +140,16 @@ export default function Gallery() {
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                   {section.cards.map((card, cardIndex) => (
-                    <article
+                    <Motion.div
                       key={`${card.title}-${cardIndex}`}
-                      className={`portfolio-card fade-up overflow-hidden rounded-2xl border border-[#7c3aed]/40 bg-[#1e1b3a]/95 p-3 delay-${Math.min(cardIndex + 2, 5)}`}
+                      initial={{ opacity: 0, y: 34, scale: 0.92 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: true, amount: 0.28 }}
+                      transition={{ duration: 0.68, delay: cardIndex * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full"
+                    >
+                    <article
+                      className="portfolio-card h-full overflow-hidden rounded-2xl border border-[#7c3aed]/40 bg-[#1e1b3a]/95 p-3"
                     >
                       <VisualCard image={card.image} title={card.title} tone={card.tone} />
                       <div className="px-2 pb-2 pt-4">
@@ -146,13 +157,14 @@ export default function Gallery() {
                         <p className="mt-1 text-xs text-[#a855f7]">{card.meta}</p>
                       </div>
                     </article>
+                    </Motion.div>
                   ))}
                 </div>
-              </section>
+              </Reveal>
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
       <ScaleCta />
     </main>
   );
@@ -160,7 +172,8 @@ export default function Gallery() {
 
 function Badge({ children }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-[#a855f7]/35 bg-[#a855f7]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a855f7]">
+    <span className="inline-flex items-center gap-2 rounded-full border border-[#a855f7]/35 bg-[#a855f7]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a855f7]">
+      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#a855f7]" />
       {children}
     </span>
   );
