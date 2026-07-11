@@ -58,7 +58,6 @@ const serviceStyles = `
   }
 `;
 
-
 export default function ServiceDetailPage({
   title,
   accentTitle,
