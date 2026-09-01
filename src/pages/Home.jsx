@@ -20,7 +20,7 @@ import rajaFaizanImage from "../assets/testimonials/raja-faizan.jpg";
 import ScaleCta from "../components/ScaleCta";
 import { motion as Motion } from "framer-motion";
 import { MotionCard, Reveal } from "../components/MotionPrimitives";
-
+import basitImage from "../assets/testimonials/basit.jpg";
 
 const globalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
@@ -328,6 +328,13 @@ export default function Home() {
   ];
 
   const testimonials = [
+    {
+      initials: "AB",
+      image: basitImage,
+      name: "Abdul Basit",
+      role: "CEO, Encova Solutions",
+      quote: "Nuzhat is a highly professional and dependable content writer who consistently delivers quality work. She demonstrated excellent research skills, a strong understanding of the UK audience, and the ability to turn ideas into engaging, well-structured content. She was reliable with deadlines, receptive to feedback, and maintained a high standard throughout the project. I would confidently recommend Nuzhat to any business looking for a talented and committed content professional. It was a pleasure working with her.",
+    },
     {
       initials: "HA",
       image: huzaifaaImage,

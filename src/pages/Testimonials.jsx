@@ -8,14 +8,23 @@ import hadiaImage from "../assets/testimonials/hadia.jpg";
 import laibaImage from "../assets/testimonials/laiba.jpg";
 import hajraImage from "../assets/testimonials/hajra-bibi.jpg";
 import rajaFaizanImage from "../assets/testimonials/raja-faizan.jpg";
+import basitImage from "../assets/testimonials/basit.jpg";
 
 const testimonials = [
+  {
+    name: "Abdul Basit",
+    role: "CEO, Encova Solutions",
+    initials: "AB",
+    image: basitImage,
+    color: "#7c3aed",
+    review: "Nuzhat is a highly professional and dependable content writer who consistently delivers quality work. She demonstrated excellent research skills, a strong understanding of the UK audience, and the ability to turn ideas into engaging, well-structured content. She was reliable with deadlines, receptive to feedback, and maintained a high standard throughout the project. I would confidently recommend Nuzhat to any business looking for a talented and committed content professional. It was a pleasure working with her.",
+  },
   {
     name: "Tanzeel Ahmed",
     role: "Instructional Designer, Zones LLC",
     initials: "TA",
     image: tanzeelImage,
-    color: "#e040fb",
+    color: "#7c3aed",
     review: "I'm happy to recommend Nuzhat as a content writer. Their ability to craft engaging and informative content is truly impressive. Their attention to detail, creativity, and dedication to delivering high-quality work make them an invaluable asset to any team.",
   },
   {
@@ -31,7 +40,7 @@ const testimonials = [
     role: "Organic Marketing Expert, Gulf Digital",
     initials: "AR",
     image: aliRazaImage,
-    color: "#1e1b3a",
+    color: "#7c3aed",
     review: "I wholeheartedly recommend Nuzhat as a creative content writer and scriptwriter. Her ability to craft engaging blog articles, social posts, and website copy consistently exceeds expectations.",
   },
   {
@@ -39,7 +48,7 @@ const testimonials = [
     role: "Senior Video Editor, The Digital UK",
     initials: "NA",
     image: noumanAhmedImage,
-    color: "#1e1b3a",
+    color: "#7c3aed",
     review: "I strongly endorse Nuzhat Qureshi. Her dedication to storytelling, paired with her diligent work ethic, makes her an invaluable addition to any team or project.",
   },
   {
@@ -55,7 +64,7 @@ const testimonials = [
     role: "Content & Brand Collaborator",
     initials: "HB",
     image: hajraImage,
-    color: "#e040fb",
+    color: "#7c3aed",
     review: "Nuzhat brings clarity, consistency, and a strong sense of audience to every content brief. Her work makes brand communication sharper and more intentional.",
   },
   {
@@ -63,7 +72,7 @@ const testimonials = [
     role: "Digital Growth Collaborator",
     initials: "RFT",
     image: rajaFaizanImage,
-    color: "#e040fb",
+    color: "#7c3aed",
     review: "Working with Nuzhat has been smooth and professional. She understands content direction quickly, communicates clearly, and brings a strategy-first approach.",
   },
   {
@@ -71,7 +80,7 @@ const testimonials = [
     role: "CEO, Shehnoor Marketing Agency",
     initials: "SAI",
     image: shehnoorImage,
-    color: "#e040fb",
+    color: "#7c3aed",
     review: "Nuzhat consistently demonstrated exceptional expertise in her work and a strong commitment to delivering high-quality results. I highly recommend her for content and scriptwriting.",
   },
   {
@@ -79,7 +88,7 @@ const testimonials = [
     role: "Content Writer, Sunrise Solicitors",
     initials: "LH",
     image: laibaImage,
-    color: "#e040fb",
+    color: "#7c3aed",
     review: "Nuzhat's creativity, attention to detail, and ability to craft compelling narratives truly set her apart. Her storytelling skills result in engaging content that resonates.",
   },
   {
@@ -87,7 +96,7 @@ const testimonials = [
     role: "Co-Founder, VERAMOR FRAGRANCE",
     initials: "HA",
     image: huzaifaaImage,
-    color: "#e040fb",
+    color: "#7c3aed",
     review: "Very hardworking and responsible resource, she does on time what she commits. Very useful resource. Nuzhat Qureshi would be asset to any team or project requiring top-notch content creation",
   },
 ];
