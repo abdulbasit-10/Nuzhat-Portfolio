@@ -262,6 +262,49 @@ function CheckIcon() {
   );
 }
 
+function AnimatedStat({ value, label, delay = 0 }) {
+  const numericValue = Number.parseInt(value, 10) || 0;
+  const suffix = value.replace(/^-?\d+/, "");
+  const [displayValue, setDisplayValue] = useState(0);
+
+  useEffect(() => {
+    let rafId = null;
+    const startTime = performance.now();
+    const duration = 1800;
+
+    const tick = (timestamp) => {
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const nextValue = Math.round(numericValue * easedProgress);
+      setDisplayValue(nextValue);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const timeoutId = window.setTimeout(() => {
+      rafId = requestAnimationFrame(tick);
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [numericValue, delay]);
+
+  return (
+    <div className="stat-card flex h-full flex-col items-center justify-center gap-2 px-4 py-5 text-center md:px-6">
+      <span className="text-4xl font-black leading-none tracking-tight text-[#e8e0ff] md:text-[2.65rem]">
+        {displayValue}{suffix}
+      </span>
+      <span className="max-w-[220px] text-sm font-medium leading-snug text-[#e8e0ff]">
+        {label}
+      </span>
+    </div>
+  );
+}
+
 const TestimonialCard = ({ image, initials, name, role, quote, featured = false }) => (
   <article
     className={`relative overflow-hidden rounded-2xl px-5 py-4 transition-all duration-500 md:origin-center ${
@@ -307,9 +350,9 @@ const TestimonialCard = ({ image, initials, name, role, quote, featured = false 
 export default function Home() {
   const stats = [
     { value: "7+", label: "Years Experience" },
-    { value: "3.5x", label: "Brand Growth Delivered" },
-    { value: "1200+", label: "Scripts Created" },
-    { value: "80%", label: "Organic Traffic Growth" },
+    { value: "25+", label: "CEOs, Founders & Brands Worked With" },
+    { value: "3200+", label: "Scripts & Content Pieces Created" },
+    { value: "80%", label: "Organic Traffic Growth Achieved" },
   ];
 
   const services = [
@@ -442,7 +485,7 @@ export default function Home() {
           <div className="blob3 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 300, height: 300, background: "#7c3aed", filter: "blur(80px)", bottom: "60px", left: "30%" }} />
 
-          <div className="relative z-10 mx-auto max-w-5xl pt-5">
+          <div className="relative z-10 mx-auto max-w-5xl">
             <div className="mb-6 flex justify-center fade-up">
               <Badge>CEO &amp; Founder</Badge>
             </div>
@@ -452,11 +495,15 @@ export default function Home() {
             </h1>
 
             <p className="mb-8 text-base font-medium fade-up d2" style={{ color: "#e040fb" }}>
-              CEO &amp; Founder | Content &amp; Social Media Growth Agency
+              CEO &amp; Founder | Personal Branding | Content Strategy | Copywriting | Digital Marketing | Business Growth
             </p>
 
             <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed fade-up d3" style={{ color: "#9d8ec0" }}>
-              I help brands scale from visibility to revenue through strategic content, storytelling, and performance marketing.
+              I help CEOs, founders and ambitious brands turn what they know into content that builds authority, attracts opportunities and drives business growth.
+            </p>
+
+             <p className="mx-auto mb-6 max-w-2xl text-base leading-relaxed fade-up d3" style={{ color: "#e040fb" }}>
+              Trusted by 25+ CEOs, Founders & Brands
             </p>
 
             <div className="mb-16 flex flex-wrap justify-center gap-4 fade-up d4">
@@ -464,24 +511,19 @@ export default function Home() {
               <Link to="/contact" className="btn-ghost">Book a Consultation</Link>
             </div>
 
-            <p className="mb-6 text-xs fade-up d5" style={{ color: "#9d8ec0" }}>
+            {/* <p className="mb-6 text-xs fade-up d5" style={{ color: "#9d8ec0" }}>
               Trusted by brands, startups &amp; industry leaders across UAE &amp; Pakistan
-            </p>
+            </p> */}
 
-            <div
-              className="grid grid-cols-1 border-y border-[#7c3aed]/25 bg-[#1e1b3a]/45 py-4 fade-up d6 sm:grid-cols-2 md:grid-cols-4"
-            >
+            <div className="fade-up d6 grid grid-cols-1 overflow-hidden border-y border-[#7c3aed]/25 bg-[#1e1b3a]/45 sm:grid-cols-2 md:grid-cols-4">
               {stats.map((s, index) => (
                 <div
                   key={s.label}
-                  className={`flex items-center justify-center gap-2 px-5 py-2 ${
-                    index > 0 ? "md:border-l md:border-[#7c3aed]/35" : ""
-                  } ${
-                    index % 2 === 1 ? "sm:border-l sm:border-[#7c3aed]/35 md:border-l" : ""
-                  }`}
+                  className={`h-full border-[#7c3aed]/35 ${index > 0 ? "sm:border-l md:border-l" : ""} ${
+                    index % 2 === 1 ? "sm:border-l md:border-l" : ""
+                  } ${index > 0 ? "border-t sm:border-t-0" : ""}`}
                 >
-                  <CheckIcon />
-                  <span className="text-sm font-medium" style={{ color: "#e8e0ff" }}>{s.value} {s.label}</span>
+                  <AnimatedStat value={s.value} label={s.label} delay={index * 700} />
                 </div>
               ))}
             </div>
@@ -520,15 +562,15 @@ export default function Home() {
             >
               <div className="mb-4"><Badge>About Me</Badge></div>
               <p className="mb-4 text-sm font-semibold text-[#e8e0ff]">
-                Building brands that perform, not just exist
+                A JOURNEY FROM AUTHOR TO BRAND BUILDER
               </p>
               <h2 className="mb-5 text-4xl font-black leading-tight text-[#8b3bd1] md:text-5xl">
                 Hi, I&apos;m Nuzhat Qureshi
               </h2>
               {[
-                "A Content Strategist and CEO helping businesses transform their digital presence into growth engines.",
-                "From leading marketing teams to executing high-performing campaigns, I specialize in turning ideas into measurable success.",
-                "My approach combines creativity with analytics, ensuring every piece of content serves a purpose.",
+                "A Dubai-based Digital Content Marketer and Personal Brand Manager.",
+                "My journey started when I became a published author. More than 8 years ago, my first Urdu book was published. What began as a passion for writing soon opened a completely different world for me - content, brands, audiences, and eventually, marketing.",
+                "I started from Pakistan, but my work didn't stay there.",
               ].map((p, i) => (
                 <p key={i} className="mb-3 text-sm leading-relaxed" style={{ color: "#9d8ec0" }}>{p}</p>
               ))}

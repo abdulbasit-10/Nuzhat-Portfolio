@@ -289,12 +289,15 @@ export default function AboutPage() {
                 <p className="mb-5 text-sm font-medium text-[#e8e0ff]">My Story</p>
                 <h1 className="mb-5 text-4xl font-black leading-tight text-[#8b3bd1] md:text-5xl">
                   Hi, I&apos;m Nuzhat Qureshi
+
                 </h1>
                 {[
-                  "A Content Strategist and CEO helping businesses transform their digital presence into growth engines.",
+                  "A Dubai-based Digital Content Marketer and Personal Brand Manager. My journey started when I became a published author. More than 8 years ago, my first Urdu book was published. What began as a passion for writing soon opened a completely different world for me - content, brands, audiences, and eventually, marketing.",
                   "From leading marketing teams to executing high-performing campaigns, I specialize in turning ideas into measurable success.",
-                  "My journey started as a writer, but quickly evolved into leading teams, managing campaigns, and building complete marketing systems.",
-                  "Today, I focus on delivering growth, whether it's through content, ads, or brand positioning.",
+                  "I started from Pakistan, but my work didn't stay there.",
+                  "Over the years, I've had the opportunity to work with clients and agencies across the UAE, UK, Australia, Egypt and beyond. Writing for different audiences, understanding different markets, and learning how differently people respond to the same message.",
+                  "Today, after working with 25+ clients, founders and agencies, one lesson has stayed with me:",
+                  "Good content gets attention. And attention is accessible. Strategic content builds reputation. And reputation is premium. But I don't start with content. I start with an objective.",
                 ].map((para, i) => (
                   <p key={i} className="mb-4 text-sm leading-relaxed" style={{ color: "#9d8ec0" }}>
                     {para}

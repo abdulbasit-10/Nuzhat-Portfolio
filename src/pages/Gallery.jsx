@@ -23,9 +23,9 @@ const sections = [
     title: "Video & Scriptwriting",
     description: "High-performing scripts designed for engagement, retention, and conversions across TikTok, YouTube, and Reels.",
     cards: [
-      { title: "TikTok Script - Beauty Brand", meta: "Achieved 550k+ retention", image: galleryTikTokScript, tone: "from-[#0d0720] via-[#1e1b3a] to-[#0d0720]" },
-      { title: "YouTube Script - Coaching Series", meta: "Used in lead-gen campaign", image: galleryYouTubeScript, tone: "from-[#0d0720] via-[#1e1b3a] to-[#0d0720]" },
-      { title: "Reels Concept - GCC Launch", meta: "1.2M reach", image: galleryReelsConcept, tone: "from-[#e8e0ff] via-[#a855f7] to-[#7c3aed]" },
+      { title: "TikTok - SA Consultants", meta: "https://www.tiktok.com/@sa.consultants", image: galleryTikTokScript, tone: "from-[#0d0720] via-[#1e1b3a] to-[#0d0720]", href: "https://www.tiktok.com/@sa.consultants" },
+      { title: "YouTube Shorts - Makkaan Official", meta: "https://www.youtube.com/@makkaanofficial/shorts", image: galleryYouTubeScript, tone: "from-[#0d0720] via-[#1e1b3a] to-[#0d0720]", href: "https://www.youtube.com/@makkaanofficial/shorts" },
+      { title: "Instagram - Shehnoor Ahmed", meta: "https://www.instagram.com/shehnoorahmed/", image: galleryInstagramCarousel, tone: "from-[#e8e0ff] via-[#a855f7] to-[#7c3aed]", href: "https://www.instagram.com/shehnoorahmed/" },
     ],
   },
   {
@@ -33,39 +33,39 @@ const sections = [
     title: "Social Media Content",
     description: "Strategic social media content built to grow engagement and brand visibility.",
     cards: [
-      { title: "Instagram Carousel - Education", meta: "Content pillar system", image: galleryInstagramCarousel, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]" },
-      { title: "Captions Library - Coach", meta: "30-day content bank", image: galleryCaptionsLibrary, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#e040fb]" },
-      { title: "Ad Creative - Lifestyle", meta: "Paid campaign asset", image: galleryAdLifestyle, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#e040fb]" },
+      { title: "Instagram - Gloria Esoi Meme", meta: "https://www.instagram.com/gloriaesoimeme/", image: galleryInstagramCarousel, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]", href: "https://www.instagram.com/gloriaesoimeme/" },
+      { title: "LinkedIn - Nuzhat Rasheed", meta: "https://www.linkedin.com/in/nuzhat-rasheed967/", image: galleryCaptionsLibrary, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#e040fb]", href: "https://www.linkedin.com/in/nuzhat-rasheed967/" },
+      { title: "Instagram - Imaan Healthcare", meta: "https://www.instagram.com/imaanhealthcare/", image: galleryAdLifestyle, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#e040fb]", href: "https://www.instagram.com/imaanhealthcare/" },
     ],
   },
+  // {
+  //   label: "Content Type 03",
+  //   title: "Campaigns & Strategy Work",
+  //   description: "End-to-end campaign planning and execution focused on performance and ROI.",
+  //   cards: [
+  //     { title: "Podcast Media Production - Dr Gloria Esoimeme", meta: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts", image: galleryBrandSprint, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]", href: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts" },
+  //     { title: "Podcast Media Production - Shehnoor Ahmed", meta: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts", image: galleryWebsiteGrowth, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]", href: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts" },
+  //     { title: "Instagram - Gloria Esoi Meme", meta: "https://www.instagram.com/gloriaesoimeme/", image: galleryAdCreativeMeta, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]", href: "https://www.instagram.com/gloriaesoimeme/" },
+  //   ],
+  // },
   {
     label: "Content Type 03",
-    title: "Campaigns & Strategy Work",
-    description: "End-to-end campaign planning and execution focused on performance and ROI.",
-    cards: [
-      { title: "Brand Sprint Workshop", meta: "Messaging and offer clarity", image: galleryBrandSprint, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]" },
-      { title: "Website Growth Plan", meta: "SEO and conversion roadmap", image: galleryWebsiteGrowth, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]" },
-      { title: "Ad Creative Set - Meta", meta: "Testing matrix", image: galleryAdCreativeMeta, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]" },
-    ],
-  },
-  {
-    label: "Content Type 04",
     title: "Podcast & Media Projects",
     description: "Podcast production, hosting, and content distribution strategies.",
     cards: [
-      { title: "Podcast Clips", meta: "Short-form repurposing system", image: galleryPodcastClips, tone: "from-[#0d0720] via-[#1e1b3a] to-[#0d0720]" },
-      { title: "Guest Highlights", meta: "Authority-building snippets", image: galleryGuestHighlights, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]" },
-      { title: "Thumbnails & BTS", meta: "Media launch assets", image: galleryThumbnailsBts, tone: "from-[#e8e0ff] via-[#a855f7] to-[#7c3aed]" },
-    ],
-  },
+       { title: "Podcast Media Production - Dr Gloria Esoimeme", meta: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts", image: galleryBrandSprint, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]", href: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts" },
+       { title: "Podcast Media Production - Shehnoor Ahmed", meta: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts", image: galleryWebsiteGrowth, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]", href: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts" },
+       { title: "Instagram - Gloria Esoi Meme", meta: "https://www.instagram.com/gloriaesoimeme/", image: galleryAdCreativeMeta, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]", href: "https://www.instagram.com/gloriaesoimeme/" },
+     ],
+    },
   {
-    label: "Content Type 05",
+    label: "Content Type 04",
     title: "SEO & Website Content",
     description: "Search-optimized content designed to rank, attract, and convert.",
     cards: [
-      { title: "Blog Samples", meta: "Topic cluster content", image: galleryBlogSamples, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]" },
-      { title: "Website Copy", meta: "Conversion-first messaging", image: galleryWebsiteCopy, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]" },
-      { title: "Landing Pages & SEO Articles", meta: "Rank and convert assets", image: galleryLandingPages, tone: "from-[#0d0720] via-[#1e1b3a] to-[#0d0720]" },
+      { title: "Makkaan Blog", meta: "https://makkaan.com/blogs", image: galleryBlogSamples, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]", href: "https://makkaan.com/blogs" },
+      { title: "Shehnoor Ahmed Website", meta: "https://shehnoorahmed.com/", image: galleryWebsiteCopy, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]", href: "https://shehnoorahmed.com/" },
+      { title: "SA Consultants UAE", meta: "https://saconsultantsuae.com/", image: galleryLandingPages, tone: "from-[#0d0720] via-[#1e1b3a] to-[#0d0720]", href: "https://saconsultantsuae.com/" },
     ],
   },
 ];
@@ -106,7 +106,7 @@ const pageStyles = `
 
 export default function Gallery() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff] pt-17 ">
+    <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff] pt-5">
       <style>{pageStyles}</style>
       <Reveal as="section" className="relative px-4 pb-20 pt-12 sm:px-6">
         <div className="glow-float pointer-events-none absolute left-1/2 top-[-170px] h-[360px] w-[420px] -translate-x-1/2 rounded-full bg-[#7c3aed] opacity-25 blur-[95px]" />
@@ -139,26 +139,36 @@ export default function Gallery() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                  {section.cards.map((card, cardIndex) => (
-                    <Motion.div
-                      key={`${card.title}-${cardIndex}`}
-                      initial={{ opacity: 0, y: 34, scale: 0.92 }}
-                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                      viewport={{ once: true, amount: 0.28 }}
-                      transition={{ duration: 0.68, delay: cardIndex * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                      className="h-full"
-                    >
-                    <article
-                      className="portfolio-card h-full overflow-hidden rounded-2xl border border-[#7c3aed]/40 bg-[#1e1b3a]/95 p-3"
-                    >
-                      <VisualCard image={card.image} title={card.title} tone={card.tone} />
-                      <div className="px-2 pb-2 pt-4">
-                        <h3 className="text-sm font-semibold text-[#e8e0ff]">{card.title}</h3>
-                        <p className="mt-1 text-xs text-[#a855f7]">{card.meta}</p>
-                      </div>
-                    </article>
-                    </Motion.div>
-                  ))}
+                  {section.cards.map((card, cardIndex) => {
+                    const cardContent = (
+                      <article className="portfolio-card h-full overflow-hidden rounded-2xl border border-[#7c3aed]/40 bg-[#1e1b3a]/95 p-3">
+                        <VisualCard image={card.image} title={card.title} tone={card.tone} />
+                        <div className="px-2 pb-2 pt-4">
+                          <h3 className="text-sm font-semibold text-[#e8e0ff]">{card.title}</h3>
+                          <p className="mt-1 text-xs text-[#a855f7] break-all">{card.meta}</p>
+                        </div>
+                      </article>
+                    );
+
+                    return (
+                      <Motion.div
+                        key={`${card.title}-${cardIndex}`}
+                        initial={{ opacity: 0, y: 34, scale: 0.92 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, amount: 0.28 }}
+                        transition={{ duration: 0.68, delay: cardIndex * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                        className="h-full"
+                      >
+                        {card.href ? (
+                          <a href={card.href} target="_blank" rel="noreferrer" className="block h-full">
+                            {cardContent}
+                          </a>
+                        ) : (
+                          cardContent
+                        )}
+                      </Motion.div>
+                    );
+                  })}
                 </div>
               </Reveal>
             ))}
