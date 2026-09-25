@@ -75,9 +75,8 @@ const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/nuzhat-rasheed967/", icon: LinkedInIcon },
   { label: "Twitter", href: "https://x.com/Nuzhat_Qureshii", icon: TwitterIcon },
   { label: "Instagram", href: "https://www.instagram.com/nuzhat_qureshii?igsh=a2k1bDk3dGhycXlr", icon: InstagramIcon },
-  { label: "Facebook", href: "https://www.facebook.com/share/1Cc2wVqx8J/", icon: FacebookIcon },
-  { label: "YouTube", href: "https://www.youtube.com/@nuzhat_qureshii", icon: YouTubeIcon },
   { label: "TikTok", href: "https://www.tiktok.com/@nuzhat_qureshii?_r=1&_t=ZS-9310UsTL9bI", icon: TikTokIcon },
+  { label: "YouTube", href: "https://www.youtube.com/@nuzhat_qureshii", icon: YouTubeIcon },
 ];
 
 const emailAddress = "ceo@nuzhatqureshi.com";

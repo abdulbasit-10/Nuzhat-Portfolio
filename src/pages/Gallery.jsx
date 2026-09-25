@@ -34,8 +34,8 @@ const sections = [
     description: "Strategic social media content built to grow engagement and brand visibility.",
     cards: [
       { title: "Instagram - Gloria Esoi Meme", meta: "https://www.instagram.com/gloriaesoimeme/", image: galleryInstagramCarousel, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]", href: "https://www.instagram.com/gloriaesoimeme/" },
-      { title: "LinkedIn - Nuzhat Rasheed", meta: "https://www.linkedin.com/in/nuzhat-rasheed967/", image: galleryCaptionsLibrary, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#e040fb]", href: "https://www.linkedin.com/in/nuzhat-rasheed967/" },
-      { title: "Instagram - Imaan Healthcare", meta: "https://www.instagram.com/imaanhealthcare/", image: galleryAdLifestyle, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#e040fb]", href: "https://www.instagram.com/imaanhealthcare/" },
+      { title: "LinkedIn - Nuzhat Rasheed", meta: "https://www.linkedin.com/in/nuzhat-rasheed967/", image: galleryAdLifestyle, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#e040fb]", href: "https://www.linkedin.com/in/nuzhat-rasheed967/" },
+      { title: "Instagram - Imaan Healthcare", meta: "https://www.instagram.com/imaanhealthcare/", image: galleryInstagramCarousel, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#e040fb]", href: "https://www.instagram.com/imaanhealthcare/" },
     ],
   },
   // {
@@ -53,9 +53,9 @@ const sections = [
     title: "Podcast & Media Projects",
     description: "Podcast production, hosting, and content distribution strategies.",
     cards: [
-       { title: "Podcast Media Production - Dr Gloria Esoimeme", meta: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts", image: galleryBrandSprint, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]", href: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts" },
-       { title: "Podcast Media Production - Shehnoor Ahmed", meta: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts", image: galleryWebsiteGrowth, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]", href: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts" },
-       { title: "Instagram - Gloria Esoi Meme", meta: "https://www.instagram.com/gloriaesoimeme/", image: galleryAdCreativeMeta, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]", href: "https://www.instagram.com/gloriaesoimeme/" },
+       { title: "Podcast Media Production - Dr Gloria Esoimeme", meta: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts", image: galleryYouTubeScript, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]", href: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts" },
+       { title: "Podcast Media Production - Shehnoor Ahmed", meta: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts", image: galleryYouTubeScript, tone: "from-[#1e1b3a] via-[#7c3aed] to-[#a855f7]", href: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts" },
+       { title: "Instagram - Gloria Esoi Meme", meta: "https://www.instagram.com/gloriaesoimeme/", image: galleryInstagramCarousel, tone: "from-[#0d0720] via-[#7c3aed] to-[#a855f7]", href: "https://www.instagram.com/gloriaesoimeme/" },
      ],
     },
   {
