@@ -292,7 +292,7 @@ export default function AboutPage() {
 
                 </h1>
                 {[
-                  "A Dubai-based Digital Content Marketer and Personal Brand Manager. My journey started when I became a published author. More than 8 years ago, my first Urdu book was published. What began as a passion for writing soon opened a completely different world for me - content, brands, audiences, and eventually, marketing.",
+                  "A Dubai based Digital Content Marketer and Personal Brand Manager. My journey started when I became a published author. More than 8 years ago, my first Urdu book was published. What began as a passion for writing soon opened a completely different world for me - content, brands, audiences, and eventually, marketing.",
                   "From leading marketing teams to executing high-performing campaigns, I specialize in turning ideas into measurable success.",
                   "I started from Pakistan, but my work didn't stay there.",
                   "Over the years, I've had the opportunity to work with clients and agencies across the UAE, UK, Australia, Egypt and beyond. Writing for different audiences, understanding different markets, and learning how differently people respond to the same message.",
