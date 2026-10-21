@@ -16,8 +16,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="font-sans sticky top-0 left-0 z-50 w-full bg-[#1e1b3a]">
-      <header className="bg-[#1e1b3a] border-b border-[#7c3aed]/35 px-6 md:px-10 h-20 flex items-center justify-between gap-2">
+    <div className="font-sans  top-0 left-0 z-50 w-full">
+      <header className=" w-[85%] mx-auto px-6 md:px-10 h-20 flex items-center justify-evenly gap-2">
         
         {/* Logo */}
         <Link to="/" aria-label="Nuzhat Rasheed home" className="min-w-[130px] pl-3">
@@ -32,7 +32,7 @@ export default function Header() {
               to={link.path}
               className={({ isActive }) => `whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${
                 isActive
-                  ? "bg-gradient-to-r from-[#8b3bd1] to-[#e040fb] text-white"
+                  ? "btn from-[#8b3bd1] to-[#e040fb] text-white"
                   : "hover:text-white"
               }`}
             >
@@ -44,10 +44,9 @@ export default function Header() {
         <div className="hidden min-w-[130px] justify-end pr-3 md:flex">
           <Link
             to="/contact"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-transparent bg-[#cf3bea] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
+            className="inline-flex h-9 items-center justify-center rounded-full border border-transparent bg-gradient-to-r from-[#6C2BFFB2] to-[#FF2E9FCC] px-6 text-xs font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
           >
-            <WhatsAppIcon />
-            Whatsapp
+            Contact
           </Link>
         </div>
 
@@ -101,8 +100,7 @@ export default function Header() {
             onClick={() => setMenuOpen(false)}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-[#cf3bea] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
           >
-            <WhatsAppIcon />
-            Whatsapp
+            Contact
           </Link>
         </Motion.div>
       )}

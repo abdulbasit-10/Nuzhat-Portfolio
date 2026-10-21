@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import founderImage from "../assets/portfolio/founder-portrait.jpeg";
+import profileImage from "../assets/portfolio/profile.png";
 import galleryBrandSprint from "../assets/portfolio/gallery-brand-sprint.jpg";
 import gallerySocialMedia from "../assets/portfolio/gallery-instagram-carousel.jpg";
 import galleryAdCreative from "../assets/portfolio/gallery-ad-creative-meta.jpg";
@@ -73,36 +74,43 @@ const globalStyles = `
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, #e040fb, #7c3aed);
+    background: linear-gradient(107.82deg, rgba(82, 11, 248, 0.7) 33.92%, rgba(255, 46, 159, 0.8) 98.85%);
     color: #e8e0ff;
     border: 1px solid transparent;
-    border-radius: 100px;
-    padding: 13px 28px;
+    // border-radius: 120px;
+    padding: 10px 40px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     transition: border-color .25s;
   }
   .btn-primary:hover { border-color: rgba(232,224,255,.85); }
 
   .btn-ghost {
-    background: transparent;
-    color: #e8e0ff;
-    border: 1px solid rgba(124,58,237,.35);
-    border-radius: 100px;
-    padding: 12px 28px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: border-color .25s;
+     display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 40px;
+  border: 1px solid transparent !important;
+  border-radius: 100px !important;
+  overflow: hidden;
+  background:
+    linear-gradient(#151024, #151024) padding-box,
+    linear-gradient(
+      107.82deg,
+      rgba(82, 11, 248, 0.7) 33.92%,
+      rgba(255, 46, 159, 0.8) 98.85%
+    ) border-box;
+  color: #e8e0ff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .25s, background .25s;
   }
   .btn-ghost:hover { border-color: rgba(224,64,251,.75); }
 
@@ -145,7 +153,7 @@ const Badge = ({ children }) => (
 );
 
 // ── Service Card ──
-const ServiceCard = ({ title, desc, image, path = "/services", index = 0 }) => (
+const ServiceCard = ({ title, desc, path = "/services", index = 0 }) => (
   <Motion.div
     initial={{ opacity: 0, y: 34, scale: 0.92 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -155,20 +163,43 @@ const ServiceCard = ({ title, desc, image, path = "/services", index = 0 }) => (
   >
     <Link
       to={path}
-      className="card-hover block h-full min-h-[292px] overflow-hidden rounded-2xl border border-[#7c3aed]/35 p-3"
-      style={{ background: "linear-gradient(180deg, rgba(35,18,61,.94), rgba(63,13,69,.88))" }}
+      className="card-hover flex h-full min-h-[241px] flex-col items-center  overflow-hidden rounded-2xl border-0 px-8 py-4 text-center"
+      style={{ background: "linear-gradient(236.16deg, rgba(108, 43, 255, 0.45) 1.52%, rgba(255, 46, 159, 0.4) 98.48%)" }}
     >
-      <div className="relative aspect-[16/8.1] overflow-hidden rounded-xl bg-[#1e1b3a]">
-        {image && <img src={image} alt={title} className="service-image h-full w-full object-cover" />}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0720]/20 via-transparent to-transparent" />
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#00000059] text-[#f8f5ff]">
+        <ServiceIcon index={index} />
       </div>
-      <div className="px-1.5 pb-3 pt-5">
-        <h3 className="mb-3 text-sm font-black leading-tight text-[#f3ecff]">{title}</h3>
-        <p className="text-xs leading-6 text-[#b7a9da]">{desc}</p>
+      <div>
+        <h3 className="mt-4 mb-2 text-xs font-bold leading-[1.50] text-white sm:text-lg">{title}</h3>
+        <p className="text-[10px] mt-4 leading-4 text-[#d8c9e6] sm:text-sm">{desc}</p>
       </div>
     </Link>
   </Motion.div>
 );
+
+function ServiceIcon({ index }) {
+  const common = {
+    width: 20,
+    height: 20,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+  };
+
+  const paths = [
+    <><path d="m14 6 4 4" /><path d="m3 21 3.5-.8L18.5 8.2a2.8 2.8 0 0 0-4-4L2.5 16.2 2 20Z" /></>,
+    <><circle cx="6" cy="12" r="2" /><circle cx="18" cy="6" r="2" /><circle cx="18" cy="18" r="2" /><path d="m7.8 11 8.4-4M7.8 13l8.4 4" /></>,
+    <><path d="M7 4h10M12 4v16M7 20h10" /></>,
+    <><rect x="3" y="6" width="15" height="12" rx="2" /><path d="m18 10 3-2v8l-3-2" /></>,
+    <><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="3" /><path d="M12 5v2M12 17v2M5 12h2M17 12h2" /></>,
+    <><circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4 4" /></>,
+  ];  
+
+  return <svg {...common}>{paths[index % paths.length]}</svg>;
+}
 
 // ── Why Card ──
 function WhyIcon({ text }) {
@@ -261,6 +292,13 @@ function CheckIcon() {
     </svg>
   );
 }
+function ArrowIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 12H19M12 19L19 12L12 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</svg>
+  );
+}
 
 function AnimatedStat({ value, label, delay = 0 }) {
   const numericValue = Number.parseInt(value, 10) || 0;
@@ -294,11 +332,16 @@ function AnimatedStat({ value, label, delay = 0 }) {
   }, [numericValue, delay]);
 
   return (
-    <div className="stat-card flex h-full flex-col items-center justify-center gap-2 px-4 py-5 text-center md:px-6">
-      <span className="text-4xl font-black leading-none tracking-tight text-[#e8e0ff] md:text-[2.65rem]">
+    <div className="stat-card flex h-[133px] items-center justify-center gap-2 px-4 py-5 text-center md:px-6">
+      <span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 6L9 17L4 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#7B0043"/>
+</svg>  
+      </span>
+      <span className="text-lg font-black leading-none tracking-tight text-[#e8e0ff] md:text-xl">
         {displayValue}{suffix}
       </span>
-      <span className="max-w-[220px] text-sm font-medium leading-snug text-[#e8e0ff]">
+      <span className="max-w-[220px] text-lg font-semibold leading-snug text-[#e8e0ff]">
         {label}
       </span>
     </div>
@@ -309,12 +352,14 @@ const TestimonialCard = ({ image, initials, name, role, quote, featured = false 
   <article
     className={`relative overflow-hidden rounded-2xl px-5 py-4 transition-all duration-500 md:origin-center ${
       featured
-        ? "z-20 min-h-[205px] scale-100 opacity-100 md:scale-110 md:px-6 md:py-5"
-        : "z-10 min-h-[178px] scale-95 opacity-55 md:scale-90"
+        ? "z-20 min-h-[205px] scale-100 opacity-100 md:scale-105 md:px-6 md:py-5"
+        : "z-10 min-h-[178px] scale-95 opacity-70 md:scale-90"
     }`}
     style={{
-      background: featured ? "rgba(83,58,130,.9)" : "rgba(76,54,116,.68)",
-      border: featured ? "1px solid rgba(168,85,247,.68)" : "1px solid rgba(168,85,247,.28)",
+      background: featured
+        ? "linear-gradient(110deg, #8b1c9e 0%, #6b20c8 52%, #4721d0 100%)"
+        : "linear-gradient(110deg, rgba(139,28,158,.72) 0%, rgba(107,32,200,.72) 52%, rgba(71,33,208,.72) 100%)",
+      border: "0",
       boxShadow: featured ? "0 24px 70px rgba(124,58,237,.34)" : "none",
     }}
   >
@@ -349,25 +394,25 @@ const TestimonialCard = ({ image, initials, name, role, quote, featured = false 
 
 export default function Home() {
   const stats = [
-    { value: "7+", label: "Years Experience" },
-    { value: "25+", label: "CEOs, Founders & Brands Worked With" },
-    { value: "3200+", label: "Scripts & Content Pieces Created" },
-    { value: "80%", label: "Organic Traffic Growth Achieved" },
+    { value: "5+", label: "Years Experience" },
+    { value: "3.5x", label: "Brand Growth Delivered" },
+    { value: "900+", label: "Scripts Created" },
+    { value: "80%", label: "Organic Traffic Growth" },
   ];
 
   const services = [
-    { title: "Content Strategy", path: "/content-strategy", desc: "Data-driven content strategies aligned with your brand goals, audience, and platforms.", image: galleryBrandSprint },
-    { title: "Social Media Management", path: "/social-media-management", desc: "Complete management of your social presence from content planning to execution and engagement.", image: gallerySocialMedia },
-    { title: "Copywriting", path: "/copywriting", desc: "High-converting copy for websites, ads, landing pages, and social media that drives action.", image: galleryContentScripts },
-    { title: "Scriptwriting", path: "/scriptwriting", desc: "Engaging scripts for TikTok, YouTube, and ads designed to capture attention and increase retention.", image: galleryScriptwriting },
-    { title: "Paid Advertising", path: "/paid-advertising", desc: "Performance-focused campaigns on Meta, Google, and TikTok optimized for ROI and lead generation.", image: galleryAdCreative },
-    { title: "SEO Content", path: "/seo-content", desc: "Search-optimized content that improves visibility, rankings, and organic traffic.", image: gallerySeo },
+    { title: "Content Strategy & Brand Positioning", path: "/content-strategy", desc: "Data-driven content systems that align with your brand goals.", image: galleryBrandSprint },
+    { title: "Social Media Growth & Management", path: "/social-media-management", desc: "End-to-end social presence — planning, creation, engagement..", image: gallerySocialMedia },
+    { title: "Copywriting", path: "/copywriting", desc: "High-converting copy for websites, ads, landing and social media that drives action. ", image: galleryContentScripts },
+    { title: "SScript writing & Video Content ", path: "/scriptwriting", desc: "Scripts and concepts engineered for retention and conversion.", image: galleryScriptwriting },
+    { title: "Paid Advertising", path: "/paid-advertising", desc: "Meta, Google, and TikTok campaigns built for measurable ROI.", image: galleryAdCreative },
+    { title: "SEO Content", path: "/seo-content", desc: "Search-optimized content that ranks, attracts, and converts.", image: gallerySeo },
   ];
 
   const results = [
-    { value: "3.5x", label: "Strategic Insight Consulting" },
-    { value: "80%", label: "Organic Traffic Increase" },
-    { value: "60%", label: "Engagement Boost" },
+    { value: "3.5x", label: "Strategic Insight Consulting", description: "Improved data-driven decision making" },
+    { value: "80%", label: "Organic Traffic Increase" , description: "From 10k to 18k monthly visitors" },
+    { value: "60%", label: "Engagement Boost", description: "From 1.2k to 2.0k monthly interactions" },
   ];
 
   const testimonials = [
@@ -464,11 +509,21 @@ export default function Home() {
   }, [testimonials.length]);
 
   const whyItems = [
-    { text: "Data-driven strategies tailored with the brands" },
-    { text: "Proven track record across industries" },
-    { text: "Storytelling + performance marketing blend" },
-    { text: "Experience managing full creative teams" },
-    { text: "Focus on ROI, not vanity metrics" },
+    { text: "Data-driven strategies tailored with the brands" ,
+      description: "I leverage data and analytics to inform content strategies, ensuring that every piece of content is optimized for maximum impact and engagement."
+    },
+    { text: "Proven track record across industries" ,
+      description: "I have a history of delivering measurable results for clients across various industries, demonstrating my ability to adapt and succeed in different market landscapes."
+    },
+    { text: "Storytelling + performance marketing blend" ,
+      description: "I combine the art of storytelling with performance marketing techniques to create content that not only engages audiences but also drives conversions and business growth."
+    },
+    { text: "Experience managing full creative teams",
+      description: "I have experience leading and managing creative teams, ensuring that projects are executed efficiently and effectively while maintaining high-quality standards."
+     },
+    { text: "Focus on ROI, not vanity metrics" ,
+      description: "I prioritize return on investment (ROI) over vanity metrics, focusing on strategies and content that deliver tangible business results and growth."
+    },
   ];
 
   return (
@@ -477,65 +532,43 @@ export default function Home() {
       <main className="min-h-screen overflow-x-hidden" style={{ background: "#0d0720", color: "#e8e0ff" }}>
 
         {/* ══════════ HERO ══════════ */}
-        <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
-          <div className="blob1 pointer-events-none absolute rounded-full opacity-30"
-            style={{ width: 520, height: 520, background: "#1e1b3a", filter: "blur(100px)", top: "-120px", left: "-160px" }} />
-          <div className="blob2 pointer-events-none absolute rounded-full opacity-20"
-            style={{ width: 380, height: 380, background: "#a855f7", filter: "blur(90px)", top: "100px", right: "-100px" }} />
-          <div className="blob3 pointer-events-none absolute rounded-full opacity-20"
-            style={{ width: 300, height: 300, background: "#7c3aed", filter: "blur(80px)", bottom: "60px", left: "30%" }} />
-
-          <div className="relative z-10 mx-auto max-w-5xl">
-            <div className="mb-6 flex justify-center fade-up">
-              <Badge>CEO &amp; Founder</Badge>
-            </div>
-
-            <h1 className="mb-3 fade-up d1 text-5xl font-semibold leading-tight text-[#e8e0ff] md:text-7xl">
-              Nuzhat <span className="text-[#e040fb]">Qureshi</span>
-            </h1>
-
-            <p className="mb-8 text-base font-medium fade-up d2" style={{ color: "#e040fb" }}>
-              CEO &amp; Founder | Personal Branding | Content Strategy | Copywriting | Digital Marketing | Business Growth
-            </p>
-
-            <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed fade-up d3" style={{ color: "#9d8ec0" }}>
-              I help CEOs, founders and ambitious brands turn what they know into content that builds authority, attracts opportunities and drives business growth.
-            </p>
-
-             <p className="mx-auto mb-6 max-w-2xl text-base leading-relaxed fade-up d3" style={{ color: "#e040fb" }}>
-              Trusted by 25+ CEOs, Founders & Brands
-            </p>
-
-            <div className="mb-16 flex flex-wrap justify-center gap-4 fade-up d4">
-              <Link to="/case-studies" className="btn-primary">View Case Studies &rarr;</Link>
-              <Link to="/contact" className="btn-ghost">Book a Consultation</Link>
-            </div>
-
-            {/* <p className="mb-6 text-xs fade-up d5" style={{ color: "#9d8ec0" }}>
-              Trusted by brands, startups &amp; industry leaders across UAE &amp; Pakistan
-            </p> */}
-
-            <div className="fade-up d6 grid grid-cols-1 overflow-hidden border-y border-[#7c3aed]/25 bg-[#1e1b3a]/45 sm:grid-cols-2 md:grid-cols-4">
-              {stats.map((s, index) => (
-                <div
-                  key={s.label}
-                  className={`h-full border-[#7c3aed]/35 ${index > 0 ? "sm:border-l md:border-l" : ""} ${
-                    index % 2 === 1 ? "sm:border-l md:border-l" : ""
-                  } ${index > 0 ? "border-t sm:border-t-0" : ""}`}
-                >
-                  <AnimatedStat value={s.value} label={s.label} delay={index * 700} />
+        <section className="relative overflow-hidden px-4 pb-0  sm:px-6" style={{ background: "#140730" }}>
+          <div className="relative z-10 mx-auto max-w-7xl">
+            <div className="grid min-h-[360px] w-full grid-cols-1 overflow-hidden  md:grid-cols-[1.35fr_1.35fr]">
+              <div className="flex flex-col justify-center  text-left sm:px-12 md:px-14 ">
+                <h1 className="fade-up text-5xl font-black leading-[0.92] tracking-tight text-white sm:text-6xl md:text-[8rem] ">
+                  Nuzhat<br /><span className="bg-brand-gradient bg-clip-text text-transparent">Qureshi</span>
+                </h1>
+                <p className="mt-4 text-[10px] font-semibold text-white sm:text-xs">
+                  <span className="mr-2 text-sm bg-brand-gradient bg-clip-text text-transparent">●</span>CEO &amp; Founder
+                  <span className="mx-3 text-sm bg-brand-gradient bg-clip-text text-transparent">●</span>Content &amp; Social Media Growth Agency
+                </p>
+                <p className="mt-4 max-w-[500px] text-lg leading-6 text-white">
+                  I help brands scale from visibility to revenue through strategic content, storytelling, and performance marketing.
+                </p>
+                <div className="mt-12 flex flex-wrap gap-4">
+                  <Link to="/case-studies" className="btn-primary rounded-full text-[11px]">View case studies <ArrowIcon  className="ml-2"/></Link>
+                  <Link to="/contact" className=" btn-ghost ">Book a consultation</Link>
                 </div>
-              ))}
+              </div>
+              <div className="w-full h-full">
+                <img src={profileImage} alt="Nuzhat Qureshi recording a podcast" className="h-full w-full object-cover" />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ══════════ ABOUT SNIPPET ══════════ */}
-        <section className="relative overflow-hidden px-6 py-20" style={{ background: "#1e1b3a" }}>
-          <div className="blob2 pointer-events-none absolute rounded-full opacity-20"
-            style={{ width: 400, height: 400, background: "#7c3aed", filter: "blur(100px)", bottom: 0, right: "-80px" }} />
+        <div className="grid grid-cols-1 border-y border-[#7c3aed]/25 bg-[#FFFFFF1F] sm:grid-cols-2 md:grid-cols-4">
+          {stats.map((s, index) => (
+            <div key={s.label} className={`relative ${index > 0 ? " before:absolute before:left-0 before:top-1/3 before:h-1/4 before:w-[2px] before:bg-brand-gradient" : ""}`}>
+              <AnimatedStat value={s.value} label={s.label} delay={index * 700} />
+            </div>
+          ))}
+        </div>
 
-          <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+        {/* ══════════ ABOUT SNIPPET ══════════ */}
+        <section className="relative overflow-hidden px-6 pb-16 pt-8 sm:pb-2 sm:pt-12" style={{ background: "#0d0720" }}>
+          <div className="relative z-10 mx-auto grid w-full max-w-[1728px] grid-cols-1 items-center gap-12 px-8 py-12 sm:px-12 sm:py-16 md:grid-cols-[0.95fr_1.05fr] md:gap-14 md:px-16 md:py-20 lg:px-24 lg:py-24 xl:px-32">
             <Motion.div
               initial={{ opacity: 0, x: -90 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -544,9 +577,7 @@ export default function Home() {
               className="flex justify-center md:justify-start"
             >
               <div
-                className="relative aspect-square w-full max-w-[390px] rounded-full p-1"
-                style={{ background: "linear-gradient(145deg, #3157ff 0%, #8b3bd1 48%, #e040fb 100%)" }}
-              >
+                className="relative aspect-square w-full max-w-[760px] rounded-full p-[7px] bg-brand-gradient">
                 <div className="h-full w-full overflow-hidden rounded-full bg-[#e8e0ff]">
                   <img src={founderImage} alt="Nuzhat Qureshi portrait" className="h-full w-full object-cover" />
                 </div>
@@ -560,140 +591,223 @@ export default function Home() {
               transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="text-center md:text-left"
             >
-              <div className="mb-4"><Badge>About Me</Badge></div>
-              <p className="mb-4 text-sm font-semibold text-[#e8e0ff]">
-                A JOURNEY FROM AUTHOR TO BRAND BUILDER
-              </p>
-              <h2 className="mb-5 text-4xl font-black leading-tight text-[#8b3bd1] md:text-5xl">
-                Hi, I&apos;m Nuzhat Qureshi
+               <h2 className="mb-6 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-[50px]">
+                About <span className="bg-brand-gradient bg-clip-text text-transparent">Me</span>
               </h2>
-              {[
-                "A Dubai-based Digital Content Marketer and Personal Brand Manager.",
-                "My journey started when I became a published author. More than 8 years ago, my first Urdu book was published. What began as a passion for writing soon opened a completely different world for me - content, brands, audiences, and eventually, marketing.",
-                "I started from Pakistan, but my work didn't stay there.",
-              ].map((p, i) => (
-                <p key={i} className="mb-3 text-sm leading-relaxed" style={{ color: "#9d8ec0" }}>{p}</p>
-              ))}
-              <div className="mt-8">
-                <Link to="/about" className="btn-ghost">Learn More About Me &rarr;</Link>
-              </div>
+              <p className="mb-5 text-base font-medium text-white sm:text-lg">
+                Building brands that perform, not just exist
+              </p>
+             <h2 className="bg-brand-gradient bg-clip-text text-transparent font-bold mb-6 text-4xl leading-tight sm:text-5xl lg:text-[50px]">Hi, I’m Nuzhat Qureshi</h2>
+             {[
+  <>
+    <span className="text-lg font-semibold text-[#B8B8D0] sm:text-xl">
+      A Content Strategist and CEO helping businesses transform their digital presence into growth engines.
+    </span>{" "}
+    
+  </>,
+  "From leading marketing teams to executing high-performing campaigns, I specialize in turning ideas into measurable success.",
+  "My approach combines creativity with analytics — ensuring every piece of content serves a purpose.",
+].map((p, i) => (
+  <p
+    key={i}
+    className="mb-5 text-sm leading-7 text-[#CACAE2] sm:text-base sm:leading-8"
+    style={{ color: "#c3b9d6" }}
+  >
+    {p}
+  </p>
+))}
+              <div className="mt-8 flex items-center">
+  <Link
+    to="/about"
+    className="bg-brand-gradient inline-flex items-center gap-2 rounded-full px-6 py-2 text-base"
+  >
+    Learn More About Me 
+    <ArrowIcon />
+  </Link>
+</div>
             </Motion.div>
           </div>
         </section>
 
         {/* ══════════ SERVICES ══════════ */}
-        <section className="relative overflow-hidden py-20 px-6" style={{ background: "#0d0720" }}>
+        <section className="relative overflow-hidden px-6 py-16 sm:py-20" style={{ background: "#0d0720" }}>
           <div className="blob1 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 450, height: 450, background: "#1e1b3a", filter: "blur(100px)", top: 0, left: "-120px" }} />
 
           <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal className="text-center mb-14">
-              <div className="flex justify-center mb-4"><Badge>What We Do</Badge></div>
-              <h2 className="mb-3 text-2xl font-semibold text-[#e8e0ff] md:text-3xl">
-                Services that drive growth
+            <Reveal className="mb-10 text-center sm:mb-14">
+              <h2 className="mb-2 text-3xl  leading-tight sm:text-4xl md:text-[48px]  font-extrabold bg-brand-gradient bg-clip-text text-transparent">
+                What We Do
               </h2>
-              <p className="text-sm" style={{ color: "#9d8ec0" }}>
+              <h3 className="mb-2 mt-4 text-lg font-medium text-white sm:text-xl">
+                Services that drive growth
+              </h3>
+              <p className="text-sm font-semibold sm:text-base" style={{ color: "#B8B8D0" }}>
                 A complete content + performance stack from strategy to scale.
               </p>
             </Reveal>
 
-            <div className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s, index) => <ServiceCard key={s.title} {...s} index={index} />)}
             </div>
 
-            <div className="flex justify-center">
-              <Link to="/services" className="btn-ghost">View All Services &rarr;</Link>
+            <div className="flex justify-center mt-10">
+              <Link to="/services" className="btn-primary rounded-full px-5 py-2 text-xs">View All Services &rarr;</Link>
             </div>
           </div>
         </section>
 
         {/* ══════════ RESULTS ══════════ */}
-        <section className="relative py-20 px-6" style={{ background: "#1e1b3a" }}>
+        <section className="relative overflow-hidden px-6 py-16 sm:py-18" style={{ background: "#0d0720" }}>
           <div className="mx-auto max-w-6xl">
-            <Reveal className="text-center mb-14">
-              <div className="flex justify-center mb-4"><Badge>Case Studies</Badge></div>
-              <h2 className="text-2xl font-semibold text-[#e8e0ff] md:text-3xl">
-                Real Results. <span className="text-[#e040fb]">Real Impact.</span>
+            <Reveal className="mb-10 text-center sm:mb-14">
+              <h2 className="mb-2 text-3xl font-black leading-tight text-transparent sm:text-4xl md:text-5xl bg-brand-gradient bg-clip-text text-transparent">
+                Case Studies
               </h2>
+              <p className="text-3xl font-semibold text-white sm:text-3xl">Real Results. Real Impact.</p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-[141px] md:grid-cols-3">
               {results.map((r) => (
-                <MotionCard key={r.label} delay={results.indexOf(r) * 0.08} className="stat-card flex min-h-[320px] flex-col items-center justify-center rounded-2xl px-8 py-10 text-center"
-                  style={{ background: "rgba(255,255,255,.04)", border: "1px solid rgba(124,58,237,.15)" }}>
-                  <div
-                    className="mb-8 flex h-36 w-36 items-center justify-center rounded-full md:h-40 md:w-40"
-                    style={{ background: "linear-gradient(145deg, #7c3aed 8%, #8b3bd1 48%, #e040fb 100%)" }}
-                  >
-                    <p
-                      className="playfair text-5xl font-black italic leading-none text-white md:text-6xl"
-                      style={{ textShadow: "0 4px 18px rgba(13,7,32,.45)" }}
-                    >
-                      {r.value}
-                    </p>
-                  </div>
-                  <p className="max-w-[190px] text-xl font-semibold uppercase leading-[1.05] tracking-wide text-[#7c8cff] md:text-2xl">
-                    {r.label}
-                  </p>
-                </MotionCard>
+               <MotionCard
+  key={r.label}
+  delay={results.indexOf(r) * 0.08}
+  className="stat-card flex min-h-[406px] min-w-[306px] flex-col items-center  rounded-xl px-6 py-8 text-center"
+  style={{
+    background:
+      "linear-gradient(209.07deg, rgba(108, 43, 255, 0.2) 7.02%, rgba(255, 46, 159, 0.2) 97.21%)",
+  }}
+>
+  {/* Number with glowing circle behind it */}
+  <div className="relative mb-8 mt-4 flex h-[100px] w-full items-center justify-center ">
+    <div
+      className="absolute left-1/2 top-1/2 h-[87px] w-[92px] -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[#FF2E9FE5 shadow-lg]"
+      style={{
+        background:
+          "linear-gradient(56.38deg, rgba(108, 43, 255, 0.5) 37.39%, rgba(255, 46, 159, 0.3) 80.32%)",
+        boxShadow: "0 0 30px 10px rgba(255, 46, 159, 0.3)",
+      }}
+    />
+
+    <p
+      className="playfair relative z-10 text-5xl font-black italic leading-none text-white sm:text-6xl"
+      style={{
+        textShadow: "0 4px 5px rgba(0, 0, 0, 0.6)",
+      }}
+    >
+      {r.value}
+    </p>
+    
+  </div>
+
+  {/* Card title */}
+  <p className=" mt-8 text-xs font-extrabold uppercase leading-[1.7] tracking-[2px] text-white sm:text-lg">
+    {r.label}
+  </p>
+
+  {/* Card description */}
+  <p className="mt-3  text-base leading-relaxed text-[#a99bbf]">
+    {r.description}
+  </p>
+</MotionCard>
               ))}
             </div>
-            <div className="flex justify-center mt-10">
-              <Link to="/case-studies" className="btn-primary">View Case Studies &rarr;</Link>
+            <div className="mt-8 flex justify-center mt-10">
+              <Link to="/case-studies" className="btn-primary rounded-full px-5 py-2 text-xs">View Case Studies &rarr;</Link>
             </div>
           </div>
         </section>
 
         {/* ══════════ TESTIMONIALS ══════════ */}
-        <section className="relative overflow-hidden py-20 px-6" style={{ background: "#0d0720" }}>
+        <section className="relative overflow-hidden px-6 py-16 sm:py-20" style={{ background: "#0d0720" }}>
           <div className="blob3 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 400, height: 400, background: "#7c3aed", filter: "blur(90px)", bottom: 80, right: "-80px" }} />
 
           <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal className="mb-12 text-center">
-              <div className="mb-4 flex justify-center"><Badge>Authority</Badge></div>
-              <h2 className="text-2xl font-semibold text-[#e8e0ff] md:text-3xl">Why choose me</h2>
+    
+            <Reveal className="mb-10 text-center sm:mb-14 ">
+              {/* Authority badge */}
+  <div className="mb-4 flex justify-center">
+    <p className="mt-4 inline-flex items-center gap-2 rounded-full  bg-[#281F3B] border-2 border-gray-600 px-8 py-3 text-[10px] font-semibold text-[#FFFFFF80] sm:text-base">
+      <span className="h-2 w-2 rounded-full bg-[#7B0043] "></span>
+      Authority
+    </p>
+  </div>
+              <h2 className="mb-2 text-3xl font-black leading-tight bg-brand-gradient bg-clip-text text-transparent sm:text-4xl md:text-6xl">
+                Why choose me
+              </h2>
+              <p className="text-xs text-[#94A3B8] sm:text-base max-w-[600px] mx-auto text-center">
+                A Proven methodologies, cross-disciplinary creative leadership, and high-impact
+                execution engineered for sustainable enterprise growth.</p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {whyItems.map((w, index) => (
-                <MotionCard key={w.text} delay={index * 0.06} className={`why-item relative pt-6 lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}>
-                  <div
-                    className="why-icon absolute left-1/2 top-0 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center"
-                  >
-                    <WhyIcon text={w.text} />
-                  </div>
-                  <div
-                    className="why-card flex min-h-[96px] items-center justify-center rounded-xl px-6 pb-5 pt-10 text-center"
-                    style={{ background: "rgba(255,255,255,.035)", border: "1px solid rgba(124,58,237,.1)" }}
-                  >
-                    <p className="text-xs font-semibold uppercase leading-relaxed tracking-wide text-[#e8e0ff]">
-                      {w.text}
-                    </p>
-                  </div>
-                </MotionCard>
-              ))}
+  <MotionCard
+    key={w.text}
+    delay={index * 0.06}
+    className={`why-item relative ${
+      index === 3 ? "lg:col-start-2" : ""
+    }`}
+  >
+    <div
+      className="why-card flex flex-col rounded-[22px] p-6 sm:p-7 " 
+      style={{
+        background:
+          "linear-gradient(110deg, rgba(255,255,255,0.15) 0%, rgba(108,43,255,0.25) 40%, rgba(255,46,159,0.08) 70%, rgba(255,255,255,0.12) 100%)",
+        border: "1px solid rgba(255,255,255,0.04)",
+      }}
+    >
+      {/* Icon and title */}
+      <div className="mb-4 flex items-center gap-4 ">
+        {/* Icon */}
+        <div
+          className="why-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+          style={{
+            background:
+              "linear-gradient(135deg, #7c3aed 0%, #e040fb 100%)",
+            boxShadow: "0 0 22px rgba(224,64,251,0.35)",
+          }}
+        >
+          <WhyIcon text={w.text} />
+        </div>
+
+        {/* Title */}
+        <h3 className="text-sm font-bold leading-6 tracking-wide text-white sm:text-base">
+          {w.text}
+        </h3>
+      </div>
+
+      {/* Description */}
+      <p className="text-xs font-normal leading-6 text-[#a99bbf] sm:text-sm">
+        {w.description}
+      </p>
+    </div>
+  </MotionCard>
+))}
             </div>
           </div>
         </section>
 
-        <section className="relative overflow-hidden py-20 px-6" style={{ background: "#0d0720" }}>
+        <section className="relative overflow-hidden px-6 py-16 sm:py-20" style={{ background: "#0d0720" }}>
           <div className="blob2 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 380, height: 380, background: "#a855f7", filter: "blur(90px)", top: "-80px", right: "-120px" }} />
 
           <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal className="relative mb-14 text-center">
-              <h2 className="mx-auto max-w-xl text-3xl font-medium leading-tight text-[#e8e0ff] md:text-4xl">
-                Testimonials That<br />
-                Speak to <span className="text-[#7c3aed]">My Results</span>
+            <Reveal className="relative mb-10 text-center sm:mb-14">
+              <h2 className="mx-auto max-w-xl text-3xl font-black leading-tight text-transparent sm:text-4xl md:text-5xl"
+                style={{ backgroundImage: "linear-gradient(90deg, #7c3aed 0%, #e040fb 100%)", backgroundClip: "text", WebkitBackgroundClip: "text" }}>
+                Testimonials That
+                <br />
+                Speak to My Results
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-sm" style={{ color: "#9d8ec0" }}>
+              <p className="mx-auto mt-3 max-w-xl text-xs text-[#e8e0ff] sm:text-sm">
                 A few words from brands and founders who have worked through the strategy with me.
               </p>
             </Reveal>
 
-            <div className="mx-auto max-w-6xl overflow-visible py-5">
-              <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-3 md:gap-7">
+            <div className="mx-auto max-w-6xl overflow-visible py-3">
+              <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-3 md:gap-5">
                 {visibleTestimonials.map((testimonial, index) => (
                   <div key={`${testimonial.name}-${testimonialIndex}-${index}`} className={index === 1 ? "" : "hidden md:block"}>
                     <TestimonialCard {...testimonial} featured={index === 1} />

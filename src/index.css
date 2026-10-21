@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #e040fb;        /* Purple CTA buttons */
+  /* --color-primary: #e040fb;        Purple CTA buttons */
   --color-secondary: #7c3aed;      /* Darker purple hover/gradient */
   --color-background: #0d0720;     /* Deep dark navy-black background */
   --color-surface: #1e1b3a;        /* Card/section dark purple surface */
   --color-text-primary: #e8e0ff;   /* Off-white headings */
   --color-text-secondary: #9d8ec0; /* Muted blue-grey body text */
   --color-accent: #a855f7;         /* Light lavender accent */
+  --color-purple-gradient: linear-gradient(94.39deg, rgba(255, 46, 159, 0.9) -8.12%, #6C2BFF 119.59%);
+
 }
+@theme {
+  --background-image-brand-gradient: linear-gradient(114.52deg, #6C2BFF 24.24%, #FF2E9F 84.31%);
+  --background-image-brand-fade: linear-gradient(236.16deg, rgba(108, 43, 255, 0.45) 1.52%, rgba(255, 46, 159, 0.4) 98.48%);
+}
+
 
 * {
   scrollbar-width: none;
@@ -22,7 +29,22 @@
 html {
   background: var(--color-background);
 }
+.btn{
+  background: linear-gradient(107.82deg, rgba(108, 43, 255, 0.7) 33.92%, rgba(255, 46, 159, 0.8) 98.85%);
+}
+.btn-secondary{
+  border-radius: calc(infinity * 1px);
+    background-color: var(--color-violet-500);
+    padding-inline: --spacing(10);
+    padding-block: --spacing(2);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+     background: linear-gradient(107.82deg, rgba(108, 43, 255, 0.7) 33.92%, rgba(255, 46, 159, 0.8) 98.85%);
+}
 
+.btn-text{
+  color:linear-gradient(107.82deg, rgba(108, 43, 255, 0.7) 33.92%, rgba(255, 46, 159, 0.8) 98.85%);
+}
 body {
   background: var(--color-background);
   color: var(--color-text-primary);
@@ -32,7 +54,7 @@ body {
 .icon-theme {
   background: rgba(168, 85, 247, 0.16) !important;
   border: 1px solid rgba(168, 85, 247, 0.38) !important;
-  border-radius: 12px !important;
+  /* border-radius: 12px !important; */
   color: #c084fc !important;
   box-shadow: none !important;
   transition:
@@ -56,8 +78,9 @@ body {
   background:
     radial-gradient(circle at 32% 28%, rgba(112, 163, 243, 0.38), transparent 34%),
     linear-gradient(145deg, #3157ff 0%, #7c3aed 46%, #e040fb 100%) !important;
+    /* linear-gradient(107.82deg, rgba(108, 43, 255, 0.7) 33.92%, rgba(255, 46, 159, 0.8) 98.85%); */
   border-color: rgba(224, 64, 251, 0.7) !important;
-  border-radius: 12px !important;
+  /* border-radius: 12px !important; */
   color: #f8f5ff !important;
   box-shadow: none !important;
 }

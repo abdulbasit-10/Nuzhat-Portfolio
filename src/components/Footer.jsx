@@ -7,6 +7,13 @@ const MailIcon = () => (
     <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
   </svg>
 );
+
+const ArrowIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.113 18.0721C12.1447 18.151 12.1997 18.2184 12.2707 18.2651C12.3418 18.3118 12.4254 18.3357 12.5104 18.3335C12.5954 18.3313 12.6777 18.3032 12.7462 18.2529C12.8147 18.2026 12.8663 18.1325 12.8938 18.0521L18.3105 2.21879C18.3372 2.14495 18.3423 2.06504 18.3252 1.98842C18.3081 1.91179 18.2695 1.84161 18.214 1.7861C18.1585 1.73059 18.0883 1.69203 18.0117 1.67495C17.9351 1.65786 17.8552 1.66295 17.7813 1.68962L1.94801 7.10629C1.86759 7.13387 1.79753 7.18539 1.74723 7.25393C1.69694 7.32247 1.66882 7.40476 1.66664 7.48975C1.66446 7.57474 1.68834 7.65836 1.73506 7.72939C1.78178 7.80042 1.84911 7.85546 1.92801 7.88712L8.53634 10.5371C8.74525 10.6208 8.93505 10.7458 9.09431 10.9048C9.25357 11.0638 9.37899 11.2534 9.46301 11.4621L12.113 18.0721Z" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path d="M18.2124 1.78955L9.0957 10.9054" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</svg>
+);
 const PinIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
@@ -40,10 +47,9 @@ const FacebookIcon = () => (
   </svg>
 );
 const YouTubeIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="m22 8-3.5-2.5a2 2 0 0 0-3.5 1.3v6.4a2 2 0 0 0 3.5 1.3L22 12"/>
-    <rect x="2" y="6" width="14" height="12" rx="2"/>
-  </svg>
+ <svg width="19" height="13" viewBox="0 0 19 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.53825 8.89731L7.53765 3.70414L12.6712 6.30969L7.53825 8.89731ZM18.81 2.80424C18.81 2.80424 18.6242 1.53064 18.0548 0.969791C17.3322 0.233354 16.5223 0.229881 16.1512 0.187139C13.4924 -2.71201e-06 9.50416 0 9.50416 0H9.49584C9.49584 0 5.50763 -2.71201e-06 2.84881 0.187139C2.47713 0.229881 1.66785 0.233354 0.944658 0.969791C0.375252 1.53064 0.189998 2.80424 0.189998 2.80424C0.189998 2.80424 0 4.30022 0 5.79562V7.19803C0 8.69401 0.189998 10.1894 0.189998 10.1894C0.189998 10.1894 0.375252 11.463 0.944658 12.0239C1.66785 12.7603 2.61725 12.7372 3.04 12.814C4.56 12.9561 9.5 13 9.5 13C9.5 13 13.4924 12.9942 16.1512 12.8071C16.5223 12.7638 17.3322 12.7603 18.0548 12.0239C18.6242 11.463 18.81 10.1894 18.81 10.1894C18.81 10.1894 19 8.69401 19 7.19803V5.79562C19 4.30022 18.81 2.80424 18.81 2.80424Z" fill-rule="evenodd" clip-rule="evenodd" fill="#B8B8D0"/>
+</svg>
 );
 const TikTokIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -63,23 +69,25 @@ const quickLinks = [
 const serviceLinks = [
   { label: "Content Strategy", path: "/content-strategy" },
   { label: "Social Media Management", path: "/social-media-management" },
+  { label: "Paid Ads", path: "/paid-advertising" },
   { label: "Copywriting", path: "/copywriting" },
-  { label: "Scriptwriting", path: "/scriptwriting" },
-  { label: "Paid Advertising", path: "/paid-advertising" },
+  // { label: "Scriptwriting", path: "/scriptwriting" },
   { label: "SEO Content", path: "/seo-content" },
-  { label: "Web Development", path: "/web-development" },
-  { label: "App Development", path: "/app-development" },
+  { label: "Web and Development", path: "/web-development" },
+  // { label: "App Development", path: "/app-development" },
 ];
 
 const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/nuzhat_qureshii?igsh=a2k1bDk3dGhycXlr", icon: InstagramIcon },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/nuzhat-rasheed967/", icon: LinkedInIcon },
   { label: "Twitter", href: "https://x.com/Nuzhat_Qureshii", icon: TwitterIcon },
-  { label: "Instagram", href: "https://www.instagram.com/nuzhat_qureshii?igsh=a2k1bDk3dGhycXlr", icon: InstagramIcon },
-  { label: "TikTok", href: "https://www.tiktok.com/@nuzhat_qureshii?_r=1&_t=ZS-9310UsTL9bI", icon: TikTokIcon },
+  // { label: "TikTok", href: "https://www.tiktok.com/@nuzhat_qureshii?_r=1&_t=ZS-9310UsTL9bI", icon: TikTokIcon },
   { label: "YouTube", href: "https://www.youtube.com/@nuzhat_qureshii", icon: YouTubeIcon },
 ];
 
 const emailAddress = "ceo@nuzhatqureshi.com";
+const phoneNumber = "+92 300 1234567";
+const address = "123 Main Street, City, Country";
 const gmailComposeLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
 export default function Footer() {
   return (
@@ -90,17 +98,18 @@ export default function Footer() {
 
         {/* Brand */}
         <div className="max-w-xs">
-          <Link to="/" aria-label="Nuzhat Rasheed home" className="mb-5 inline-flex">
+          <div className="mb-6 flex items-center gap-4">
             <LogoMark />
-          </Link>
-          {/* <h2 className="text-[#e040fb] text-2xl font-extrabold mb-1 leading-tight">Nuzhat Rasheed</h2> */}
-          <p className="text-[#f3ecff] text-sm font-semibold mb-5">CEO &amp; Founder</p>
-          <p className="text-[#9d8ec0] text-sm leading-relaxed mb-6">
-            Building brands through strategy, storytelling, and performance marketing. Built for brands that want to be known, not just seen.
+            <span className="text-[#e8e0ff] text-2xl font-bold">Nuzhat Qureshi</span>
+          </div>
+          
+          <p className="text-[#E4E4E4] text-base leading-relaxed mb-6">
+            Building brands through strategy, <br /> storytelling, and performance, <br /> marketing.
+             {/* Built for brands that want to be known, not just seen. */}
           </p>
 
           {/* Social Icons */}
-          <div className="flex flex-wrap gap-3 mt-6">
+          <div className="flex flex-wrap gap-3 mt-10 ">
             {socialLinks.map((link) => (
               <a
                 key={link.label}
@@ -109,7 +118,7 @@ export default function Footer() {
                 rel="noreferrer"
                 aria-label={link.label}
                 title={link.label}
-                className="icon-theme flex h-10 w-10 items-center justify-center"
+                className="icon-theme flex h-12 w-12  rounded-full items-center justify-center"
               >
                 {link.icon()}
               </a>
@@ -121,7 +130,7 @@ export default function Footer() {
         <div className="lg:pl-2">
           <h3 className="text-[#e8e0ff] font-bold text-base mb-5">Quick Links</h3>
           {quickLinks.map((link) => (
-            <Link key={link.path} to={link.path} className="block text-[#9d8ec0] text-sm mb-4 hover:text-[#a855f7] transition-colors">{link.label}</Link>
+            <Link key={link.path} to={link.path} className="block text-[#B8B8D0] text-sm font-bold mb-4 hover:text-[#a855f7] transition-colors">{link.label}</Link>
           ))}
         </div>
 
@@ -129,30 +138,93 @@ export default function Footer() {
         <div>
           <h3 className="text-[#e8e0ff] font-bold text-base mb-5">Services</h3>
           {serviceLinks.map((link) => (
-            <Link key={link.path} to={link.path} className="block text-[#9d8ec0] text-sm mb-4 hover:text-[#a855f7] transition-colors">
+            <Link key={link.path} to={link.path} className="block text-[#B8B8D0] text-sm mb-4 hover:text-[#a855f7] transition-colors">
               {link.label}
             </Link>
           ))}
         </div>
 
         {/* Contact */}
+        {/* <div className="lg:pl-4">
+          <h3 className="text-[#e8e0ff] font-bold text-base mb-4">Contact</h3>
+          <div className="mb-4 flex items-center gap-3">
+  <span className="flex h-8 w-8 items-center justify-center text-red-400">
+    <MailIcon />
+  </span>
+
+  <a
+    href={gmailComposeLink}
+    target="_blank"
+    rel="noreferrer"
+    className="transition-colors hover:text-[#a855f7]"
+    aria-label={`Open Gmail to email ${emailAddress}`}
+  >
+    {emailAddress}
+  </a>
+</div>
+        </div> */}
+
         <div className="lg:pl-4">
-          <h3 className="text-[#e8e0ff] font-bold text-base mb-5">Contact</h3>
-          <div className="flex flex-col gap-3 text-[#9d8ec0] text-sm">
-            <a
-              href={gmailComposeLink}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-center gap-3 transition-colors hover:text-[#a855f7]"
-              aria-label={`Open Gmail to email ${emailAddress}`}
-            >
-              <span className="icon-theme flex h-8 w-8 shrink-0 items-center justify-center">
-                <MailIcon />
-              </span>
-              {emailAddress}
-            </a>
-          </div>
-        </div>
+  <h3 className="mb-4 text-base font-bold text-[#e8e0ff]">
+    Contact
+  </h3>
+
+  {/* Email */}
+  <div className="mb-2 flex items-center gap-2">
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center text-red-400">
+      <MailIcon />
+    </span>
+
+    <a
+      href={gmailComposeLink}
+      target="_blank"
+      rel="noreferrer"
+      className="transition-colors hover:text-[#a855f7]"
+      aria-label={`Open Gmail to email ${emailAddress}`}
+    >
+      {emailAddress}
+    </a>
+  </div>
+
+  {/* Phone */}
+  <div className="mb-2 flex items-center gap-2">
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center text-green-400">
+      <MailIcon />
+    </span>
+
+    <a
+      // href={`tel:${phoneNumber}`}
+      className="transition-colors hover:text-[#a855f7]"
+    >
+      {phoneNumber}
+    </a>
+  </div>
+
+  {/* Search bar and icon button */}
+  {/* Search bar */}
+<form
+  // onSubmit={handleSearch}
+  className="flex w-full max-w-xs items-center overflow-hidden rounded-full border-2 border-gray-800 bg-black/5 transition-colors focus-within:border-purple-400"
+>
+  {/* Search input */}
+  <input
+    type="search"
+    placeholder="you@gmail.com"
+    // value={searchQuery}
+    // onChange={(e) => setSearchQuery(e.target.value)}
+    className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm text-white outline-none placeholder:text-gray-400"
+  />
+
+  {/* Search icon button */}
+  <button
+    type="submit"
+    aria-label="Search"
+    className="flex h-10 w-10 shrink-0 btn cursor-pointer items-center justify-center rounded-full text-purple-400 transition-colors hover:bg-purple-500 hover:text-white"
+  >
+    <ArrowIcon className="h-4 w-4" />
+  </button>
+</form>
+</div>
       </div>
 
       {/* Bottom Bar */}
@@ -182,7 +254,7 @@ export default function Footer() {
 
 function LogoMark() {
   return (
-    <span className="inline-flex h-28 w-28 items-center justify-start">
+    <span className="inline-flex h-10 w-10 items-center justify-start">
       <img src={logo} alt="Nuzhat Qureshi" className="h-24 w-24 object-contain" />
     </span>
   );
