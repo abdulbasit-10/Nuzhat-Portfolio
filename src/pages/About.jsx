@@ -7,7 +7,7 @@ import { Reveal } from "../components/MotionPrimitives";
 const globalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 
-  body { font-family: 'DM Sans', sans-serif; }
+  body { font-family: 'sans-serif','DM Sans', sans-serif; }
 
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(28px); }
@@ -47,10 +47,10 @@ const globalStyles = `
   }
 
   .about-icon {
-    background: rgba(168, 85, 247, 0.16);
-    border: 1px solid rgba(168, 85, 247, 0.45);
-    border-radius: 12px;
-    color: #b875f5;
+    background:linear-gradient(135deg, rgba(108, 43, 255, 0.4) 0%, rgba(255, 46, 159, 0.4) 100%);
+    // border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: 17px;
+    color: white;
     box-shadow: none;
     transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   }
@@ -86,15 +86,15 @@ const globalStyles = `
 // ── Badge Pill ──
 const Badge = ({ children }) => (
   <span
-    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium tracking-widest uppercase"
+    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-base font-medium tracking-widest uppercase"
     style={{
-      background: "rgba(168,85,247,0.18)",
-      border: "1px solid rgba(168,85,247,0.45)",
-      color: "#a855f7",
+      background: "#39314A6B",
+      // border: "1px solid rgba(168,85,247,0.45)",
+      color: "#FFFFFF80",
       letterSpacing: "0.12em",
     }}
   >
-    <span className="w-1.5 h-1.5 rounded-full bg-[#a855f7] inline-block" />
+    <span className="w-1.5 h-1.5 rounded-full bg-[#7B0043] inline-block" />
     {children}
   </span>
 );
@@ -106,10 +106,10 @@ const InfoCard = ({ label, title, description, index = 0 }) => (
     whileInView={{ opacity: 1, x: 0 }}
     viewport={{ once: true, amount: 0.35 }}
     transition={{ duration: 0.82, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-    className="card-hover rounded-2xl p-7 backdrop-blur-md"
+    className="card-hover rounded-2xl p-7  border-2 border-gray-700 "
     style={{
-      background: "rgba(255,255,255,0.04)",
-      border: "1px solid rgba(124,58,237,0.15)",
+      background: "#281F3B",
+      // border: "1px solid rgba(124,58,237,0.15)",
     }}
   >
     <div
@@ -118,13 +118,13 @@ const InfoCard = ({ label, title, description, index = 0 }) => (
       <AboutIcon name={label} />
     </div>
     <p
-      className="text-xs font-medium tracking-widest uppercase mb-1"
-      style={{ color: "#a855f7", letterSpacing: "0.1em" }}
+      className="text-xs font-medium  uppercase mb-1"
+      style={{ color: "white", letterSpacing: "0.1em" }}
     >
       {label}
     </p>
-    <h3 className="playfair text-lg font-semibold text-[#e8e0ff] mb-2">{title}</h3>
-    <p className="text-sm leading-relaxed" style={{ color: "#9d8ec0" }}>
+    <h3 className=" text-lg font-semibold text-[#e8e0ff] mb-2">{title}</h3>
+    <p className="text-sm leading-relaxed" style={{ color: "#B8B8D0" }}>
       {description}
     </p>
   </Motion.div>
@@ -137,21 +137,26 @@ const StrengthItem = ({ label, index = 0 }) => (
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
     viewport={{ once: true, amount: 0.4 }}
     transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    className="strength-hover rounded-2xl flex flex-col items-center gap-3 py-6 px-4 backdrop-blur-md cursor-default"
+    className="strength-hover flex w-full items-center gap-4 py-4 text-left cursor-default"
     style={{
-      background: "rgba(255,255,255,0.04)",
-      border: "1px solid rgba(124,58,237,0.15)",
-      width: "140px",
+      background: "transparent",
     }}
   >
+    <span
+      className="w-8 shrink-0 text-base  py-4 font-bold tracking-[0.10em] bg-brand-gradient text-transparent bg-clip-text"
+      // style={{color: "linear-gradient(141.25deg, rgba(108, 43, 255, 0.7) 40.21%, rgba(255, 46, 159, 0.8) 93.3%)" }}
+    >
+      {String(index + 1).padStart(2, "0")}.
+    </span>
+    <span className="flex-1 text-lg font-bold " style={{ color: "white" }}>
+      {label}
+    </span>
     <div
-      className="about-icon flex h-11 w-11 items-center justify-center text-xl"
+      className="about-icon flex h-7 w-7 shrink-0 items-center justify-center"
+      style={{ borderRadius: "999px" }}
     >
       <AboutIcon name={label} />
     </div>
-    <span className="text-xs font-medium text-center leading-snug" style={{ color: "#9d8ec0" }}>
-      {label}
-    </span>
   </Motion.div>
 );
 
@@ -171,13 +176,9 @@ function AboutIcon({ name }) {
   const icons = {
     Mission: (
       <svg {...common}>
-        <circle cx="12" cy="12" r="8" />
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 4v3" />
-        <path d="M12 17v3" />
-        <path d="M4 12h3" />
-        <path d="M17 12h3" />
-      </svg>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M16.24 7.76L14.44 13.17C14.34 13.47 14.17 13.73 13.95 13.95C13.73 14.17 13.46 14.34 13.17 14.44L7.76 16.24L9.56 10.83C9.66 10.53 9.83 10.27 10.05 10.05C10.27 9.83 10.53 9.66 10.83 9.56L16.24 7.76Z" />
+</svg>
     ),
     Vision: (
       <svg {...common}>
@@ -241,7 +242,7 @@ export default function AboutPage() {
 
       <main
         className="min-h-screen w-full overflow-x-hidden"
-        style={{ background: "#0d0720", color: "#e8e0ff" }}
+        style={{ background: "#140730", color: "#e8e0ff" }}
       >
         {/* ════════════ ABOUT SECTION ════════════ */}
         <Reveal as="section" className="relative overflow-hidden">
@@ -251,8 +252,8 @@ export default function AboutPage() {
             style={{
               width: 480,
               height: 480,
-              background: "#7c3aed",
-              filter: "blur(90px)",
+              // background: "#7c3aed",
+              // filter: "blur(90px)",
             }}
           />
           <div
@@ -260,8 +261,8 @@ export default function AboutPage() {
             style={{
               width: 320,
               height: 320,
-              background: "#a855f7",
-              filter: "blur(80px)",
+              // background: "#a855f7",
+              // filter: "blur(80px)",
             }}
           />
 
@@ -272,8 +273,7 @@ export default function AboutPage() {
               {/* Photo */}
               <div className="fade-up delay-1 flex justify-center md:justify-start pt-10">
                 <div
-                  className="relative aspect-square w-full max-w-[420px] rounded-full p-1"
-                  style={{ background: "linear-gradient(145deg, #3157ff 0%, #8b3bd1 48%, #e040fb 100%)" }}
+                  className="relative aspect-square w-full max-w-[420px] rounded-full p-2 bg-brand-gradient"
                 >
                   <div className="h-full w-full overflow-hidden rounded-full bg-[#e8e0ff]">
                     <img src={founderImage} alt="Nuzhat Rasheed portrait" className="h-full w-full object-cover" />
@@ -286,8 +286,8 @@ export default function AboutPage() {
                 <div className="mb-5">
                   <Badge>About Me</Badge>
                 </div>
-                <p className="mb-5 text-sm font-medium text-[#e8e0ff]">My Story</p>
-                <h1 className="mb-5 text-4xl font-black leading-tight text-[#8b3bd1] md:text-5xl">
+                <p className="mb-5 text-xl font-bold text-white">My Story</p>
+                <h1 className="mb-5 text-4xl font-black leading-tight bg-brand-gradient text-transparent bg-clip-text md:text-[48px]">
                   Hi, I&apos;m Nuzhat Qureshi
 
                 </h1>
@@ -299,7 +299,7 @@ export default function AboutPage() {
                   "Today, after working with 25+ clients, founders and agencies, one lesson has stayed with me:",
                   "Good content gets attention. And attention is accessible. Strategic content builds reputation. And reputation is premium. But I don't start with content. I start with an objective.",
                 ].map((para, i) => (
-                  <p key={i} className="mb-4 text-sm leading-relaxed" style={{ color: "#9d8ec0" }}>
+                  <p key={i} className="mb-4 text-sm leading-relaxed" style={{ color: "#CACAE2" }}>
                     {para}
                   </p>
                 ))}
@@ -309,7 +309,7 @@ export default function AboutPage() {
             {/* ── Mission + Vision cards ── */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <InfoCard
-                icon="🎯"
+                // icon="🎯"
                 label="Mission"
                 title="Mission Statement"
                 description="To help brands grow through meaningful content, strategic thinking, and measurable performance."
@@ -328,34 +328,36 @@ export default function AboutPage() {
 
         {/* ════════════ STRENGTHS SECTION ════════════ */}
         <Reveal as="section"
-          className="relative pt-16 pb-20"
-          style={{ background: "linear-gradient(180deg, #0d0720 0%, #1e1b3a 100%)" }}
+          className="relative px-6 py-16 md:py-20"
+          // style={{ background: "linear-gradient(180deg, #0d0720 0%, #1e1b3a 100%)" }}
         >
           <div
             className="blob-pulse pointer-events-none absolute bottom-40 left-1/2 -translate-x-1/2 rounded-full opacity-25"
             style={{
               width: 420,
               height: 420,
-              background: "#7c3aed",
-              filter: "blur(90px)",
+              // background: "#7c3aed",
+              // filter: "blur(90px)",
             }}
           />
 
-          <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-            <div className="flex justify-center mb-4">
-              <Badge>Strengths</Badge>
+          <div
+            className="relative z-10 mx-auto w-full max-w-3xl px-8 py-10 text-center md:px-14 md:py-0"
+            // style={{ background: "rgba(20, 7, 48, 0.72)" }}
+          >
+            <div className="mb-5 flex justify-center">
+              <Badge >Strengths</Badge>
             </div>
-            <h2 className="playfair text-3xl md:text-4xl font-normal text-[#e8e0ff] mb-14">
+            <h2 className=" mb-8 text-2xl font-bold  text-white md:text-3xl">
               Core Strengths
             </h2>
 
-            {/* Strength items */}
-            <div className="flex flex-wrap justify-center gap-15">
+            <div className="mt-14">
               {[
-                { icon: "♟️", label: "Strategic Thinking" },
                 { icon: "✦", label: "Creative Leadership" },
-                { icon: "📊", label: "Data Analysis" },
                 { icon: "📈", label: "Performance Marketing" },
+                { icon: "📊", label: "Data Analysis" },
+                // { icon: "♟️", label: "Strategic Thinking" },
                 { icon: "✍️", label: "Storytelling" },
               ].map((s, index) => (
                 <StrengthItem key={s.label} {...s} index={index} />

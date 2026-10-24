@@ -101,8 +101,8 @@ const Badge = ({ children }) => (
 
 function ServiceIcon({ title }) {
   const common = {
-    width: 22,
-    height: 22,
+    width: 28,
+    height: 28,
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
@@ -347,7 +347,7 @@ const processSteps = [
   {
     num: "05",
     title: "Scale",
-    desc: "Double down on winners and compound returns.",
+    desc: "Double down on winners \n and compound \n returns.",
   },
 ];
 
@@ -357,10 +357,10 @@ export default function Services() {
       <style>{globalStyles}</style>
       <main
         className="min-h-screen overflow-x-hidden"
-        style={{ background: "#0d0720", color: "#e8e0ff" }}
+        style={{ background: "#140730", color: "#e8e0ff" }}
       >
         {/* ══════════ SERVICES SECTION ══════════ */}
-        <Reveal as="section" className="relative overflow-hidden px-6 pb-20 pt-16">
+        <Reveal as="section" className="relative overflow-hidden px-6 pb-20 pt-12 md:pt-16">
           {/* Blobs */}
           <div
             className="blob1 pointer-events-none absolute rounded-full opacity-25"
@@ -375,102 +375,105 @@ export default function Services() {
             style={{ width: 360, height: 360, background: "#7c3aed", filter: "blur(100px)", bottom: "60px", left: "40%" }}
           />
 
-          <div className="relative z-10 mx-auto max-w-7xl pt-14">
-            {/* Header */}
-            <div className="mx-auto mb-14 max-w-2xl text-center">
-              <div className="flex justify-center mb-5 fade-up">
-                <Badge>Services</Badge>
-              </div>
-              <h1 className="fade-up d1 text-4xl font-semibold text-[#e8e0ff] md:text-5xl">
-                Our{" "}
-                <span className="text-[#e040fb]">Services</span>
-              </h1>
-              <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed fade-up d2"
-                style={{ color: "#9d8ec0" }}>
-                We provide end-to-end digital solutions designed to build, scale, and grow your brand
-                through strategy, content, and technology.
-              </p>
-            </div>
+          <div className="relative z-10 mx-auto max-w-6xl pt-14">
+  {/* Header */}
+  <div className="mb-14 max-w-xl fade-up">
+    {/* Pill badge */}
+    <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2 text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
+      <span className="h-2 w-2 rounded-full bg-[#7B0043]" />
+      Our Services
+      <span className="h-px w-5 bg-[#8f84b0]" />
+      {String(services.length).padStart(2, "0")} Offerings
+    </div>
 
-            {/* Services Grid */}
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {services.map((svc, i) => (
-                <Motion.div
-                  key={svc.title}
-                  initial={{ opacity: 0, y: 34, scale: 0.92 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.28 }}
-                  transition={{ duration: 0.68, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full"
-                >
-                <Link
-                  to={svc.path}
-                  className="service-card flex min-h-[455px] flex-col rounded-2xl p-6"
-                  style={{
-                    background: "rgba(255,255,255,.045)",
-                    border: "1px solid rgba(168,85,247,.22)",
-                  }}
-                >
-                  <div
-                    className="icon-theme svc-icon-wrap mb-6 flex h-11 w-11 items-center justify-center text-[#e8e0ff]"
-                    style={{
-                      background: "rgba(168,85,247,.16)",
-                      border: "1px solid rgba(168,85,247,.34)",
-                      transition: "background .3s, border-color .3s",
-                    }}
-                  >
-                    <ServiceIcon title={svc.title} />
-                  </div>
-                  <h3 className="mb-3 text-xl font-black leading-tight text-[#f5f3ff]">{svc.title}</h3>
-                  <p className="mb-5 text-sm leading-6" style={{ color: "#c9bdf0" }}>{svc.summary || svc.desc}</p>
+    {/* Title */}
+    <h1 className="fade-up d1 font-[Poppins,sans-serif] text-4xl font-bold bg-brand-gradient text-transparent bg-clip-text md:text-5xl">
+      Our Services
+    </h1>
 
-                  <ul className="mb-6 space-y-2">
-                    {(svc.features || []).map((feature) => (
-                      <li key={feature} className="flex items-start gap-3 text-sm leading-6" style={{ color: "#d7cdf5" }}>
-                        <svg
-                          className="mt-1 h-4 w-4 shrink-0 text-[#e040fb]"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m5 12 4 4L19 6" />
-                        </svg>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+    {/* Paragraph */}
+    <p className="fade-up d2 mt-3  text-base leading-relaxed tracking-wide text-[#B8B8D0]">
+      We provide end-to-end digital solutions designed to build, scale, and grow your brand
+      through strategy, content, and technology.
+    </p>
+  </div>
 
-                  <span className="mt-auto inline-flex items-center gap-3 text-sm font-bold text-[#f5f3ff]">
-                    Learn More
-                    <svg
-                      className="learn-arrow h-4 w-4 transition-transform"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m9 18 6-6-6-6" />
-                    </svg>
-                  </span>
-                </Link>
-                </Motion.div>
-              ))}
-            </div>
+  {/* Services Grid */}
+  <div className="grid grid-cols-1 gap-x-6 gap-y-5 pl-2 sm:grid-cols-2 xl:grid-cols-3">
+    {services.map((svc, i) => (
+      <Motion.div
+        key={svc.title}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.55, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="relative "
+      >
+        {/* Left accent bar behind the card */}
+        <span
+          aria-hidden="true"
+          className="absolute -left-[7px] bottom-[20%] top-[20%] w-[7px] rounded-l-md bg-gradient-to-b from-[#3a1fa8] to-[#b0179c]"
+        />
+
+        <Link
+          to={svc.path}
+          className="group relative z-10 flex  h-full  flex-col rounded-2xl border-2 border-[#8a2fc4]/50  p-7 transition-colors duration-300 hover:border-[#c026d3]/80 hover:bg-[#1c0e40]"
+        >
+          {/* Icon */}
+          <div className="flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-[#4a1a8f] to-[#7d1a86] text-white">
+            <ServiceIcon title={svc.title} />
           </div>
+
+          {/* Title */}
+          <h3 className="mt-4 font-[Poppins,sans-serif] text-[18px] font-bold leading-tight text-white">
+            {svc.title}
+          </h3>
+
+          {/* Description */}
+          <p className="mt-2 text-sm font-semibold leading-relaxed text-[#FFFFFFCC]">
+            {svc.summary || svc.desc}
+          </p>
+
+          {/* Learn More */}
+          <span className="mt-auto flex items-center gap-3 pt-4 font-[Poppins,sans-serif] text-base font-semibold text-white">
+  Learn More
+  <svg
+    className="h-8 w-8 transition-transform duration-300 group-hover:translate-x-1"
+    viewBox="0 0 24 24"
+    fill="none"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient
+        id="learnArrowGradient"
+        x1="0"
+        y1="0"
+        x2="24"
+        y2="24"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop offset="0%" stopColor="#6C2BFFE5" />
+        <stop offset="100%" stopColor="#FF2E9F99" />
+      </linearGradient>
+    </defs>
+    <path d="m9 18 6-6-6-6" stroke="url(#learnArrowGradient)" />
+  </svg>
+</span>
+        </Link>
+      </Motion.div>
+    ))}
+  </div>
+</div>
         </Reveal>
 
         {/* ══════════ PROCESS SECTION ══════════ */}
         <Reveal
           as="section"
-          className="relative overflow-hidden px-6 pb-20 pt-16"
-          style={{ background: "#1e1b3a" }}
+          className="relative overflow-hidden px-6 pb-20 pt-30"
+          // style={{ background: "#1e1b3a" }}
         >
           <div
             className="blob2 pointer-events-none absolute rounded-full opacity-20"
@@ -482,66 +485,58 @@ export default function Services() {
           />
 
           <div className="relative z-10 mx-auto max-w-6xl">
-            {/* Header */}
-            <div className="mb-12 text-center">
-              <div className="mb-4 flex justify-center">
-                <Badge>Process</Badge>
-              </div>
-              <h2 className="text-base font-semibold text-[#e8e0ff] md:text-lg">
-                How we'll work together
-              </h2>
-            </div>
 
-            {/* Process Steps */}
-            <div className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
-              {processSteps.map((step, i) => (
-                <Motion.div
-                  key={step.num}
-                  initial={{ opacity: 0, y: 34, scale: 0.92 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{ duration: 0.68, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative"
-                >
-                  <div
-                    className="process-card flex min-h-[190px] flex-col rounded-2xl p-6"
-                    style={{
-                      background: "rgba(255,255,255,.04)",
-                      border: "1px solid rgba(124,58,237,.13)",
-                    }}
-                  >
-                    <p
-                      className="mb-5 text-2xl font-bold"
-                      style={{ color: "#e8e0ff" }}
-                    >
-                      {step.num}
-                    </p>
-                    <h3 className="mb-2 text-sm font-semibold text-[#e8e0ff]">{step.title}</h3>
-                    <p className="text-xs leading-relaxed" style={{ color: "#9d8ec0" }}>{step.desc}</p>
-                  </div>
+  {/* Header */}
+  <div className="mb-14 text-center">
+    <div className="mb-4 flex justify-center">
+      <span className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2 text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
+        <span className="h-2 w-2 rounded-full bg-[#7B0043]" />
+        Process
+      </span>
+    </div>
+    <h2 className="text-sm font-bold tracking-wide text-white md:text-lg">
+      How we'll work together
+    </h2>
+  </div>
 
-                  {/* Arrow between steps */}
-                  {i < processSteps.length - 1 && (
-                    <div
-                      className="arrow-pulse absolute hidden items-center justify-center lg:flex"
-                      style={{
-                        right: "-18px",
-                        top: "50%",
-                        transform: "translateY(-50%)",
-                        zIndex: 10,
-                        color: "#e040fb",
-                        fontSize: "20px",
-                      }}
-                    >
-                      &rarr;
-                    </div>
-                  )}
-                </Motion.div>
-              ))}
-            </div>
+  {/* Timeline */}
+  <div className="relative mb-16 mt-20">
+    {/* Horizontal line behind the circles (desktop only) */}
+    <div
+      aria-hidden="true"
+      className="absolute left-[10%] right-[10%] top-8 hidden h-px bg-[linear-gradient(90deg,rgba(108,43,255,0.4)_0%,#FFFFFF_100%)] lg:block"
+    />
 
-            {/* CTA Banner */}
+    <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+      {processSteps.map((step, i) => (
+        <Motion.div
+          key={step.num}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="relative flex flex-col items-center"
+        >
+          {/* Number circle with glow */}
+          <div className="relative z-10 flex h-[63px] w-[63px] items-center justify-center rounded-full border border-[#6d3fd0]/40 bg-[#381783] text-lg font-bold text-white shadow-[0_0_22px_6px_rgba(109,40,217,0.45)]">
+          {step.num}
+        </div>
+
+          {/* Small connector from circle to card */}
+          <span aria-hidden="true" className="h-3 w-px bg-white/25" />
+
+          {/* Card */}
+          <div className="flex min-h-[128px]  w-full flex-col rounded-xl bg-[#6C2BFF1A] p-6">
+            <h3 className="mb-2 text-[18px] font-semibold text-white">{step.title}</h3>
+            <p className="text-[14px] whitespace-pre-line leading-relaxed text-[#FFFFFFB2]">{step.desc}</p>
           </div>
+        </Motion.div>
+      ))}
+    </div>
+  </div>
+
+  {/* CTA Banner */}
+</div>
         </Reveal>
         <ScaleCta />
       </main>

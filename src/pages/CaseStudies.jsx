@@ -284,7 +284,7 @@ const caseStudies = [
 ];
 
 function CaseCard({ study, index }) {
-  const { tag, category, title, problem, strategy, execution, stats, imgGradient, image, images } = study;
+  const { tag, category, title, problem, strategy, execution, stats, image, images, wide } = study;
   const [activeImage, setActiveImage] = useState(0);
   const displayImages = images || (image ? [image] : []);
   const selectedImage = displayImages[activeImage % Math.max(displayImages.length, 1)];
@@ -303,83 +303,70 @@ function CaseCard({ study, index }) {
     return { value, label: label.join(" ") };
   };
 
+  const details = [
+    { n: 1, heading: "Problem", text: problem },
+    { n: 2, heading: "Strategy", text: strategy },
+    { n: 3, heading: "Execution", text: execution },
+  ];
+
   return (
     <Motion.article
-      initial={{ opacity: 0, y: 34, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.18, margin: "0px 0px -40px 0px" }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.58, delay: Math.min(index * 0.08, 0.26), ease: [0.22, 1, 0.36, 1] }}
-      className="case-card relative overflow-hidden rounded-2xl"
-      style={{
-        background: "linear-gradient(135deg, rgba(30,27,58,.82), rgba(42,8,68,.72))",
-        border: "1px solid rgba(124,58,237,.14)",
-      }}
+      className="relative bg-[#6C2BFF1A] overflow-hidden rounded-3xl p-6 sm:p-10"
+      // style={{ background: "linear-gradient(180deg, #2a1260 0%, #1d0c45 100%)" }}
     >
-      <span className="absolute left-3 top-5 hidden text-xs font-semibold text-[#7c3aed]/45 md:block">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-
-      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_280px]">
-        <div className="flex flex-col justify-center px-6 py-8 md:pl-12 md:pr-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#a855f7]">
-            <span className="mr-3 text-[#7c3aed]">-</span>{category}
+      {/* Top row */}
+      <div className="flex items-start justify-between gap-6">
+        <div>
+          <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#a855f7]">
+            <span className="h-px w-3 bg-[#a855f7]" />
+            {category}
           </p>
-          <h2 className="mb-5 text-2xl font-bold leading-tight text-[#e8e0ff] md:text-3xl">
+          <h2 className="mt-3 font-[Poppins,sans-serif] text-xl font-semibold text-white sm:text-2xl">
             {title}
           </h2>
-
-          <div className="mb-6 space-y-3">
-            {[
-              { label: "Problem", text: problem },
-              { label: "Strategy", text: strategy },
-              { label: "Execution", text: execution },
-            ].map(({ label, text }) => (
-              <div key={label} className="grid grid-cols-1 gap-1 sm:grid-cols-[82px_1fr] sm:gap-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#9d8ec0]">{label}</p>
-                <p className="text-xs leading-relaxed text-[#9d8ec0]">{text}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 overflow-hidden rounded-xl border border-[#7c3aed]/20 sm:grid-cols-3">
-            {stats.map((stat, statIndex) => {
-              const { value, label } = splitStat(stat.text);
-              return (
-                <div
-                  key={stat.text}
-                  className={`px-5 py-3 ${statIndex > 0 ? "border-t border-[#7c3aed]/20 sm:border-l sm:border-t-0" : ""}`}
-                >
-                  <p className="text-xl font-black text-[#e8e0ff]">{value}</p>
-                  <p className="mt-1 text-xs capitalize text-[#9d8ec0]">{label}</p>
-                </div>
-              );
-            })}
-          </div>
         </div>
+        <span className="font-[Poppins,sans-serif] text-3xl font-medium text-[#FFFFFF80]">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
 
-        <div className="relative min-h-[260px] p-5 md:min-h-full md:p-6">
-          <div className="img-frame h-full min-h-[230px] rounded-xl border border-[#7c3aed]/15 bg-[#1e1b3a]/80">
-            <span className="img-tag">{tag}</span>
-            <div
-              className="relative h-full w-full"
-              style={{ background: imgGradient, minHeight: "230px" }}
-            >
+      {/* Body */}
+      <div
+        className={`mt-8 grid grid-cols-1 items-start gap-10 ${
+          wide
+            ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-12"
+            : "lg:grid-cols-[420px_1fr] lg:gap-x-16"
+        }`}
+      >
+        {/* Image frame */}
+        <div className={`relative mx-auto w-full ${wide ? "" : "max-w-[420px]"}`}>
+          <div className="rounded-[2rem] bg-[#342358] p-5">
+            <span className="mb-4 inline-block rounded-full bg-[#6C2BFF]/30 px-3 py-1 text-[10px] font-medium text-[#b79cff]">
+              {tag}
+            </span>
+
+            <div className="overflow-hidden rounded-2xl bg-[#1a1a1a]">
               {selectedImage && (
                 <img
                   src={selectedImage}
                   alt={`${title} ${activeImage + 1}`}
-                  className="absolute inset-0 h-full w-full object-contain p-3 pt-11"
+                  className="block h-auto w-full"
                 />
               )}
             </div>
           </div>
+
           {hasCarousel && (
-            <div className="pointer-events-none absolute inset-x-1 top-1/2 z-30 flex -translate-y-1/2 items-center justify-between md:inset-x-2">
+            <>
               <button
                 type="button"
                 onClick={showPreviousImage}
                 aria-label="Previous case study image"
-                className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-[#a855f7]/45 bg-[#0d0720]/85 text-[#e8e0ff] backdrop-blur transition-colors hover:bg-[#7c3aed]"
+                className="absolute left-0 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#8b3dff] bg-[#1d0c45] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white"
               >
                 <ArrowLeftIcon />
               </button>
@@ -387,12 +374,44 @@ function CaseCard({ study, index }) {
                 type="button"
                 onClick={showNextImage}
                 aria-label="Next case study image"
-                className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-[#a855f7]/45 bg-[#0d0720]/85 text-[#e8e0ff] backdrop-blur transition-colors hover:bg-[#7c3aed]"
+                className="absolute right-0 top-1/2 flex h-8 w-8 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-[#8b3dff] bg-[#1d0c45] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white"
               >
                 <ArrowRightIcon />
               </button>
-            </div>
+            </>
           )}
+        </div>
+
+        {/* Right column */}
+        <div className={wide ? "lg:pt-6" : "lg:pt-14"}>
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-4 border-y border-white/30 py-6">
+            {stats.map((stat) => {
+              const { value, label } = splitStat(stat.text);
+              return (
+                <div key={stat.text}>
+                  <p className="font-[Poppins,sans-serif] text-xl font-semibold bg-brand-gradient text-transparent  bg-clip-text sm:text-2xl">
+                    {value}
+                  </p>
+                  <p className="mt-1 text-[11px] capitalize text-[#FFFFFFB2] sm:text-xs">{label}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Problem / Strategy / Execution */}
+          <div className="mt-12 space-y-7">
+            {details.map((item) => (
+              <div key={item.heading}>
+                <h3 className="font-[Poppins,sans-serif] text-lg font-semibold text-white">
+                  {item.n}. {item.heading}
+                </h3>
+                <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[#FFFFFF99]">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </Motion.article>
@@ -419,49 +438,58 @@ export default function CaseStudies() {
   return (
     <>
       <style>{globalStyles}</style>
-      <main className="min-h-screen overflow-x-hidden bg-[#0d0720] text-[#e8e0ff]">
-        <section className="relative overflow-hidden px-6 pb-16 pt-24">
-          <div
-            className="blob1 pointer-events-none absolute rounded-full opacity-25"
-            style={{ width: 500, height: 500, background: "#1e1b3a", filter: "blur(110px)", top: "-160px", left: "-160px" }}
-          />
-          <div
-            className="blob2 pointer-events-none absolute rounded-full opacity-15"
-            style={{ width: 320, height: 320, background: "#a855f7", filter: "blur(90px)", top: "40px", right: "-80px" }}
-          />
+     <main className="min-h-screen overflow-x-hidden bg-[#150a31] text-[#e8e0ff]">
+  {/* Header */}
+  <section className="relative overflow-hidden px-6 pb-12 pt-24">
+    <div
+      className="blob1 pointer-events-none absolute rounded-full opacity-25"
+      style={{ width: 500, height: 500, background: "#1e1b3a", filter: "blur(110px)", top: "-160px", left: "-160px" }}
+    />
+    <div
+      className="blob2 pointer-events-none absolute rounded-full opacity-15"
+      style={{ width: 320, height: 320, background: "#a855f7", filter: "blur(90px)", top: "40px", right: "-80px" }}
+    />
 
-          <div className="relative z-10 mx-auto max-w-3xl text-center pt-5">
-            <div className="fade-up mb-5 flex justify-center">
-              <Badge>Case Studies</Badge>
-            </div>
-            <h1 className="fade-up d1 text-4xl font-semibold text-[#e8e0ff] md:text-5xl">
-              Real Results. <span className="text-[#e040fb]">Real Impact</span>
-            </h1>
-            <p className="fade-up d2 mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#9d8ec0]">
-              A look at how strategy, content, and execution come together to deliver real results.
-            </p>
-          </div>
-        </section>
+    <div className="relative z-10 mx-auto max-w-6xl pt-5">
+       <div className="mb-4 flex">
+      <span className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2 text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#7B0043]" />
+        case studies
+      </span>
+    </div>
+      <h1 className="fade-up d1 font-[Poppins,sans-serif] text-4xl font-semibold text-white md:text-5xl">
+        Real Results.{" "}
+        <span className="bg-brand-gradient bg-clip-text text-transparent">
+          Real Impact
+        </span>
+      </h1>
 
-        <section className="relative px-6 pb-20">
-          <div
-            className="blob3 pointer-events-none absolute rounded-full opacity-15"
-            style={{ width: 400, height: 400, background: "#7c3aed", filter: "blur(100px)", top: "30%", right: "-100px" }}
-          />
-          <div
-            className="blob1 pointer-events-none absolute rounded-full opacity-10"
-            style={{ width: 350, height: 350, background: "#7c3aed", filter: "blur(90px)", bottom: "10%", left: "-80px" }}
-          />
+      <p className="fade-up d2 mt-4 max-w-xl text-lg leading-relaxed text-[#FFFFFFB2]">
+        A look at how strategy, content, and execution come together to deliver real results.
+      </p>
+    </div>
+  </section>
 
-          <div className="relative z-10 mx-auto max-w-6xl space-y-6">
-            {caseStudies.map((study, index) => (
-              <CaseCard key={`${study.title}-${index}`} study={study} index={index} />
-            ))}
-          </div>
-        </section>
+  {/* Cards */}
+  <section className="relative px-6 pb-20">
+    <div
+      className="blob3 pointer-events-none absolute rounded-full opacity-15"
+      style={{ width: 400, height: 400, background: "#A855F7", filter: "blur(100px)", top: "30%", right: "-100px" }}
+    />
+    <div
+      className="blob1 pointer-events-none absolute rounded-full opacity-10"
+      style={{ width: 350, height: 350, background: "#7c3aed", filter: "blur(90px)", bottom: "10%", left: "-80px" }}
+    />
 
-        <ScaleCta />
-      </main>
+    <div className="relative z-10 mx-auto max-w-6xl space-y-6">
+      {caseStudies.map((study, index) => (
+        <CaseCard key={`${study.title}-${index}`} study={study} index={index} />
+      ))}
+    </div>
+  </section>
+
+  <ScaleCta />
+</main>
     </>
   );
 }

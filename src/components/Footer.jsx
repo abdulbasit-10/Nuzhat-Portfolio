@@ -189,14 +189,14 @@ export default function Footer() {
   {/* Phone */}
   <div className="mb-2 flex items-center gap-2">
     <span className="flex h-8 w-8 shrink-0 items-center justify-center text-green-400">
-      <MailIcon />
+      {/* <MailIcon /> */}
     </span>
 
     <a
       // href={`tel:${phoneNumber}`}
       className="transition-colors hover:text-[#a855f7]"
     >
-      {phoneNumber}
+      {/* {phoneNumber} */}
     </a>
   </div>
 

@@ -44,7 +44,7 @@ export default function Header() {
         <div className="hidden min-w-[130px] justify-end pr-3 md:flex">
           <Link
             to="/contact"
-            className="inline-flex h-9 items-center justify-center rounded-full border border-transparent bg-gradient-to-r from-[#6C2BFFB2] to-[#FF2E9FCC] px-6 text-xs font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
+            className="inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-[#6C2BFFB2] to-[#FF2E9FCC] px-6 text-xs font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
           >
             Contact
           </Link>

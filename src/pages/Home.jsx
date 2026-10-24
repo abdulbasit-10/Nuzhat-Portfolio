@@ -22,6 +22,7 @@ import ScaleCta from "../components/ScaleCta";
 import { motion as Motion } from "framer-motion";
 import { MotionCard, Reveal } from "../components/MotionPrimitives";
 import basitImage from "../assets/testimonials/basit.jpg";
+import Quote1 from "../assets/icons/quote1.svg";
 
 const globalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
@@ -56,14 +57,14 @@ const globalStyles = `
   .blob3 { animation: blobFloat  14s ease-in-out infinite reverse; }
 
   .card-hover {
-    box-shadow: 0 18px 55px rgba(13,7,32,.22);
+    box-shadow: 0 14px 40px rgba(13,7,32,.2);
     transition: border-color .3s, background .3s, box-shadow .3s, transform .3s;
   }
   .card-hover:hover {
-    border-color: rgba(168,85,247,.58) !important;
+    border-color: rgba(168,85,247,.62) !important;
     background: linear-gradient(180deg, rgba(53,20,75,.94), rgba(70,15,76,.9)) !important;
-    box-shadow: 0 24px 70px rgba(124,58,237,.24);
-    transform: translateY(-6px);
+    box-shadow: 0 20px 58px rgba(124,58,237,.24);
+    transform: translateY(-4px);
   }
   .service-image {
     transition: transform .8s cubic-bezier(.22,1,.36,1), filter .8s cubic-bezier(.22,1,.36,1);
@@ -76,7 +77,7 @@ const globalStyles = `
   .btn-primary {
     background: linear-gradient(107.82deg, rgba(82, 11, 248, 0.7) 33.92%, rgba(255, 46, 159, 0.8) 98.85%);
     color: #e8e0ff;
-    border: 1px solid transparent;
+    // border: 1px solid transparent;
     // border-radius: 120px;
     padding: 10px 40px;
     font-family: 'DM Sans', sans-serif;
@@ -162,18 +163,24 @@ const ServiceCard = ({ title, desc, path = "/services", index = 0 }) => (
     className="h-full"
   >
     <Link
-      to={path}
-      className="card-hover flex h-full min-h-[241px] flex-col items-center  overflow-hidden rounded-2xl border-0 px-8 py-4 text-center"
-      style={{ background: "linear-gradient(236.16deg, rgba(108, 43, 255, 0.45) 1.52%, rgba(255, 46, 159, 0.4) 98.48%)" }}
+  to={path}
+  className="group flex h-full min-h-[136px] rounded-2xl bg-[#A855F71A] p-6 text-left transition-colors duration-300 hover:border-[#a855f7]/60"
+>
+  <div className="flex w-full items-start gap-5">
+    {/* Icon box */}
+    <div
+      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-[#f8f5ff] [&>svg]:h-6 [&>svg]:w-6 bg-brand-gradient transition-colors duration-300 group-hover:bg-brand-gradient-hover"
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#00000059] text-[#f8f5ff]">
-        <ServiceIcon index={index} />
-      </div>
-      <div>
-        <h3 className="mt-4 mb-2 text-xs font-bold leading-[1.50] text-white sm:text-lg">{title}</h3>
-        <p className="text-[10px] mt-4 leading-4 text-[#d8c9e6] sm:text-sm">{desc}</p>
-      </div>
-    </Link>
+      <ServiceIcon index={index} />
+    </div>
+
+    {/* Text */}
+    <div className="min-w-0 flex-1">
+      <h3 className="text-base font-bold leading-6 text-white sm:text-lg">{title}</h3>
+      <p className="mt-2 text-xs leading-5 text-[#c9bdf0] sm:text-sm">{desc}</p>
+    </div>
+  </div>
+</Link>
   </Motion.div>
 );
 
@@ -350,21 +357,22 @@ function AnimatedStat({ value, label, delay = 0 }) {
 
 const TestimonialCard = ({ image, initials, name, role, quote, featured = false }) => (
   <article
-    className={`relative overflow-hidden rounded-2xl px-5 py-4 transition-all duration-500 md:origin-center ${
+    className={`relative overflow-hidden border-2 border-gray-600 rounded-md px-5 py-5 transition-all duration-500 md:origin-center   ${
       featured
-        ? "z-20 min-h-[205px] scale-100 opacity-100 md:scale-105 md:px-6 md:py-5"
-        : "z-10 min-h-[178px] scale-95 opacity-70 md:scale-90"
+        ? "z-20 min-h-[196px] scale-100 opacity-100 md:px-6 md:py-6"
+        : "z-10 min-h-[184px] scale-95 opacity-45 md:scale-95"
     }`}
     style={{
-      background: featured
-        ? "linear-gradient(110deg, #8b1c9e 0%, #6b20c8 52%, #4721d0 100%)"
-        : "linear-gradient(110deg, rgba(139,28,158,.72) 0%, rgba(107,32,200,.72) 52%, rgba(71,33,208,.72) 100%)",
-      border: "0",
-      boxShadow: featured ? "0 24px 70px rgba(124,58,237,.34)" : "none",
+      background: "#281F3B",
+      // border: "1px solid rgba(232,224,255,0.22)",
+      boxShadow: featured ? "0 18px 42px rgba(0,0,0,0.22)" : "none",
     }}
   >
-    <span className="absolute right-4 top-1 text-[6.5rem] font-black leading-none text-[#e8e0ff]/12">”</span>
-    <div className="relative z-10 mb-3 flex items-center gap-3">
+    <span className="absolute right-6 top-3 flex  text-[#423C63]">
+  <img src={Quote1} alt="Quote1" className="h-14 w-14" />
+  {/* <img src={Vector} alt="Vector" className="h-10 w-10" /> */}
+</span>
+    <div className="relative z-10 mb-4 flex items-center gap-3">
       <div
         className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-xs font-bold text-[#e8e0ff] ring-2 ring-[#8b3bd1]/40"
         style={{ background: "linear-gradient(135deg,#e040fb,#7c3aed)" }}
@@ -380,13 +388,13 @@ const TestimonialCard = ({ image, initials, name, role, quote, featured = false 
         <p className="text-xs leading-tight text-[#e8e0ff]/80">{role}</p>
       </div>
     </div>
-    <div className="relative z-10 mb-3 flex items-center gap-0.5 text-lg leading-none text-[#7c3aed]">
+    <div className="relative z-10 mb-3 flex items-center gap-0.5 text-base leading-none text-[#7c3aed]">
       {Array.from({ length: 5 }).map((_, index) => (
         <span key={index}>★</span>
       ))}
-      <span className="ml-2 text-sm font-bold text-[#e8e0ff]">5.0</span>
+      <span className="ml-2 text-xs font-bold text-[#6C2BFF]">5.0</span>
     </div>
-    <p className="relative z-10 line-clamp-4 text-xs leading-snug text-[#e8e0ff]">
+    <p className="relative z-10 line-clamp-3 text-[13px] leading-[1.45] text-[#F9FAFB]">
       {quote}
     </p>
   </article>
@@ -404,7 +412,7 @@ export default function Home() {
     { title: "Content Strategy & Brand Positioning", path: "/content-strategy", desc: "Data-driven content systems that align with your brand goals.", image: galleryBrandSprint },
     { title: "Social Media Growth & Management", path: "/social-media-management", desc: "End-to-end social presence — planning, creation, engagement..", image: gallerySocialMedia },
     { title: "Copywriting", path: "/copywriting", desc: "High-converting copy for websites, ads, landing and social media that drives action. ", image: galleryContentScripts },
-    { title: "SScript writing & Video Content ", path: "/scriptwriting", desc: "Scripts and concepts engineered for retention and conversion.", image: galleryScriptwriting },
+    { title: "Script writing & Video Content ", path: "/scriptwriting", desc: "Scripts and concepts engineered for retention and conversion.", image: galleryScriptwriting },
     { title: "Paid Advertising", path: "/paid-advertising", desc: "Meta, Google, and TikTok campaigns built for measurable ROI.", image: galleryAdCreative },
     { title: "SEO Content", path: "/seo-content", desc: "Search-optimized content that ranks, attracts, and converts.", image: gallerySeo },
   ];
@@ -524,7 +532,20 @@ export default function Home() {
     { text: "Focus on ROI, not vanity metrics" ,
       description: "I prioritize return on investment (ROI) over vanity metrics, focusing on strategies and content that deliver tangible business results and growth."
     },
+    { text: "Speed without technical debt" ,
+      description: "Rapid execution frameworks that compress go-to-market timelines while preserving architectural integrity."
+    },
   ];
+// Put this above your component (full class names so Tailwind doesn't purge them)
+// Rows: 7/5, 5/7, 7/5
+const spans = [
+  "lg:col-span-7",
+  "lg:col-span-5",
+  "lg:col-span-5",
+  "lg:col-span-7",
+  "lg:col-span-7",
+  "lg:col-span-5",
+];
 
   return (
     <>
@@ -647,7 +668,8 @@ export default function Home() {
               </p>
             </Reveal>
 
-            <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+            <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s, index) => <ServiceCard key={s.title} {...s} index={index} />)}
             </div>
 
@@ -690,7 +712,7 @@ export default function Home() {
     />
 
     <p
-      className="playfair relative z-10 text-5xl font-black italic leading-none text-white sm:text-6xl"
+      className="playfair relative z-10 bottom-2 text-5xl font-black italic leading-none text-white sm:text-6xl"
       style={{
         textShadow: "0 4px 5px rgba(0, 0, 0, 0.6)",
       }}
@@ -741,82 +763,83 @@ export default function Home() {
                 execution engineered for sustainable enterprise growth.</p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {whyItems.map((w, index) => (
-  <MotionCard
-    key={w.text}
-    delay={index * 0.06}
-    className={`why-item relative ${
-      index === 3 ? "lg:col-start-2" : ""
-    }`}
-  >
-    <div
-      className="why-card flex flex-col rounded-[22px] p-6 sm:p-7 " 
-      style={{
-        background:
-          "linear-gradient(110deg, rgba(255,255,255,0.15) 0%, rgba(108,43,255,0.25) 40%, rgba(255,46,159,0.08) 70%, rgba(255,255,255,0.12) 100%)",
-        border: "1px solid rgba(255,255,255,0.04)",
-      }}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+  {whyItems.map((w, index) => (
+    <MotionCard
+      key={w.text}
+      delay={index * 0.06}
+      className={`why-item relative ${spans[index]}`}
     >
-      {/* Icon and title */}
-      <div className="mb-4 flex items-center gap-4 ">
-        {/* Icon */}
-        <div
-          className="why-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-          style={{
-            background:
-              "linear-gradient(135deg, #7c3aed 0%, #e040fb 100%)",
-            boxShadow: "0 0 22px rgba(224,64,251,0.35)",
-          }}
-        >
-          <WhyIcon text={w.text} />
+      <div
+        className="why-card flex h-full flex-col rounded-[22px] p-6 sm:p-7"
+        style={{
+          background:
+            "linear-gradient(110deg, rgba(255,255,255,0.15) 0%, rgba(108,43,255,0.25) 40%, rgba(255,46,159,0.08) 70%, rgba(255,255,255,0.12) 100%)",
+          border: "1px solid rgba(255,255,255,0.04)",
+        }}
+      >
+        {/* Icon and title */}
+        <div className="mb-4 flex items-center gap-4">
+          <div
+            className="why-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+            style={{
+              background: "linear-gradient(135deg, #7c3aed 0%, #e040fb 100%)",
+              boxShadow: "0 0 22px rgba(224,64,251,0.35)",
+            }}
+          >
+            <WhyIcon text={w.text} />
+          </div>
+
+          <h3 className="text-sm font-bold leading-6 tracking-wide text-white sm:text-base">
+            {w.text}
+          </h3>
         </div>
 
-        {/* Title */}
-        <h3 className="text-sm font-bold leading-6 tracking-wide text-white sm:text-base">
-          {w.text}
-        </h3>
+        {/* Description */}
+        <p className="text-xs font-normal leading-6 text-[#a99bbf] sm:text-sm">
+          {w.description}
+        </p>
       </div>
+    </MotionCard>
+  ))}
+</div>
+          </div>
+        </section>
 
-      {/* Description */}
-      <p className="text-xs font-normal leading-6 text-[#a99bbf] sm:text-sm">
-        {w.description}
+       <section className="relative overflow-hidden py-20 sm:py-24" style={{ background: "#0d0720" }}>
+  {/* Header stays inside the constrained container */}
+  <div className="relative z-10 mx-auto max-w-6xl px-6">
+    <Reveal className="relative mb-10 text-center sm:mb-14">
+      <h2 className="mx-auto max-w-xl text-3xl font-semibold leading-[1.15] text-white sm:text-4xl md:text-[44px]">
+        Testimonials That
+        <br />
+        Speak to{" "}
+        <span className="bg-brand-gradient bg-clip-text font-semibold text-transparent">
+          My Results
+        </span>
+      </h2>
+      <p className="mx-auto mt-5 max-w-[620px] text-[11px] font-bold leading-[1.55] text-[#F9FAFB] sm:text-sm">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed congue interdum ligula a dignissim. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lobortis orci elementum egestas lobortis.
       </p>
+    </Reveal>
+  </div>
+
+  {/* Full-width row: outside the max-w container, no section padding */}
+  <div className="relative z-10 w-full py-3">
+    <div className="flex justify-center gap-5 md:gap-7">
+      {visibleTestimonials.map((testimonial, index) => (
+        <div
+          key={`${testimonial.name}-${testimonialIndex}-${index}`}
+          className={`w-[88vw] max-w-[620px] shrink-0 md:w-[560px] lg:w-[620px] ${
+            index === 1 ? "" : "hidden md:block"
+          }`}
+        >
+          <TestimonialCard {...testimonial} featured={index === 1} />
+        </div>
+      ))}
     </div>
-  </MotionCard>
-))}
-            </div>
-          </div>
-        </section>
-
-        <section className="relative overflow-hidden px-6 py-16 sm:py-20" style={{ background: "#0d0720" }}>
-          <div className="blob2 pointer-events-none absolute rounded-full opacity-20"
-            style={{ width: 380, height: 380, background: "#a855f7", filter: "blur(90px)", top: "-80px", right: "-120px" }} />
-
-          <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal className="relative mb-10 text-center sm:mb-14">
-              <h2 className="mx-auto max-w-xl text-3xl font-black leading-tight text-transparent sm:text-4xl md:text-5xl"
-                style={{ backgroundImage: "linear-gradient(90deg, #7c3aed 0%, #e040fb 100%)", backgroundClip: "text", WebkitBackgroundClip: "text" }}>
-                Testimonials That
-                <br />
-                Speak to My Results
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl text-xs text-[#e8e0ff] sm:text-sm">
-                A few words from brands and founders who have worked through the strategy with me.
-              </p>
-            </Reveal>
-
-            <div className="mx-auto max-w-6xl overflow-visible py-3">
-              <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-3 md:gap-5">
-                {visibleTestimonials.map((testimonial, index) => (
-                  <div key={`${testimonial.name}-${testimonialIndex}-${index}`} className={index === 1 ? "" : "hidden md:block"}>
-                    <TestimonialCard {...testimonial} featured={index === 1} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+  </div>
+</section>
 
         {/* ══════════ WHY ME ══════════ */}
         <ScaleCta />
