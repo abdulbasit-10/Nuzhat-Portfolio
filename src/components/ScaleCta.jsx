@@ -3,17 +3,28 @@ import { motion as Motion } from "framer-motion";
 // import ctaFrame from "../assets/portfolio/testimonials-cta-frame.png";
 import image from "../assets/portfolio/image.png";
 import { Reveal } from "./MotionPrimitives";
-export default function ScaleCta() {
 
-  function ArrowIcon() {
+function ArrowIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M5 12H19M12 19L19 12L12 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-</svg>
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5 12H19M12 19L19 12L12 5"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="white"
+      />
+    </svg>
   );
 }
 
-
+export default function ScaleCta() {
   return (
     <Reveal as="section" className="relative overflow-hidden  px-6 py-16 sm:py-20">
       <div className="relative mx-auto max-w-7xl pt-20 md:pt-12">
@@ -41,19 +52,20 @@ export default function ScaleCta() {
         >
           <div className="relative z-10 ml-auto max-w-xl">
             <h2 className="text-3xl font-black leading-tight text-white sm:text-4xl">
-             Let’s work together
+              Let’s work together
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-xs leading-6 text-[#e8e0ff] sm:text-base md:mx-0">
-            Ready to grow your brand with content that performs?
+              Ready to grow your brand with content that performs?
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
               <Link
                 to="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient py-2 px-6 text-xs font-bold text-white transition-colors hover:bg-brand-gradient-hover sm:text-sm"
               >
-               Book a Call <span>
-                <ArrowIcon className="h-3 w-3" />
-               </span>
+                Book a Call{" "}
+                <span>
+                  <ArrowIcon />
+                </span>
               </Link>
               <Link
                 to="/contact"

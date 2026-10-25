@@ -86,8 +86,8 @@ const socialLinks = [
 ];
 
 const emailAddress = "ceo@nuzhatqureshi.com";
-const phoneNumber = "+92 300 1234567";
-const address = "123 Main Street, City, Country";
+// const phoneNumber = "+92 300 1234567";
+// const address = "123 Main Street, City, Country";
 const gmailComposeLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
 export default function Footer() {
   return (
