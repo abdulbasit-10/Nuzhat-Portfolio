@@ -375,7 +375,7 @@ export default function Services() {
             style={{ width: 360, height: 360, background: "#7c3aed", filter: "blur(100px)", bottom: "60px", left: "40%" }}
           />
 
-          <div className="relative z-10 mx-auto max-w-6xl pt-14">
+          <div className="relative z-10 mx-auto max-w-6xl pt-25">
   {/* Header */}
   <div className="mb-14 max-w-xl fade-up">
     {/* Pill badge */}
@@ -472,7 +472,7 @@ export default function Services() {
         {/* ══════════ PROCESS SECTION ══════════ */}
         <Reveal
           as="section"
-          className="relative overflow-hidden px-6 pb-20 pt-30"
+          className="relative overflow-hidden px-6 pb-20 pt-20"
           // style={{ background: "#1e1b3a" }}
         >
           <div
@@ -487,8 +487,8 @@ export default function Services() {
           <div className="relative z-10 mx-auto max-w-6xl">
 
   {/* Header */}
-  <div className="mb-14 text-center">
-    <div className="mb-4 flex justify-center">
+  <div className="mb-14 text-center ">
+    <div className="mb-4 flex justify-center ">
       <span className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2 text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
         <span className="h-2 w-2 rounded-full bg-[#7B0043]" />
         Process

@@ -27,7 +27,7 @@ function ArrowIcon() {
 export default function ScaleCta() {
   return (
     <Reveal as="section" className="relative overflow-hidden  px-6 py-16 sm:py-20">
-      <div className="relative mx-auto max-w-7xl pt-20 md:pt-12">
+      <div className="relative mx-auto max-w-6xl pt-20 md:pt-12">
         <Motion.div
           initial={{ opacity: 0, x: -120 }}
           whileInView={{ opacity: 1, x: 0 }}

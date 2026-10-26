@@ -311,17 +311,25 @@ function AnimatedStat({ value, label, delay = 0 }) {
   const numericValue = Number.parseInt(value, 10) || 0;
   const suffix = value.replace(/^-?\d+/, "");
   const [displayValue, setDisplayValue] = useState(0);
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    let rafId = null;
-    const startTime = performance.now();
+    if (prefersReducedMotion) {
+      return undefined;
+    }
+
     const duration = 1800;
+    let rafId = null;
+    let startTime = null;
 
     const tick = (timestamp) => {
+      if (startTime === null) startTime = timestamp;
+
       const progress = Math.min((timestamp - startTime) / duration, 1);
       const easedProgress = 1 - Math.pow(1 - progress, 3);
-      const nextValue = Math.round(numericValue * easedProgress);
-      setDisplayValue(nextValue);
+      setDisplayValue(Math.round(numericValue * easedProgress));
 
       if (progress < 1) {
         rafId = requestAnimationFrame(tick);
@@ -329,6 +337,7 @@ function AnimatedStat({ value, label, delay = 0 }) {
     };
 
     const timeoutId = window.setTimeout(() => {
+      setDisplayValue(0);
       rafId = requestAnimationFrame(tick);
     }, delay);
 
@@ -336,7 +345,7 @@ function AnimatedStat({ value, label, delay = 0 }) {
       window.clearTimeout(timeoutId);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [numericValue, delay]);
+  }, [numericValue, delay, prefersReducedMotion]);
 
   return (
     <div className="stat-card flex h-[133px] items-center justify-center gap-2 px-4 py-5 text-center md:px-6">
@@ -345,13 +354,67 @@ function AnimatedStat({ value, label, delay = 0 }) {
 <path d="M20 6L9 17L4 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#7B0043"/>
 </svg>  
       </span>
-      <span className="text-lg font-black leading-none tracking-tight text-[#e8e0ff] md:text-xl">
-        {displayValue}{suffix}
+      <span className="text-lg font-black leading-none tracking-tight text-[#e8e0ff] md:text-2xl">
+        {prefersReducedMotion ? numericValue : displayValue}{suffix}
       </span>
       <span className="max-w-[220px] text-lg font-semibold leading-snug text-[#e8e0ff]">
         {label}
       </span>
     </div>
+  );
+}
+
+function AnimatedResultValue({ value, delay = 0 }) {
+  const numericText = value.match(/^-?\d+(?:\.\d+)?/)?.[0] || "0";
+  const numericValue = Number.parseFloat(numericText);
+  const suffix = value.slice(numericText.length);
+  const decimalPlaces = numericText.includes(".") ? numericText.split(".")[1].length : 0;
+  const [displayValue, setDisplayValue] = useState(0);
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      return undefined;
+    }
+
+    const duration = 4800;
+    let rafId = null;
+    let startTime = null;
+
+    const tick = (timestamp) => {
+      if (startTime === null) startTime = timestamp;
+
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      setDisplayValue(numericValue * easedProgress);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const timeoutId = window.setTimeout(() => {
+      setDisplayValue(0);
+      rafId = requestAnimationFrame(tick);
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [delay, numericValue, prefersReducedMotion]);
+
+  const formattedValue = prefersReducedMotion
+    ? numericText
+    : displayValue.toFixed(decimalPlaces);
+
+  return (
+    <>
+      {formattedValue}
+      {suffix}
+    </>
   );
 }
 
@@ -553,8 +616,8 @@ const spans = [
       <main className="min-h-screen overflow-x-hidden" style={{ background: "#0d0720", color: "#e8e0ff" }}>
 
         {/* ══════════ HERO ══════════ */}
-        <section className="relative overflow-hidden px-4 pb-0  sm:px-6" style={{ background: "#140730" }}>
-          <div className="relative z-10 mx-auto max-w-7xl">
+        <section className="relative overflow-hidden px-4 pb-0  pt-[88px]  sm:px-6" style={{ background: "#140730" }}>
+          <div className="relative z-10 mx-auto max-w-7xl ">
             <div className="grid min-h-[360px] w-full grid-cols-1 overflow-hidden  md:grid-cols-[1.35fr_1.35fr]">
               <div className="flex flex-col justify-center  text-left sm:px-12 md:px-14 ">
                 <h1 className="fade-up text-5xl font-black leading-[0.92] tracking-tight text-white sm:text-6xl md:text-[8rem] ">
@@ -692,14 +755,14 @@ const spans = [
             <div className="grid grid-cols-1 gap-[141px] md:grid-cols-3">
               {results.map((r) => (
                <MotionCard
-  key={r.label}
-  delay={results.indexOf(r) * 0.08}
-  className="stat-card flex min-h-[406px] min-w-[306px] flex-col items-center  rounded-xl px-6 py-8 text-center"
-  style={{
-    background:
-      "linear-gradient(209.07deg, rgba(108, 43, 255, 0.2) 7.02%, rgba(255, 46, 159, 0.2) 97.21%)",
-  }}
->
+            key={r.label}
+            delay={results.indexOf(r) * 0.08}
+            className="stat-card flex min-h-[406px] min-w-[306px] flex-col items-center  rounded-xl px-6 py-8 text-center"
+            style={{
+              background:
+                "linear-gradient(209.07deg, rgba(108, 43, 255, 0.2) 7.02%, rgba(255, 46, 159, 0.2) 97.21%)",
+            }}
+            >
   {/* Number with glowing circle behind it */}
   <div className="relative mb-8 mt-4 flex h-[100px] w-full items-center justify-center ">
     <div
@@ -717,7 +780,7 @@ const spans = [
         textShadow: "0 4px 5px rgba(0, 0, 0, 0.6)",
       }}
     >
-      {r.value}
+      <AnimatedResultValue value={r.value} delay={results.indexOf(r) * 80} />
     </p>
     
   </div>

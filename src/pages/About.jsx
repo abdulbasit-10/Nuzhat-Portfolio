@@ -137,10 +137,7 @@ const StrengthItem = ({ label, index = 0 }) => (
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
     viewport={{ once: true, amount: 0.4 }}
     transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    className="strength-hover flex w-full items-center gap-4 py-4 text-left cursor-default"
-    style={{
-      background: "transparent",
-    }}
+    className=" flex w-full items-center bg-[#281F3B] gap-4 py-2 px-4  rounded-3xl text-left cursor-default " 
   >
     <span
       className="w-8 shrink-0 text-base  py-4 font-bold tracking-[0.10em] bg-brand-gradient text-transparent bg-clip-text"
@@ -266,7 +263,7 @@ export default function AboutPage() {
             }}
           />
 
-          <div className="relative z-10 mx-auto max-w-6xl px-6 py-20">
+          <div className="relative z-10 mx-auto max-w-6xl px-6  py-40">
             {/* ── Header ── */}
             {/* ── Photo + Story ── */}
             <div className="mb-20 grid grid-cols-1 items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
@@ -328,7 +325,7 @@ export default function AboutPage() {
 
         {/* ════════════ STRENGTHS SECTION ════════════ */}
         <Reveal as="section"
-          className="relative px-6 py-16 md:py-20"
+          className="relative px-6 py-16 md:py-15"
           // style={{ background: "linear-gradient(180deg, #0d0720 0%, #1e1b3a 100%)" }}
         >
           <div
@@ -342,7 +339,7 @@ export default function AboutPage() {
           />
 
           <div
-            className="relative z-10 mx-auto w-full max-w-3xl px-8 py-10 text-center md:px-14 md:py-0"
+            className="relative z-10 mx-auto w-full max-w-7xl  px-8 py-10 text-center pb-6 md:pb-20 md:px-14 md:py-0"
             // style={{ background: "rgba(20, 7, 48, 0.72)" }}
           >
             <div className="mb-5 flex justify-center">
@@ -352,7 +349,7 @@ export default function AboutPage() {
               Core Strengths
             </h2>
 
-            <div className="mt-14">
+            <div className="mt-14 grid grid-cols-1 gap-6  md:grid-cols-2 ">
               {[
                 { icon: "✦", label: "Creative Leadership" },
                 { icon: "📈", label: "Performance Marketing" },

@@ -17,17 +17,24 @@
 }
 
 
-* {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
 
-*::-webkit-scrollbar {
-  display: none;
+::-webkit-scrollbar-track {
+  background: #140730;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6c2bff, #ff2e9f);
+  border-radius: 999px;
 }
 
 html {
   background: var(--color-background);
+  scrollbar-width: thin;
+  scrollbar-color: #6c2bff #140730;
 }
 .btn{
   background: linear-gradient(107.82deg, rgba(108, 43, 255, 0.7) 33.92%, rgba(255, 46, 159, 0.8) 98.85%);

@@ -315,11 +315,11 @@ function CaseCard({ study, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.58, delay: Math.min(index * 0.08, 0.26), ease: [0.22, 1, 0.36, 1] }}
-      className="relative bg-[#6C2BFF1A] overflow-hidden rounded-3xl p-6 sm:p-10"
+      className="relative bg-[#6C2BFF1A] overflow-hidden rounded-3xl p-6 sm:p-8"
       // style={{ background: "linear-gradient(180deg, #2a1260 0%, #1d0c45 100%)" }}
     >
       {/* Top row */}
-      <div className="flex items-start justify-between gap-6">
+      <div className="flex items-start justify-between gap-6 ">
         <div>
           <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#a855f7]">
             <span className="h-px w-3 bg-[#a855f7]" />
@@ -338,8 +338,8 @@ function CaseCard({ study, index }) {
       <div
         className={`mt-8 grid grid-cols-1 items-start gap-10 ${
           wide
-            ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-12"
-            : "lg:grid-cols-[420px_1fr] lg:gap-x-16"
+            ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-12 "
+            : "lg:grid-cols-[390px_1fr] lg:gap-x-16"
         }`}
       >
         {/* Image frame */}
@@ -434,21 +434,84 @@ function ArrowRightIcon() {
   );
 }
 
+function CaseStudiesPagination({ currentPage, totalPages, onPageChange, onPrevious, onNext }) {
+  if (totalPages <= 1) {
+    return null;
+  }
+
+  return (
+    <nav className="flex items-center justify-center  gap-8 mt-20" aria-label="Case studies pagination ">
+      <button
+        type="button"
+        onClick={onPrevious}
+        disabled={currentPage === 0}
+        aria-label="Previous case studies page"
+        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#A855F7 ] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <ArrowLeftIcon />
+      </button>
+
+      <div className="flex items-center gap-8 " aria-live="polite">
+        {Array.from({ length: totalPages }, (_, page) => (
+          <button
+            key={page}
+            type="button"
+            onClick={() => onPageChange(page)}
+            aria-label={`Go to case studies page ${page + 1}`}
+            aria-current={page === currentPage ? "page" : undefined}
+            className={`font-[Poppins,sans-serif] text-3xl ${
+              page === currentPage
+                ? "flex h-[50px] w-[56px] cursor-default items-center justify-center rounded-2xl bg-brand-gradient font-medium text-white"
+                : "cursor-pointer font-normal text-white transition-colors hover:text-[#a855f7]"
+            }`}
+          >
+            {String(page + 1).padStart(2, "0")}
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={onNext}
+        disabled={currentPage === totalPages - 1}
+        aria-label="Next case studies page"
+        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#8b3dff] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <ArrowRightIcon />
+      </button>
+    </nav>
+  );
+}
+
 export default function CaseStudies() {
+  const cardsPerPage = 3;
+  const [currentPage, setCurrentPage] = useState(0);
+  const totalPages = Math.ceil(caseStudies.length / cardsPerPage);
+  const firstCardIndex = currentPage * cardsPerPage;
+  const visibleCaseStudies = caseStudies.slice(firstCardIndex, firstCardIndex + cardsPerPage);
+
+  const showPreviousPage = () => {
+    setCurrentPage((page) => Math.max(page - 1, 0));
+  };
+
+  const showNextPage = () => {
+    setCurrentPage((page) => Math.min(page + 1, totalPages - 1));
+  };
+
   return (
     <>
       <style>{globalStyles}</style>
-     <main className="min-h-screen overflow-x-hidden bg-[#150a31] text-[#e8e0ff]">
+     <main className="min-h-screen overflow-x-hidden bg-[#150a31] pt-[50px] text-[#e8e0ff]">
   {/* Header */}
   <section className="relative overflow-hidden px-6 pb-12 pt-24">
-    <div
+    {/* <div
       className="blob1 pointer-events-none absolute rounded-full opacity-25"
       style={{ width: 500, height: 500, background: "#1e1b3a", filter: "blur(110px)", top: "-160px", left: "-160px" }}
     />
     <div
       className="blob2 pointer-events-none absolute rounded-full opacity-15"
       style={{ width: 320, height: 320, background: "#a855f7", filter: "blur(90px)", top: "40px", right: "-80px" }}
-    />
+    /> */}
 
     <div className="relative z-10 mx-auto max-w-6xl pt-5">
        <div className="mb-4 flex">
@@ -471,7 +534,7 @@ export default function CaseStudies() {
   </section>
 
   {/* Cards */}
-  <section className="relative px-6 pb-20">
+  <section className="relative px-6 pb-20 ">
     <div
       className="blob3 pointer-events-none absolute rounded-full opacity-15"
       style={{ width: 400, height: 400, background: "#A855F7", filter: "blur(100px)", top: "30%", right: "-100px" }}
@@ -481,10 +544,33 @@ export default function CaseStudies() {
       style={{ width: 350, height: 350, background: "#7c3aed", filter: "blur(90px)", bottom: "10%", left: "-80px" }}
     />
 
-    <div className="relative z-10 mx-auto max-w-6xl space-y-6">
-      {caseStudies.map((study, index) => (
-        <CaseCard key={`${study.title}-${index}`} study={study} index={index} />
+    <div className="relative z-10 mx-auto max-w-6xl space-y-6 ">
+      <div className="flex items-center justify-between border-t border-white/10 font-bold py-6 text-lg text-[#A855F7CC]">
+        <span>
+          {String(firstCardIndex + 1).padStart(2, "0")} -{" "}
+          {String(firstCardIndex + visibleCaseStudies.length).padStart(2, "0")}
+        </span>
+        <span>
+          Page {String(currentPage + 1).padStart(2, "0")} of{" "}
+          {String(totalPages).padStart(2, "0")}
+        </span>
+      </div>
+
+      {visibleCaseStudies.map((study, index) => (
+        <CaseCard
+          key={`${study.title}-${firstCardIndex + index}`}
+          study={study}
+          index={firstCardIndex + index}
+        />
       ))}
+
+      <CaseStudiesPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+        onPrevious={showPreviousPage}
+        onNext={showNextPage}
+      />
     </div>
   </section>
 
