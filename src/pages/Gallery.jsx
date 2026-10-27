@@ -368,7 +368,7 @@ export default function Gallery() {
     <main className="min-h-screen overflow-hidden bg-[#140730] pt-5 text-[#e8e0ff]">
       <style>{pageStyles}</style>
       <Reveal as="section" className="relative px-4 pb-20 pt-12 sm:px-6">
-        <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="relative z-10 mx-auto max-w-6xl pt-[100px]">
           {/* Page header */}
           <div className="fade-up mb-12">
             <div className="mb-4 flex">
@@ -386,7 +386,7 @@ export default function Gallery() {
           </div>
 
           {/* Sections */}
-          <div className="space-y-12 mt-20">
+          <div className="space-y-12 mt-20 ">
             {sections.map((section, sectionIndex) => (
               <Reveal
                 as="section"
@@ -395,7 +395,7 @@ export default function Gallery() {
                 className={`fade-up delay-${Math.min(sectionIndex + 1, 5)}`}
               >
                 {/* Section header */}
-                <div className="mb-8 flex items-start gap-4">
+                <div className="mb-8 flex items-start gap-4 ">
                   <div className="bg-brand-gradient mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
                     <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                       <path
@@ -424,16 +424,16 @@ export default function Gallery() {
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2 mb-35 ">
                   {section.cards.map((card, cardIndex) => {
                     const cardContent = (
-                      <article className="portfolio-card flex h-full min-h-[184px] flex-col rounded-2xl bg-[#FFFFFF1A] p-5">
+                      <article className="portfolio-card flex h-full min-h-[170px] flex-col rounded-2xl bg-[#FFFFFF1A] p-5">
                         <div className="flex items-start gap-4">
-                          <div className="flex h-13 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7a2cff] to-[#e040fb] text-white">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7a2cff] to-[#e040fb] text-white">
                             <PlatformIcon title={card.title} meta={card.meta} />
                           </div>
                           <div className="min-w-0 ml-2">
-                            <h3 className="font-[Poppins,sans-serif] text-[22px] font-semibold text-white">
+                            <h3 className="font-[Poppins,sans-serif] text-[18px] font-semibold text-white">
                               {card.title}
                             </h3>
-                            <p className="mt-1 break-all text-base text-[#A855F7] font-bold">{card.meta}</p>
+                            <p className="mt-1 break-all text-sm text-[#A855F7] font-bold">{card.meta}</p>
                           </div>
                         </div>
 

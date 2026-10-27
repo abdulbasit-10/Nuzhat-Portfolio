@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion as Motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion as Motion, useInView, useReducedMotion } from "framer-motion";
 import ScaleCta from "../components/ScaleCta";
 import instagramViewsAnalytics from "../assets/portfolio/instagram-views-analytics.svg";
 import instagramFollowersAnalytics from "../assets/portfolio/instagram-followers-analytics.svg";
@@ -283,6 +283,66 @@ const caseStudies = [
   },
 ];
 
+function AnimatedStatValue({ value, delay = 0 }) {
+  const valueRef = useRef(null);
+  const isInView = useInView(valueRef, { once: true, amount: 0.5 });
+  const reduceMotion = useReducedMotion();
+  const match = value.match(/^([+-]?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+  const prefix = match?.[1] || "";
+  const numericText = match?.[2] || "0";
+  const suffix = match?.[3] || "";
+  const numericValue = Number.parseFloat(numericText.replaceAll(",", ""));
+  const decimalPlaces = numericText.includes(".") ? numericText.split(".")[1].length : 0;
+  const [displayValue, setDisplayValue] = useState(0);
+
+  useEffect(() => {
+    if (reduceMotion || !isInView) {
+      return undefined;
+    }
+
+    const duration = 1800;
+    let rafId = null;
+    let startTime = null;
+
+    const tick = (timestamp) => {
+      if (startTime === null) startTime = timestamp;
+
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      setDisplayValue(numericValue * easedProgress);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const timeoutId = window.setTimeout(() => {
+      setDisplayValue(0);
+      rafId = requestAnimationFrame(tick);
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [delay, isInView, numericValue, reduceMotion]);
+
+  const formattedValue = reduceMotion
+    ? numericText
+    : displayValue.toLocaleString("en-US", {
+        minimumFractionDigits: decimalPlaces,
+        maximumFractionDigits: decimalPlaces,
+      });
+
+  return (
+    <span ref={valueRef}>
+      {prefix}
+      {formattedValue}
+      {suffix}
+    </span>
+  );
+}
+
 function CaseCard({ study, index }) {
   const { tag, category, title, problem, strategy, execution, stats, image, images, wide } = study;
   const [activeImage, setActiveImage] = useState(0);
@@ -386,12 +446,12 @@ function CaseCard({ study, index }) {
         <div className={wide ? "lg:pt-6" : "lg:pt-14"}>
           {/* Stats */}
           <div className="grid grid-cols-3 gap-4 border-y border-white/30 py-6">
-            {stats.map((stat) => {
+            {stats.map((stat, statIndex) => {
               const { value, label } = splitStat(stat.text);
               return (
                 <div key={stat.text}>
                   <p className="font-[Poppins,sans-serif] text-xl font-semibold bg-brand-gradient text-transparent  bg-clip-text sm:text-2xl">
-                    {value}
+                    <AnimatedStatValue value={value} delay={statIndex * 80} />
                   </p>
                   <p className="mt-1 text-[11px] capitalize text-[#FFFFFFB2] sm:text-xs">{label}</p>
                 </div>
@@ -439,11 +499,30 @@ function CaseStudiesPagination({ currentPage, totalPages, onPageChange, onPrevio
     return null;
   }
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handlePrevious = () => {
+    onPrevious();
+    scrollToTop();
+  };
+
+  const handlePageChange = (page) => {
+    onPageChange(page);
+    scrollToTop();
+  };
+
+  const handleNext = () => {
+    onNext();
+    scrollToTop();
+  };
+
   return (
     <nav className="flex items-center justify-center  gap-8 mt-20" aria-label="Case studies pagination ">
       <button
         type="button"
-        onClick={onPrevious}
+        onClick={handlePrevious}
         disabled={currentPage === 0}
         aria-label="Previous case studies page"
         className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#A855F7 ] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
@@ -456,7 +535,7 @@ function CaseStudiesPagination({ currentPage, totalPages, onPageChange, onPrevio
           <button
             key={page}
             type="button"
-            onClick={() => onPageChange(page)}
+            onClick={() => handlePageChange(page)}
             aria-label={`Go to case studies page ${page + 1}`}
             aria-current={page === currentPage ? "page" : undefined}
             className={`font-[Poppins,sans-serif] text-3xl ${
@@ -472,7 +551,7 @@ function CaseStudiesPagination({ currentPage, totalPages, onPageChange, onPrevio
 
       <button
         type="button"
-        onClick={onNext}
+        onClick={handleNext}
         disabled={currentPage === totalPages - 1}
         aria-label="Next case studies page"
         className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#8b3dff] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
@@ -544,7 +623,7 @@ export default function CaseStudies() {
       style={{ width: 350, height: 350, background: "#7c3aed", filter: "blur(90px)", bottom: "10%", left: "-80px" }}
     />
 
-    <div className="relative z-10 mx-auto max-w-6xl space-y-6 ">
+    <div className="relative z-10 mx-auto max-w-6xl space-y-12 ">
       <div className="flex items-center justify-between border-t border-white/10 font-bold py-6 text-lg text-[#A855F7CC]">
         <span>
           {String(firstCardIndex + 1).padStart(2, "0")} -{" "}

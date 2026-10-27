@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import founderImage from "../assets/portfolio/founder-portrait.jpeg";
 import profileImage from "../assets/portfolio/profile.png";
@@ -19,7 +19,7 @@ import laibaImage from "../assets/testimonials/laiba.jpg";
 import hajraImage from "../assets/testimonials/hajra-bibi.jpg";
 import rajaFaizanImage from "../assets/testimonials/raja-faizan.jpg";
 import ScaleCta from "../components/ScaleCta";
-import { motion as Motion } from "framer-motion";
+import { motion as Motion, useInView } from "framer-motion";
 import { MotionCard, Reveal } from "../components/MotionPrimitives";
 import basitImage from "../assets/testimonials/basit.jpg";
 import Quote1 from "../assets/icons/quote1.svg";
@@ -370,16 +370,18 @@ function AnimatedResultValue({ value, delay = 0 }) {
   const suffix = value.slice(numericText.length);
   const decimalPlaces = numericText.includes(".") ? numericText.split(".")[1].length : 0;
   const [displayValue, setDisplayValue] = useState(0);
+  const valueRef = useRef(null);
+  const isInView = useInView(valueRef, { once: true, amount: 0.5 });
   const prefersReducedMotion =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || !isInView) {
       return undefined;
     }
 
-    const duration = 4800;
+    const duration = 2800;
     let rafId = null;
     let startTime = null;
 
@@ -404,17 +406,17 @@ function AnimatedResultValue({ value, delay = 0 }) {
       window.clearTimeout(timeoutId);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [delay, numericValue, prefersReducedMotion]);
+  }, [delay, isInView, numericValue, prefersReducedMotion]);
 
   const formattedValue = prefersReducedMotion
     ? numericText
     : displayValue.toFixed(decimalPlaces);
 
   return (
-    <>
+    <span ref={valueRef}>
       {formattedValue}
       {suffix}
-    </>
+    </span>
   );
 }
 
@@ -804,7 +806,7 @@ const spans = [
         </section>
 
         {/* ══════════ TESTIMONIALS ══════════ */}
-        <section className="relative overflow-hidden px-6 py-16 sm:py-20" style={{ background: "#0d0720" }}>
+        <section className="relative overflow-hidden px-6 py-16 sm:py-14" style={{ background: "#0d0720" }}>
           <div className="blob3 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 400, height: 400, background: "#7c3aed", filter: "blur(90px)", bottom: 80, right: "-80px" }} />
 

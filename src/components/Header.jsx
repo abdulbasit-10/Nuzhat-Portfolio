@@ -12,6 +12,8 @@ const navLinks = [
   { label: "Contact", path: "/contact" },
 ];
 
+const whatsappHref = "https://wa.me/971555832686";
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -42,12 +44,15 @@ export default function Header() {
         </nav>
 
         <div className="hidden min-w-[130px] justify-end pr-3 md:flex">
-          <Link
-            to="/contact"
-            className="inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-[#6C2BFFB2] to-[#FF2E9FCC] px-6 text-xs font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Contact on WhatsApp"
+            className="inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-[#6C2BFFB2] to-[#FF2E9FCC] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
           >
-            Contact
-          </Link>
+            WhatsApp <span className="ml-2"><WhatsAppIcon /></span>
+          </a>
         </div>
 
         {/* Hamburger Button */}
@@ -95,13 +100,16 @@ export default function Header() {
               {link.label}
             </NavLink>
           ))}
-          <Link
-            to="/contact"
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
             onClick={() => setMenuOpen(false)}
+            aria-label="Contact on WhatsApp"
             className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-[#cf3bea] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
           >
             Contact
-          </Link>
+          </a>
         </Motion.div>
       )}
       </AnimatePresence>

@@ -41,6 +41,8 @@ const pageStyles = `
   .contact-card:hover {
     border-color: rgba(168,85,247,.55);
   }
+ 
+ 
 `;
 
 export default function Contact() {
@@ -108,33 +110,35 @@ export default function Contact() {
     <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff] pt-17">
       <style>{pageStyles}</style>
       <Reveal as="section" className="relative px-6 pb-20 pt-12">
-        <Glow className="glow-float left-1/2 top-[-180px] h-[360px] w-[420px] -translate-x-1/2 bg-[#7c3aed]" />
-        <Glow className="glow-float-reverse left-[-120px] top-16 h-[360px] w-[360px] bg-[#7c3aed]" />
-        <Glow className="glow-float right-[-120px] bottom-0 h-[300px] w-[300px] bg-[#7c3aed]" />
+        {/* <Glow className="glow-float left-1/2 top-[-180px] h-[360px] w-[420px] -translate-x-1/2 bg-[#7c3aed]" /> */}
+        <Glow className="glow-float-reverse left-[120px] top-1/2 h-[360px] w-[360px] bg-[#7c3aed]" />
+        {/* <Glow className="glow-float left-[10px] bottom-0 h-[500px] w-[500px] bg-gradient-to-b from-[#6c2bff]/30 to-[#ff2e9f]/30 border-2" /> */}
 
-        <div className="relative z-10 mx-auto max-w-6xl">
-          <div className="fade-up mx-auto mb-10 max-w-3xl text-center">
-            <h1 className="text-3xl font-black text-[#e8e0ff] md:text-5xl">
-              Let&apos;s Build Something Great Together
-            </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#9d8ec0]">
+        <div className="relative z-10 mx-auto max-w-6xl pt-[70px] ">
+          <div className="fade-up mx-auto mb-10 max-w-3xl text-center ">
+            <div className="contact-heading rounded-sm px-4 py-3 md:px-8 md:py-4">
+              <h1 className="text-3xl font-black leading-tight mb-8 bg-brand-gradient bg-clip-text text-transparent md:text-5xl">
+                Let&apos;s Build Something Great Together
+              </h1>
+              <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-[#FFFFFF80] mb-10">
               Ready to start your project? Get in touch today and let&apos;s discuss how we can bring your vision to life.
-            </p>
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr]">
+          <div className="contact-layout grid grid-cols-1 gap-8 rounded-2xl p-5 md:p-8 lg:grid-cols-[1fr_1fr] lg:gap-10 mb-10">
             <form
               onSubmit={handleSubmit}
               action={formspreeEndpoint}
               method="POST"
-              className="contact-card fade-up delay-1 rounded-2xl border border-[#7c3aed]/35 bg-[#1e1b3a]/95 p-6 shadow-[0_22px_90px_rgba(0,0,0,0.28)] md:p-8"
+              className=" contact-card bg-[#FFFFFF1A] fade-up delay-1 order-2 rounded-xl border-2 border-[#A855F7]  p-6 md:p-8 lg:order-2"
             >
-              <h2 className="text-xl font-black text-[#e8e0ff]">Send us a message</h2>
+              {/* <h2 className="text-xl font-black bg-brand-gradient bg-clip-text text-transparent">Send us a message</h2> */}
               <input type="hidden" name="_subject" value="New portfolio contact message" />
               <input type="hidden" name="recipient" value={recipientEmail} />
 
-              <label className="mt-5 block text-xs font-semibold text-[#e8e0ff]" htmlFor="name">
-                Full Name *
+              <label className="mt-5 block text-sm font-semibold text-[#e8e0ff]" htmlFor="name">
+              Home *
               </label>
               <input
                 id="name"
@@ -143,10 +147,10 @@ export default function Contact() {
                 onChange={updateField}
                 placeholder="John Doe"
                 required
-                className="mt-2 w-full rounded-xl border border-[#7c3aed]/40 bg-[#1e1b3a]/95 px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
+                className="mt-2 w-full rounded-xl border border-[#A855F7E5] bg-[#0000001A] px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
               />
 
-              <label className="mt-4 block text-xs font-semibold text-[#e8e0ff]" htmlFor="email">
+              <label className="mt-4 block text-sm font-semibold text-[#e8e0ff]" htmlFor="email">
                 Email Address *
               </label>
               <input
@@ -157,10 +161,10 @@ export default function Contact() {
                 onChange={updateField}
                 placeholder="john@example.com"
                 required
-                className="mt-2 w-full rounded-xl border border-[#7c3aed]/40 bg-[#1e1b3a]/95 px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
+                className="mt-2 w-full rounded-xl border border-[#A855F7E5] bg-[#0000001A] px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
               />
 
-              <label className="mt-4 block text-xs font-semibold text-[#e8e0ff]" htmlFor="message">
+              <label className="mt-4 block text-sm font-semibold text-[#e8e0ff]" htmlFor="message">
                 Your Message *
               </label>
               <textarea
@@ -171,7 +175,7 @@ export default function Contact() {
                 placeholder="Tell us about your project..."
                 rows={6}
                 required
-                className="mt-2 w-full resize-none rounded-xl border border-[#7c3aed]/40 bg-[#1e1b3a]/95 px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
+                className="mt-2 w-full resize-none rounded-xl border border-[#A855F7E5] bg-[#0000001A] px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
               />
 
               {formStatus.message && (
@@ -189,40 +193,40 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-transparent bg-gradient-to-r from-[#8b3bd1] to-[#e040fb] px-6 py-3.5 text-sm font-semibold text-[#e8e0ff] transition-colors hover:border-[#e8e0ff]/85 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-5 flex w-full items-center justify-center cursor-pointer gap-4 rounded-xl border border-transparent bg-[#A855F7E5] px-6 py-2.5 text-base font-semibold text-[#e8e0ff] transition-colors hover:border-[#e8e0ff]/85 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
                 <SendIcon />
               </button>
             </form>
 
-            <div className="fade-up delay-2">
-              <h2 className="text-2xl font-black text-[#e8e0ff]">Get in touch</h2>
-              <p className="mt-4 max-w-xl text-sm leading-6 text-[#9d8ec0]">
-                We&apos;re here to answer any questions you may have about services, campaigns, and content strategy. Reach out and we&apos;ll respond as soon as we can.
+            <div className="fade-up w-[473px] delay-2 order-1 lg:order-1 lg:pt-2 ">
+              <h2 className="text-4xl text[#FFFFFF]  font-black ">Get in touch</h2>
+              <p className="mt-4 max-w-xl text-base leading-6 text-[#FFFFFFB2]">
+               We're here to answer any questions you may have about services, campaigns, and content strategy. Reach out and we'll respond <br /> as soon as we can.
               </p>
 
-              <div className="mt-6 space-y-4">
+              <div className="mt-6 space-y-8 ">
                 {contactCards.map((card) => (
                   <div
                     key={card.label}
-                    className="contact-card flex items-start gap-4 rounded-2xl border border-[#7c3aed]/25 bg-[#1e1b3a]/90 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.18)]"
+                    className=" flex items-start gap-6"
                   >
-                    <div className="icon-theme flex h-11 w-11 shrink-0 items-center justify-center">
+                    <div className="bg-brand-gradient rounded-2xl flex h-14 w-14  shrink-0 items-center justify-center">
                       {card.icon()}
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-[#e8e0ff]">{card.label}</h3>
-                      <p className="mt-2 text-sm text-[#9d8ec0]">{card.value}</p>
-                      {card.note && <p className="mt-2 text-xs text-[#a855f7]">{card.note}</p>}
+                      <h3 className="text-lg font-bold text-white">{card.label}</h3>
+                      <p className="mt-2 text-[15px] text-[#FFFFFFB2]">{card.value}</p>
+                      {card.note && <p className="mt-2 text-sm text-[#A855F7]">{card.note}</p>}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-7">
-                <h3 className="text-sm font-bold text-[#e8e0ff]">Follow us</h3>
-                <div className="mt-4 flex flex-wrap gap-3">
+              <div className="mt-14">
+                <h3 className="text-2xl font-bold ">Follow us</h3>
+                <div className="mt-4 flex flex-wrap gap-6">
                   {socials.map((social) => (
                     <a
                       key={social.name}
@@ -231,7 +235,7 @@ export default function Contact() {
                       rel="noreferrer"
                       aria-label={social.name}
                       title={social.name}
-                      className="icon-theme flex h-11 w-11 items-center justify-center"
+                      className="rounded-full flex bg-gray-800 border border-[#A855F7] h-14 w-14  items-center justify-center"
                     >
                       {social.icon()}
                     </a>
