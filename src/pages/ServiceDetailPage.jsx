@@ -69,9 +69,9 @@ export default function ServiceDetailPage({
   toolTitle = "Tools We Use",
 }) {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff]">
+    <main className="min-h-screen overflow-hidden  text-[#e8e0ff]">
       <style>{serviceStyles}</style>
-      <Reveal as="section" className="relative overflow-hidden bg-[#1e1b3a] px-6 pb-16 pt-10 text-center">
+      <Reveal as="section" className="relative overflow-hidden  px-6 pb-16 pt-10 ">
 
         <div className="service-fade relative z-10 mx-auto mb-8 flex max-w-6xl items-center gap-2 text-left text-xs font-semibold">
           <Link to="/services" className="text-[#9d8ec0] transition-colors hover:text-[#e8e0ff]">
@@ -81,11 +81,11 @@ export default function ServiceDetailPage({
           <span className="text-[#e040fb]">{title} {accentTitle}</span>
         </div>
 
-        <div className="relative z-10 mx-auto max-w-4xl">
+        <div className="relative z-10  max-w-6xl border mx-auto text-left pt-[70px] ">
           <h1 className="service-fade text-4xl font-black leading-tight md:text-6xl">
-            {title} <span className="text-[#e040fb]">{accentTitle}</span>
+            {title} <span className="bg-brand-gradient text-transparent bg-clip-text">{accentTitle}</span>
           </h1>
-          <p className="service-fade service-delay-1 mx-auto mt-6 max-w-3xl text-base leading-8 text-[#c9bdf0] md:text-lg">
+          <p className="service-fade service-delay-1  mt-6 max-w-3xl text-base leading-8 text-[#c9bdf0] md:text-lg">
             {description}
           </p>
         </div>
@@ -99,12 +99,12 @@ export default function ServiceDetailPage({
         </div>
       </Section>
 
-      <Section title={toolTitle} muted>
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-3">
+      <Section title={toolTitle} muted >
+        <div className="flex max-w-5xl flex-wrap  gap-5">
           {tools.map((tool) => (
             <span
               key={tool}
-              className="tool-pill rounded-lg border border-[#7c3aed]/25 bg-[#1e1b3a]/70 px-5 py-3 text-sm font-semibold text-[#cdd5e0] shadow-[0_10px_30px_rgba(13,7,32,0.25)]"
+              className="tool-pill rounded-3xl border border-[#A855F7] bg-[#281F3B] px-5 py-3 text-base font-semibold text-[#fffff]"
             >
               {tool}
             </span>
@@ -194,7 +194,7 @@ function Section({ title, children, muted = false }) {
   return (
     <Reveal as="section" className={`px-6 py-20 ${muted ? "bg-[#1e1b3a]" : "bg-[#0d0720]"}`}>
       <div className="mx-auto max-w-6xl">
-        <h2 className="service-fade mb-12 text-center text-3xl font-black text-[#e8e0ff] md:text-4xl">{title}</h2>
+        <h2 className="service-fade mb-12  text-3xl font-black text-[#e8e0ff] md:text-4xl">{title}</h2>
         {children}
       </div>
     </Reveal>
@@ -210,11 +210,11 @@ function FeatureCard({ children, index = 0 }) {
       transition={{ duration: 0.68, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="h-full"
     >
-    <article className="detail-card flex h-full min-h-24 items-center gap-4 rounded-2xl border border-[#7c3aed]/20 bg-[#1e1b3a]/80 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#a855f7]/30 bg-[#a855f7]/15 text-[#e040fb]">
+    <article className="detail-card flex flex-col  h-full min-h-24 items-center gap-4 rounded-3xl border border-gray-600 bg-[#281F3B] p-6 ">
+      <span className="flex  h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#A855F7]  text-[#e040fb]">
         {CheckIcon()}
       </span>
-      <p className="text-sm font-semibold leading-6 text-[#e8e0ff]">{children}</p>
+      <p className="text-base font-semibold leading-6 text-[#fffff]] text-center">{children}</p>
     </article>
     </Motion.div>
   );

@@ -618,11 +618,14 @@ const spans = [
       <main className="min-h-screen overflow-x-hidden" style={{ background: "#0d0720", color: "#e8e0ff" }}>
 
         {/* ══════════ HERO ══════════ */}
-        <section className="relative overflow-hidden px-4 pb-0  pt-[88px]  sm:px-6" style={{ background: "#140730" }}>
-          <div className="relative z-10 mx-auto max-w-7xl ">
-            <div className="grid min-h-[360px] w-full grid-cols-1 overflow-hidden  md:grid-cols-[1.35fr_1.35fr]">
-              <div className="flex flex-col justify-center  text-left sm:px-12 md:px-14 ">
-                <h1 className="fade-up text-5xl font-black leading-[0.92] tracking-tight text-white sm:text-6xl md:text-[8rem] ">
+        <section
+          className="relative overflow-hidden px-4 py-20 pt-[100px] sm:px-6 lg:px-[120px]"
+          style={{ background: "#140730" }}
+        >
+          <div className="relative z-10 mx-auto w-full max-w-[1199px]">
+          <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-[1fr_minmax(0,620px)] lg:items-center lg:gap-x-[60px]">
+           <div className="flex min-w-0 flex-col justify-center text-left">
+            <h1 className="fade-up font-black leading-[0.92] tracking-tight text-white text-[clamp(3rem,9vw,5rem)] lg:text-[clamp(4rem,7vw,6.5rem)]">
                   Nuzhat<br /><span className="bg-brand-gradient bg-clip-text text-transparent">Qureshi</span>
                 </h1>
                 <p className="mt-4 text-[10px] font-semibold text-white sm:text-xs">
@@ -637,9 +640,13 @@ const spans = [
                   <Link to="/contact" className=" btn-ghost ">Book a consultation</Link>
                 </div>
               </div>
-              <div className="w-full h-full">
-                <img src={profileImage} alt="Nuzhat Qureshi recording a podcast" className="h-full w-full object-cover" />
-              </div>
+              <div className="relative mx-auto aspect-square w-full max-w-[400px] overflow-hidden rounded-full lg:max-w-none">
+          <img
+            src={profileImage}
+            alt="Nuzhat Qureshi recording a podcast"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
             </div>
           </div>
         </section>
@@ -653,29 +660,28 @@ const spans = [
         </div>
 
         {/* ══════════ ABOUT SNIPPET ══════════ */}
-        <section className="relative overflow-hidden px-6 pb-16 pt-8 sm:pb-2 sm:pt-12" style={{ background: "#0d0720" }}>
-          <div className="relative z-10 mx-auto grid w-full max-w-[1728px] grid-cols-1 items-center gap-12 px-8 py-12 sm:px-12 sm:py-16 md:grid-cols-[0.95fr_1.05fr] md:gap-14 md:px-16 md:py-20 lg:px-24 lg:py-24 xl:px-32">
-            <Motion.div
+        <section className="relative overflow-hidden px-6 pb-16 pt-8 sm:pb-2 sm:pt-10" style={{ background: "#0d0720" }}>
+              <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-12 px-6 py-20 md:grid-cols-2 md:gap-12 lg:min-h-[660px] lg:gap-x-[125px] xl:px-0">
+                  <Motion.div
               initial={{ opacity: 0, x: -90 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="flex justify-center md:justify-start"
             >
-              <div
-                className="relative aspect-square w-full max-w-[760px] rounded-full p-[7px] bg-brand-gradient">
-                <div className="h-full w-full overflow-hidden rounded-full bg-[#e8e0ff]">
-                  <img src={founderImage} alt="Nuzhat Qureshi portrait" className="h-full w-full object-cover" />
-                </div>
+            <div className="relative aspect-square w-full max-w-[420px] rounded-full bg-brand-gradient p-[7px] md:max-w-none">
+              <div className="h-full w-full overflow-hidden rounded-full bg-[#e8e0ff]">
+                <img src={founderImage} alt="Nuzhat Qureshi portrait" className="h-full w-full object-cover" />
               </div>
-            </Motion.div>
+            </div>
+          </Motion.div>
 
             <Motion.div
               initial={{ opacity: 0, x: 90 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="text-center md:text-left"
+              className="text-center md:text-left "
             >
                <h2 className="mb-6 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-[50px]">
                 About <span className="bg-brand-gradient bg-clip-text text-transparent">Me</span>
@@ -685,32 +691,32 @@ const spans = [
               </p>
              <h2 className="bg-brand-gradient bg-clip-text text-transparent font-bold mb-6 text-4xl leading-tight sm:text-5xl lg:text-[50px]">Hi, I’m Nuzhat Qureshi</h2>
              {[
-  <>
-    <span className="text-lg font-semibold text-[#B8B8D0] sm:text-xl">
-      A Content Strategist and CEO helping businesses transform their digital presence into growth engines.
-    </span>{" "}
+            <>
+              <span className="text-lg font-semibold text-[#B8B8D0] sm:text-xl">
+                A Content Strategist and CEO helping businesses transform their digital presence into growth engines.
+              </span>{" "}
     
-  </>,
-  "From leading marketing teams to executing high-performing campaigns, I specialize in turning ideas into measurable success.",
-  "My approach combines creativity with analytics — ensuring every piece of content serves a purpose.",
-].map((p, i) => (
-  <p
-    key={i}
-    className="mb-5 text-sm leading-7 text-[#CACAE2] sm:text-base sm:leading-8"
-    style={{ color: "#c3b9d6" }}
-  >
-    {p}
-  </p>
-))}
-              <div className="mt-8 flex items-center">
-  <Link
-    to="/about"
-    className="bg-brand-gradient inline-flex items-center gap-2 rounded-full px-6 py-2 text-base"
-  >
-    Learn More About Me 
-    <ArrowIcon />
-  </Link>
-</div>
+          </>,
+          "From leading marketing teams to executing high-performing campaigns, I specialize in turning ideas into measurable success.",
+          "My approach combines creativity with analytics — ensuring every  piece of content serves a purpose.",
+        ].map((p, i) => (
+          <p
+            key={i}
+            className="mb-5 text-sm leading-7 text-[#CACAE2] sm:text-base sm:leading-8"
+            style={{ color: "#c3b9d6" }}
+          >
+            {p}
+          </p>
+        ))}
+                      <div className="mt-8 flex items-center">
+          <Link
+            to="/about"
+            className="bg-brand-gradient inline-flex items-center gap-2 rounded-full px-6 py-2 text-base"
+          >
+            Learn More About Me 
+            <ArrowIcon />
+          </Link>
+          </div>
             </Motion.div>
           </div>
         </section>
@@ -765,45 +771,45 @@ const spans = [
                 "linear-gradient(209.07deg, rgba(108, 43, 255, 0.2) 7.02%, rgba(255, 46, 159, 0.2) 97.21%)",
             }}
             >
-  {/* Number with glowing circle behind it */}
-  <div className="relative mb-8 mt-4 flex h-[100px] w-full items-center justify-center ">
-    <div
-      className="absolute left-1/2 top-1/2 h-[87px] w-[92px] -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[#FF2E9FE5 shadow-lg]"
-      style={{
-        background:
-          "linear-gradient(56.38deg, rgba(108, 43, 255, 0.5) 37.39%, rgba(255, 46, 159, 0.3) 80.32%)",
-        boxShadow: "0 0 30px 10px rgba(255, 46, 159, 0.3)",
-      }}
-    />
+        {/* Number with glowing circle behind it */}
+        <div className="relative mb-8 mt-4 flex h-[100px] w-full items-center justify-center ">
+          <div
+            className="absolute left-1/2 top-1/2 h-[87px] w-[92px] -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[#FF2E9FE5 shadow-lg]"
+            style={{
+              background:
+                "linear-gradient(56.38deg, rgba(108, 43, 255, 0.5) 37.39%, rgba(255, 46, 159, 0.3) 80.32%)",
+              boxShadow: "0 0 30px 10px rgba(255, 46, 159, 0.3)",
+            }}
+          />
 
-    <p
-      className="playfair relative z-10 bottom-2 text-5xl font-black italic leading-none text-white sm:text-6xl"
-      style={{
-        textShadow: "0 4px 5px rgba(0, 0, 0, 0.6)",
-      }}
-    >
-      <AnimatedResultValue value={r.value} delay={results.indexOf(r) * 80} />
-    </p>
-    
-  </div>
+          <p
+            className="playfair relative z-10 bottom-2 text-5xl font-black italic leading-none text-white sm:text-6xl"
+            style={{
+              textShadow: "0 4px 5px rgba(0, 0, 0, 0.6)",
+            }}
+          >
+            <AnimatedResultValue value={r.value} delay={results.indexOf(r) * 80} />
+          </p>
+          
+        </div>
 
-  {/* Card title */}
-  <p className=" mt-8 text-xs font-extrabold uppercase leading-[1.7] tracking-[2px] text-white sm:text-lg">
-    {r.label}
-  </p>
+        {/* Card title */}
+        <p className=" mt-8 text-xs font-extrabold uppercase leading-[1.7] tracking-[2px] text-white sm:text-lg">
+          {r.label}
+        </p>
 
-  {/* Card description */}
-  <p className="mt-3  text-base leading-relaxed text-[#a99bbf]">
-    {r.description}
-  </p>
-</MotionCard>
-              ))}
-            </div>
-            <div className="mt-8 flex justify-center mt-10">
-              <Link to="/case-studies" className="btn-primary rounded-full px-5 py-2 text-xs">View Case Studies &rarr;</Link>
-            </div>
-          </div>
-        </section>
+        {/* Card description */}
+        <p className="mt-3  text-base leading-relaxed text-[#a99bbf]">
+          {r.description}
+        </p>
+      </MotionCard>
+                    ))}
+                  </div>
+                  <div className="mt-8 flex justify-center mt-10">
+                    <Link to="/case-studies" className="btn-primary rounded-full px-5 py-2 text-xs">View Case Studies &rarr;</Link>
+                  </div>
+                </div>
+              </section>
 
         {/* ══════════ TESTIMONIALS ══════════ */}
         <section className="relative overflow-hidden px-6 py-16 sm:py-14" style={{ background: "#0d0720" }}>
@@ -813,13 +819,13 @@ const spans = [
           <div className="relative z-10 mx-auto max-w-6xl">
     
             <Reveal className="mb-10 text-center sm:mb-14 ">
-              {/* Authority badge */}
-  <div className="mb-4 flex justify-center">
-    <p className="mt-4 inline-flex items-center gap-2 rounded-full  bg-[#281F3B] border-2 border-gray-600 px-8 py-3 text-[10px] font-semibold text-[#FFFFFF80] sm:text-base">
-      <span className="h-2 w-2 rounded-full bg-[#7B0043] "></span>
-      Authority
-    </p>
-  </div>
+                      {/* Authority badge */}
+          <div className="mb-4 flex justify-center">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full  bg-[#281F3B] border-2 border-gray-600 px-8 py-3 text-[10px] font-semibold text-[#FFFFFF80] sm:text-base">
+              <span className="h-2 w-2 rounded-full bg-[#7B0043] "></span>
+              Authority
+            </p>
+          </div>
               <h2 className="mb-2 text-3xl font-black leading-tight bg-brand-gradient bg-clip-text text-transparent sm:text-4xl md:text-6xl">
                 Why choose me
               </h2>
@@ -829,16 +835,16 @@ const spans = [
             </Reveal>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-  {whyItems.map((w, index) => (
-    <MotionCard
-      key={w.text}
-      delay={index * 0.06}
-      className={`why-item relative ${spans[index]}`}
-    >
-      <div
-        className="why-card flex h-full flex-col rounded-[22px] p-6 sm:p-7"
-        style={{
-          background:
+      {whyItems.map((w, index) => (
+        <MotionCard
+          key={w.text}
+          delay={index * 0.06}
+          className={`why-item relative ${spans[index]}`}
+        >
+          <div
+            className="why-card flex h-full flex-col rounded-[22px] p-6 sm:p-7"
+            style={{
+              background:
             "linear-gradient(110deg, rgba(255,255,255,0.15) 0%, rgba(108,43,255,0.25) 40%, rgba(255,46,159,0.08) 70%, rgba(255,255,255,0.12) 100%)",
           border: "1px solid rgba(255,255,255,0.04)",
         }}

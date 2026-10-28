@@ -19,10 +19,10 @@ export default function Header() {
 
   return (
     <div className="font-sans fixed top-0 left-0 z-50 w-full bg-[#140730]/80 backdrop-blur-md">
-  <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#6c2bff1a] to-[#ff2e9f1a]" />
-  <header className="relative w-[85%] mx-auto px-6 md:px-10 h-[88px] flex items-center justify-evenly gap-2">
+ <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#6c2bff1a] to-[#ff2e9f1a]" />
+  <header className="relative mx-auto flex h-[88px] w-full max-w-[1400px] items-center justify-between gap-[10px] px-6 py-[10px] md:px-10 xl:px-[120px]">
         {/* Logo */}
-        <Link to="/" aria-label="Nuzhat Rasheed home" className="min-w-[130px] pl-3">
+        <Link to="/" aria-label="Nuzhat Rasheed home" >
           <LogoMark />
         </Link>
 
