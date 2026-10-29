@@ -69,27 +69,36 @@ export default function ServiceDetailPage({
   toolTitle = "Tools We Use",
 }) {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff]">
+    <main className="min-h-screen overflow-hidden pt-[88px] text-[#e8e0ff]">
       <style>{serviceStyles}</style>
-      <Reveal as="section" className="relative overflow-hidden bg-[#1e1b3a] px-6 pb-16 pt-10 text-center">
+      <Reveal as="section" className="relative overflow-hidden  px-6 pb-16 pt-10 ">
 
-        <div className="service-fade relative z-10 mx-auto mb-8 flex max-w-6xl items-center gap-2 text-left text-xs font-semibold">
+        {/* <div className="service-fade relative z-10 mx-auto mb-8 flex max-w-6xl items-center gap-2 text-left text-lg font-semibold">
           <Link to="/services" className="text-[#9d8ec0] transition-colors hover:text-[#e8e0ff]">
             Services
           </Link>
           <span className="text-[#7c6ca8]">/</span>
-          <span className="text-[#e040fb]">{title} {accentTitle}</span>
-        </div>
+          <span className="bg-brand-gradient text-transparent bg-clip-text">{title} {accentTitle}</span>
+        </div> */}
 
-        <div className="relative z-10 mx-auto max-w-4xl">
+        <div className="relative z-10  max-w-6xl  mx-auto text-left pt-[70px] ">
+          <div className="service-fade relative z-10 mx-auto mb-8 flex max-w-6xl items-center gap-2 text-left text-lg font-semibold">
+          <Link to="/services" className="text-[#9d8ec0] transition-colors hover:text-[#e8e0ff]">
+            Services
+          </Link>
+          <span className="text-[#7c6ca8]">/</span>
+          <span className="bg-brand-gradient text-transparent bg-clip-text">{title} {accentTitle}</span>
+        </div>
+          
           <h1 className="service-fade text-4xl font-black leading-tight md:text-6xl">
-            {title} <span className="text-[#e040fb]">{accentTitle}</span>
+            {title} <span className="bg-brand-gradient text-transparent bg-clip-text">{accentTitle}</span>
           </h1>
-          <p className="service-fade service-delay-1 mx-auto mt-6 max-w-3xl text-base leading-8 text-[#c9bdf0] md:text-lg">
+          <p className="service-fade service-delay-1  mt-6 max-w-3xl text-base leading-8 text-[#c9bdf0] md:text-lg">
             {description}
           </p>
         </div>
       </Reveal>
+      <hr className="max-w-6xl border-[#FFFFFF33] mx-auto" />
 
       <Section title="Key Features">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -99,12 +108,12 @@ export default function ServiceDetailPage({
         </div>
       </Section>
 
-      <Section title={toolTitle} muted>
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-3">
+      <Section title={toolTitle}>
+        <div className="flex max-w-5xl flex-wrap  gap-5">
           {tools.map((tool) => (
             <span
               key={tool}
-              className="tool-pill rounded-lg border border-[#7c3aed]/25 bg-[#1e1b3a]/70 px-5 py-3 text-sm font-semibold text-[#cdd5e0] shadow-[0_10px_30px_rgba(13,7,32,0.25)]"
+              className="rounded-3xl border border-[#A855F7] bg-[#281F3B] px-5 py-3 text-base font-semibold text-[#fffff]"
             >
               {tool}
             </span>
@@ -112,79 +121,120 @@ export default function ServiceDetailPage({
         </div>
       </Section>
 
-      <Section title="Related Work">
-        <div className="grid gap-6 md:grid-cols-3">
-          {relatedProjects.map((project, index) => (
-            <Motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 34, scale: 0.92 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.28 }}
-              transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full"
-            >
-            <article
-              className="detail-card h-full overflow-hidden rounded-2xl border border-[#7c3aed]/20 bg-[#1e1b3a]/80 shadow-[0_24px_70px_rgba(0,0,0,0.25)]"
-            >
-              <div className="aspect-[16/10] overflow-hidden bg-[#0d0720]">
-                <img
-                  src={project.image ?? fallbackImages[index % fallbackImages.length]}
-                  alt={project.title}
-                  className="h-full w-full object-cover opacity-90 transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-              <div className="p-6">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#a855f7]">
-                  {project.category}
-                </p>
-                <h3 className="mb-3 text-lg font-bold text-[#e8e0ff]">{project.title}</h3>
-                <p className="text-sm leading-7 text-[#9d8ec0]">{project.description}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="rounded-full border border-[#7c3aed]/30 px-3 py-1 text-xs text-[#c9bdf0]">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-            </Motion.div>
-          ))}
-        </div>
-        <div className="mt-10 text-center">
-          <Link
-            to="/portfolio"
-            className="inline-flex items-center justify-center rounded-xl border border-[#7c3aed]/40 bg-[#1e1b3a] px-6 py-3 text-sm font-semibold text-[#e8e0ff] transition-colors hover:border-[#e040fb]/70 hover:bg-[#7c3aed]"
-          >
-            View All Projects
-          </Link>
-        </div>
-      </Section>
+      
+<Section title="Related Work">
+  <div className="relative ">
+    {/* Project Cards */}
+    <div className="flex flex-col gap-[30px] pr-0 md:pr-[180px]">
+      {relatedProjects.map((project, index) => (
+        <Motion.div
+          key={project.title}
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: 0.6,
+            delay: index * 0.08,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="w-full"
+        >
+          <article className="group flex h-[283px] w-[828px] flex-col gap-[12px] overflow-hidden rounded-[16px] border border-[#A855F7]/40 bg-[#2b2045]/90 p-[16px] transition-all duration-300 hover:border-[#a855f7]/50 hover:bg-[#302348] sm:flex-row sm:items-stretch sm:gap-[14px]">
+            {/* Project Image */}
+            <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[12px] bg-[#0d0720] sm:aspect-auto sm:w-[43%]">
+              <img
+                src={
+                  project.image ??
+                  fallbackImages[index % fallbackImages.length]
+                }
+                alt={project.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
 
-      <Section title="Benefits You'll Get" muted>
-        <div className="grid gap-5 md:grid-cols-4">
-          {benefits.map((benefit, index) => (
-            <Motion.div
-              key={benefit.title}
-              initial={{ opacity: 0, y: 34, scale: 0.92 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full"
-            >
-            <article
-              className="detail-card h-full rounded-2xl border border-[#7c3aed]/20 bg-[#0d0720]/70 p-7 text-center shadow-[0_20px_60px_rgba(0,0,0,0.2)]"
-            >
-              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#a855f7]/30 bg-[#a855f7]/15 text-[#e040fb]">
-                {CheckIcon()}
+            {/* Project Details */}
+            <div className="flex min-w-0 flex-1  flex-col  gap-4 px-[10px] py-[4px] sm:py-[20px]">
+              <p className="mb-[8px] text-[16px] font-semibold uppercase tracking-[0.08em] text-[#A855F7]">
+                {project.category}
+              </p>
+
+              <h3 className="mb-[8px] text-[18px] font-bold leading-[1.4] text-white">
+                {project.title}
+              </h3>
+
+              <p className="text-[16px] font-bold leading-[1.55] text-[#FFFFFF99]">
+                {project.description}
+              </p>
+
+              {/* Project Tags */}
+              <div className="mt-[10px] flex flex-wrap gap-[6px]">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#A855F7] font-semibold px-[12px] py-2 text-[14px] leading-[1.2] text-[#c9bdf0] transition-colors hover:border-[#a855f7]/60"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
-              <h3 className="mb-3 text-base font-bold text-[#e8e0ff]">{benefit.title}</h3>
-              <p className="text-sm leading-7 text-[#9d8ec0]">{benefit.description}</p>
-            </article>
-            </Motion.div>
-          ))}
+            </div>
+          </article>
+        </Motion.div>
+      ))}
+    </div>
+
+    {/* View All Projects Button */}
+    <div className="mt-[20px] flex justify-end  md:absolute md:bottom-0 md:right-0 md:mt-0 ">
+      <Link
+        to="/portfolio"
+        className="inline-flex items-center justify-center rounded-[12px] border border-[#7c3aed]/40 bg-[#2b2045] px-[14px] py-[10px] text-[14px] font-semibold text-white transition-all duration-300 hover:border-[#e040fb]/70 hover:bg-[#7c3aed]"
+      >
+        View All Projects
+      </Link>
+    </div>
+  </div>
+</Section>
+
+
+<Section title="Benefits You'll Get">
+  
+<div className="grid grid-cols-1 items-stretch justify-items-center gap-5 md:grid-cols-3">
+  {benefits.map((benefit, index) => (
+    <Motion.div
+      key={benefit.title}
+      initial={{ opacity: 0, y: 34, scale: 0.92 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{
+        duration: 0.68,
+        delay: index * 0.08,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={`h-full w-full ${
+        benefits.length === 4 && index === 3
+          ? "md:col-start-2 "
+          : ""
+      }`}
+    >
+      <article className="detail-card h-full w-full rounded-3xl border border-[#A855F7] bg-[#281F3B] p-7">
+        <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-full border border-[#a855f7]/30 bg-[#a855f7]/15 text-[#e040fb]">
+          {CheckIcon()}
         </div>
-      </Section>
+
+        <h3 className="mb-3 text-base font-bold text-white">
+          {benefit.title}
+        </h3>
+
+        <p className="text-sm font-bold leading-7 text-[#FFFFFFB2]">
+          {benefit.description}
+        </p>
+      </article>
+    </Motion.div>
+  ))}
+</div>
+
+</Section>
 
     </main>
   );
@@ -194,7 +244,7 @@ function Section({ title, children, muted = false }) {
   return (
     <Reveal as="section" className={`px-6 py-20 ${muted ? "bg-[#1e1b3a]" : "bg-[#0d0720]"}`}>
       <div className="mx-auto max-w-6xl">
-        <h2 className="service-fade mb-12 text-center text-3xl font-black text-[#e8e0ff] md:text-4xl">{title}</h2>
+        <h2 className="service-fade mb-12  text-3xl font-black text-[#e8e0ff] md:text-4xl">{title}</h2>
         {children}
       </div>
     </Reveal>
@@ -210,11 +260,11 @@ function FeatureCard({ children, index = 0 }) {
       transition={{ duration: 0.68, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="h-full"
     >
-    <article className="detail-card flex h-full min-h-24 items-center gap-4 rounded-2xl border border-[#7c3aed]/20 bg-[#1e1b3a]/80 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#a855f7]/30 bg-[#a855f7]/15 text-[#e040fb]">
+    <article className="detail-card flex flex-col  h-full min-h-24 items-center gap-4 rounded-3xl border border-[#A855F7] bg-[#281F3B] p-6 ">
+      <span className="flex  h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#A855F7]  text-[#e040fb]">
         {CheckIcon()}
       </span>
-      <p className="text-sm font-semibold leading-6 text-[#e8e0ff]">{children}</p>
+      <p className="text-base font-semibold leading-6 text-[#fffff]] text-center">{children}</p>
     </article>
     </Motion.div>
   );

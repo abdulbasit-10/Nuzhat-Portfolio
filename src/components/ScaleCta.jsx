@@ -26,57 +26,66 @@ function ArrowIcon() {
 
 export default function ScaleCta() {
   return (
-    <Reveal as="section" className="relative overflow-hidden  px-6 py-16 sm:py-20">
-      <div className="relative mx-auto max-w-6xl pt-20 md:pt-12">
-        <Motion.div
-          initial={{ opacity: 0, x: -120 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.45 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute bottom-0 left-10 z-20 hidden h-[285px] w-[38%] md:block lg:left-20 lg:h-[390px]"
-        >
-          <img
-            src={image}
-            alt=""
-            aria-hidden="true"
-            className="absolute bottom-0 left-0 h-auto max-h-full w-auto max-w-full object-contain object-bottom"
-          />
-        </Motion.div>
+   <Reveal as="section" className="relative overflow-hidden px-7 py-2 sm:px-6 sm:py-20">
+  <div className="relative mx-auto max-w-6xl pt-10 sm:pt-20 md:pt-12">
+    {/* Wrapper: same size as the banner, so the image lines up with it */}
+    <div className="relative mx-auto w-full max-w-[374px] sm:max-w-[none]">
+      {/* Image */}
+      <Motion.div
+        initial={{ opacity: 0, x: -60 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.45 }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute bottom-0 left-[2.7%] z-20 h-[168px] w-[43%] overflow-hidden rounded-bl-[17px] sm:left-6 sm:h-[240px] sm:w-[38%] sm:overflow-visible sm:rounded-none md:left-10 md:h-[285px] lg:left-20 lg:h-[390px]"
+      >
+      <img
+  src={image}
+  alt=""
+  aria-hidden="true"
+  className="absolute bottom-0 left-0 h-full w-full object-cover object-bottom sm:h-auto sm:max-h-full sm:w-auto sm:max-w-full sm:object-contain"
+/>
+      </Motion.div>
 
-        <div
-          className="relative overflow-hidden rounded-3xl px-6 py-10 text-center  sm:px-10 sm:py-12 md:min-h-[270px] md:pl-[46%] md:pr-12 md:text-left"
-          style={{
-            background:
-              "linear-gradient(94.52deg, rgba(255, 255, 255, 0.04) 0%, rgba(108, 43, 255, 0.12) 0.01%, rgba(255, 46, 159, 0.11) 97.9%)",
-          }}
-        >
-          <div className="relative z-10 ml-auto max-w-xl">
-            <h2 className="text-3xl font-black leading-tight text-white sm:text-4xl">
+      {/* Banner */}
+      <div
+        className="relative block h-[168px] overflow-hidden rounded-3xl text-left sm:flex sm:h-auto sm:min-h-[240px] sm:flex-col sm:justify-center sm:py-12 sm:pl-[44%] sm:pr-10 md:block md:min-h-[270px] md:pl-[46%] md:pr-12"
+        style={{
+          background:
+            "linear-gradient(94.52deg, rgba(255, 255, 255, 0.04) 0%, rgba(108, 43, 255, 0.12) 0.01%, rgba(255, 46, 159, 0.11) 97.9%)",
+        }}
+      >
+        {/* Right content */}
+        <div className="absolute left-[52%] top-[41%] z-10 flex w-[41.7%] flex-col gap-3 sm:static sm:ml-auto sm:block sm:w-full sm:max-w-xl">
+          <div>
+            <h2 className="text-[14px] font-black leading-4 text-white sm:text-3xl sm:leading-tight md:text-4xl">
               Let’s work together
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-xs leading-6 text-[#e8e0ff] sm:text-base md:mx-0">
+            <p className="mt-0.5 max-w-lg text-[8px] leading-[11px] text-[#e8e0ff] sm:mt-3 sm:text-sm sm:leading-6 md:text-base">
               Ready to grow your brand with content that performs?
             </p>
-            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient py-2 px-6 text-xs font-bold text-white transition-colors hover:bg-brand-gradient-hover sm:text-sm"
-              >
-                Book a Call{" "}
-                <span>
-                  <ArrowIcon />
-                </span>
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center rounded-full border border-white bg-[#1e1b3a]/35 px-6 py-2.5 text-xs font-bold text-white transition-colors hover:border-white/80 sm:text-sm"
-              >
-                Contact Me
-              </Link>
-            </div>
+          </div>
+
+          <div className="flex flex-row flex-nowrap gap-1.5 sm:mt-6 sm:flex-wrap sm:gap-3">
+            <Link
+              to="/contact"
+              className="inline-flex h-5 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-brand-gradient px-2 text-[8px] font-bold leading-none text-white transition-colors hover:bg-brand-gradient-hover sm:h-auto sm:gap-2 sm:px-6 sm:py-2 sm:text-sm"
+            >
+              Book a Call{" "}
+              <span className="max-sm:[&>svg]:h-2.5 max-sm:[&>svg]:w-2.5">
+                <ArrowIcon />
+              </span>
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex h-5 items-center justify-center whitespace-nowrap rounded-full border border-white bg-[#1e1b3a]/35 px-2 text-[8px] font-bold leading-none text-white transition-colors hover:border-white/80 sm:h-auto sm:px-6 sm:py-2.5 sm:text-sm"
+            >
+              Contact Me
+            </Link>
           </div>
         </div>
       </div>
-    </Reveal>
+    </div>
+  </div>
+</Reveal>
   );
 }

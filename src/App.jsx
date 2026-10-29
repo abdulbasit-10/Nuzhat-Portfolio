@@ -3,6 +3,7 @@ import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion as Motion } from "framer-motion";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import ScrollProgress from "./components/ScrollProgress";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -54,6 +55,7 @@ const App = () => {
   return (
     <>
       <ScrollToTop />
+      <ScrollProgress />
       <Header />
       <AnimatePresence mode="wait">
       <Motion.div

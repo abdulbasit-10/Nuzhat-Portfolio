@@ -18,63 +18,71 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="font-sans fixed top-0 left-0 z-50 w-full bg-[#140730]/80 backdrop-blur-md">
-  <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#6c2bff1a] to-[#ff2e9f1a]" />
-  <header className="relative w-[85%] mx-auto px-6 md:px-10 h-[88px] flex items-center justify-evenly gap-2">
-        {/* Logo */}
-        <Link to="/" aria-label="Nuzhat Rasheed home" className="min-w-[130px] pl-3">
-          <LogoMark />
-        </Link>
+    <div className="font-sans fixed top-0 left-0 z-50 w-full bg-[#140730] backdrop-blur-md">
+ <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#6c2bff1a] to-[#ff2e9f1a]" />
+  <header className="relative mx-auto flex h-[88px] w-full max-w-[1430px] items-center justify-between gap-[10px] px-6 py-[10px] md:px-10 xl:px-[120px] ">
+  {/* Logo */}
+  <Link to="/" aria-label="Nuzhat Rasheed home">
+    <LogoMark />
+  </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex flex-1 items-center justify-center gap-5 lg:gap-4">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) => `whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${
-                isActive
-                  ? "btn from-[#8b3bd1] to-[#e040fb] text-white"
-                  : "hover:text-white"
-              }`}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
+  {/* Desktop Nav (large screens only) */}
+  <nav className="hidden flex-1 items-center justify-center gap-5 lg:flex lg:gap-4">
+    {navLinks.map((link) => (
+      <NavLink
+        key={link.path}
+        to={link.path}
+        className={({ isActive }) =>
+          `whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${
+            isActive ? "btn from-[#8b3bd1] to-[#e040fb] text-white" : "hover:text-white"
+          }`
+        }
+      >
+        {link.label}
+      </NavLink>
+    ))}
+  </nav>
 
-        <div className="hidden min-w-[130px] justify-end pr-3 md:flex">
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Contact on WhatsApp"
-            className="inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-[#6C2BFFB2] to-[#FF2E9FCC] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
-          >
-            WhatsApp <span className="ml-2"><WhatsAppIcon /></span>
-          </a>
-        </div>
+  {/* WhatsApp (large screens only) */}
+  <div className="hidden min-w-[130px] justify-end pr-3 lg:flex">
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Contact on WhatsApp"
+      className="inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-r from-[#6C2BFFB2] to-[#FF2E9FCC] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
+    >
+      WhatsApp{" "}
+      <span className="ml-2">
+        <WhatsAppIcon />
+      </span>
+    </a>
+  </div>
 
-        {/* Hamburger Button */}
-        <button
-          className="md:hidden flex flex-col gap-1.5 p-1 focus:outline-none"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
-        >
-          <span
-            className={`block w-6 h-0.5 bg-[#9d8ec0] rounded transition-transform duration-300
-              ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
-          />
-          <span
-            className={`block w-6 h-0.5 bg-[#9d8ec0] rounded transition-opacity duration-300
-              ${menuOpen ? "opacity-0" : ""}`}
-          />
-          <span
-            className={`block w-6 h-0.5 bg-[#9d8ec0] rounded transition-transform duration-300
-              ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}
-          />
-        </button>
-      </header>
+  {/* Hamburger Button (mobile + tablet) */}
+  <button
+    className="flex cursor-pointer flex-col gap-1.5 p-1 focus:outline-none lg:hidden"
+    onClick={() => setMenuOpen((o) => !o)}
+    aria-label="Toggle menu"
+    aria-expanded={menuOpen}
+  >
+    <span
+      className={`block h-0.5 w-6 rounded bg-brand-gradient transition-transform duration-300 ${
+        menuOpen ? "translate-y-2 rotate-45" : ""
+      }`}
+    />
+    <span
+      className={`block h-0.5 w-6 rounded bg-brand-gradient transition-opacity duration-300 ${
+        menuOpen ? "opacity-0" : ""
+      }`}
+    />
+    <span
+      className={`block h-0.5 w-6 rounded bg-brand-gradient transition-transform duration-300 ${
+        menuOpen ? "-translate-y-2 -rotate-45" : ""
+      }`}
+    />
+  </button>
+</header>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -84,7 +92,7 @@ export default function Header() {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.28, ease: "easeInOut" }}
-          className="md:hidden overflow-hidden bg-[#1e1b3a] border-t border-[#7c3aed]/35 flex flex-col gap-5 px-6 py-4"
+          className="lg:hidden overflow-hidden bg-[#1e1b3a] border-t border-[#7c3aed]/35 flex flex-col gap-5 px-6 py-4"
         >
           {navLinks.map((link) => (
             <NavLink
@@ -93,7 +101,7 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
                 className={({ isActive }) => `rounded-full px-4 py-2 text-left text-base font-semibold transition-all duration-200 ${
                   isActive
-                  ? "bg-gradient-to-r from-[#8b3bd1] to-[#e040fb] text-white"
+                  ? "bg-gradient-to-r from-[#8b3bd1] to-[#e040fb] text-white w-20"
                   : "text-[#9d8ec0] hover:bg-gradient-to-r hover:from-[#8b3bd1] hover:to-[#e040fb] hover:text-white"
               }`}
             >
@@ -106,9 +114,9 @@ export default function Header() {
             rel="noreferrer"
             onClick={() => setMenuOpen(false)}
             aria-label="Contact on WhatsApp"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-transparent bg-[#cf3bea] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
+            className="inline-flex h-11 w-40 items-center justify-center gap-2 rounded-full border border-transparent bg-[#cf3bea] px-6 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#e8e0ff]/85"
           >
-            Contact
+            WhatsApp <span><WhatsAppIcon /></span>
           </a>
         </Motion.div>
       )}
