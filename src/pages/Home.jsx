@@ -79,9 +79,9 @@ const globalStyles = `
     color: #e8e0ff;
     // border: 1px solid transparent;
     // border-radius: 120px;
-    padding: 10px 40px;
+    // padding: 10px 30px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
+    // font-size: 16px;
     font-weight: 500;
     cursor: pointer;
     display: inline-flex;
@@ -95,7 +95,7 @@ const globalStyles = `
      display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 40px;
+  // padding: 10px 30px;
   border: 1px solid transparent !important;
   border-radius: 100px !important;
   overflow: hidden;
@@ -108,7 +108,7 @@ const globalStyles = `
     ) border-box;
   color: #e8e0ff;
   font-family: 'DM Sans', sans-serif;
-  font-size: 16px;
+  // font-size: 16px;
   font-weight: 500;
   cursor: pointer;
   transition: border-color .25s, background .25s;
@@ -124,8 +124,8 @@ const globalStyles = `
   .why-icon {
     background: #2a1745;
     border: 1px solid rgba(168,85,247,.45);
-    border-radius: 12px;
-    color: #b875f5;
+    border-radius: 50%;
+    // color: #b875f5;
     transition: background .25s ease, border-color .25s ease, color .25s ease;
   }
 
@@ -169,7 +169,8 @@ const ServiceCard = ({ title, desc, path = "/services", index = 0 }) => (
   <div className="flex w-full items-start gap-5">
     {/* Icon box */}
     <div
-      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-[#f8f5ff] [&>svg]:h-6 [&>svg]:w-6 bg-brand-gradient transition-colors duration-300 group-hover:bg-brand-gradient-hover"
+      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-[#f8f5ff] [&>svg]:h-6 [&>svg]:w-6  transition-colors duration-300 group-hover:bg-brand-gradient-hover"
+      style={{background: "linear-gradient(142.64deg, rgba(108, 43, 255, 0.35) 14.66%, rgba(255, 46, 159, 0.35) 84.23%)"}}
     >
       <ServiceIcon index={index} />
     </div>
@@ -348,16 +349,16 @@ function AnimatedStat({ value, label, delay = 0 }) {
   }, [numericValue, delay, prefersReducedMotion]);
 
   return (
-    <div className="stat-card flex h-[133px] items-center justify-center gap-2 px-4 py-5 text-center md:px-6">
-      <span>
+    <div className="stat-card flex h-[133px] items-center justify-center gap-2 px-4 py-5 text-left sm:text-center md:px-6">
+      <span >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M20 6L9 17L4 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#7B0043"/>
-</svg>  
+      <path d="M20 6L9 17L4 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#7B0043"/>
+      </svg>  
       </span>
-      <span className="text-lg font-black leading-none tracking-tight text-[#e8e0ff] md:text-2xl">
+      <span className="text-xs sm:text-2xl font-black leading-none tracking-tight text-[#e8e0ff] ">
         {prefersReducedMotion ? numericValue : displayValue}{suffix}
       </span>
-      <span className="max-w-[220px] text-lg font-semibold leading-snug text-[#e8e0ff]">
+      <span className="max-w-[220px]  sm:text-[18px] text-xs font-semibold leading-snug text-[#e8e0ff]">
         {label}
       </span>
     </div>
@@ -422,10 +423,10 @@ function AnimatedResultValue({ value, delay = 0 }) {
 
 const TestimonialCard = ({ image, initials, name, role, quote, featured = false }) => (
   <article
-    className={`relative overflow-hidden border-2 border-gray-600 rounded-md px-5 py-5 transition-all duration-500 md:origin-center   ${
+    className={`relative overflow-hidden border-2 border-gray-600 rounded-2xl px-5 py-5 transition-all duration-500 md:origin-center   ${
       featured
         ? "z-20 min-h-[196px] scale-100 opacity-100 md:px-6 md:py-6"
-        : "z-10 min-h-[184px] scale-95 opacity-45 md:scale-95"
+        : "z-10 min-h-[196px] scale-95 md:scale-95"
     }`}
     style={{
       background: "#281F3B",
@@ -434,7 +435,7 @@ const TestimonialCard = ({ image, initials, name, role, quote, featured = false 
     }}
   >
     <span className="absolute right-6 top-3 flex  text-[#423C63]">
-  <img src={Quote1} alt="Quote1" className="h-14 w-14" />
+  <img src={Quote1} alt="Quote1" className="h-12 w-12 sm:w-14 sm:h-14" />
   {/* <img src={Vector} alt="Vector" className="h-10 w-10" /> */}
 </span>
     <div className="relative z-10 mb-4 flex items-center gap-3">
@@ -449,7 +450,7 @@ const TestimonialCard = ({ image, initials, name, role, quote, featured = false 
         )}
       </div>
       <div>
-        <h3 className="text-sm font-bold leading-tight text-[#e8e0ff]">{name}</h3>
+        <h3 className="text-sm  font-bold leading-tight text-[#e8e0ff]">{name}</h3>
         <p className="text-xs leading-tight text-[#e8e0ff]/80">{role}</p>
       </div>
     </div>
@@ -468,8 +469,8 @@ const TestimonialCard = ({ image, initials, name, role, quote, featured = false 
 export default function Home() {
   const stats = [
     { value: "5+", label: "Years Experience" },
-    { value: "3.5x", label: "Brand Growth Delivered" },
     { value: "900+", label: "Scripts Created" },
+    { value: "3.5x", label: "Brand Growth Delivered" },
     { value: "80%", label: "Organic Traffic Growth" },
   ];
 
@@ -581,26 +582,41 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, [testimonials.length]);
 
-  const whyItems = [
-    { text: "Data-driven strategies tailored with the brands" ,
-      description: "I leverage data and analytics to inform content strategies, ensuring that every piece of content is optimized for maximum impact and engagement."
-    },
-    { text: "Proven track record across industries" ,
-      description: "I have a history of delivering measurable results for clients across various industries, demonstrating my ability to adapt and succeed in different market landscapes."
-    },
-    { text: "Storytelling + performance marketing blend" ,
-      description: "I combine the art of storytelling with performance marketing techniques to create content that not only engages audiences but also drives conversions and business growth."
-    },
-    { text: "Experience managing full creative teams",
-      description: "I have experience leading and managing creative teams, ensuring that projects are executed efficiently and effectively while maintaining high-quality standards."
-     },
-    { text: "Focus on ROI, not vanity metrics" ,
-      description: "I prioritize return on investment (ROI) over vanity metrics, focusing on strategies and content that deliver tangible business results and growth."
-    },
-    { text: "Speed without technical debt" ,
-      description: "Rapid execution frameworks that compress go-to-market timelines while preserving architectural integrity."
-    },
-  ];
+ const whyItems = [
+  {
+    text: "Data-driven strategies",
+    description:
+      "Architecting roadmaps backed by granular market data, behavioral analytics, and validated user signals.",
+       bg: "#6C2BFF1A",
+  },
+  {
+    text: "Experience managing full creative teams",
+    description:
+      "Leading writers, designers, and video editors as one team, so every campaign ships on time and on brand.",
+  },
+  {
+    text: "Focus on ROI, not vanity metrics",
+    description:
+      "Relentless focus on core bottom-line growth, lifetime customer value, and conversion velocity.",
+  },
+  {
+    text: "Predictive analytics & testing",
+    description:
+      "Rigorous multivariant experiments and forecasting models that de-risk major strategic rollouts.",
+       bg: "#6C2BFF1A",
+  },
+  {
+    text: "Proven track record across industries",
+    description:
+      "Decade of delivering transformative digital products from seed-stage disrupters to enterprise leaders.",
+       bg: "#6C2BFF1A",
+  },
+  {
+    text: "Speed without technical debt",
+    description:
+      "Rapid execution frameworks that compress go-to-market timelines while preserving architectural integrity.",
+  },
+];
 // Put this above your component (full class names so Tailwind doesn't purge them)
 // Rows: 7/5, 5/7, 7/5
 const spans = [
@@ -618,40 +634,54 @@ const spans = [
       <main className="min-h-screen overflow-x-hidden" style={{ background: "#0d0720", color: "#e8e0ff" }}>
 
         {/* ══════════ HERO ══════════ */}
-        <section
-          className="relative overflow-hidden px-4 py-20 pt-[100px] sm:px-6 lg:px-[120px]"
-          style={{ background: "#140730" }}
-        >
-          <div className="relative z-10 mx-auto w-full max-w-[1199px]">
-          <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-[1fr_minmax(0,620px)] lg:items-center lg:gap-x-[60px]">
-           <div className="flex min-w-0 flex-col justify-center text-left">
-            <h1 className="fade-up font-black leading-[0.92] tracking-tight text-white text-[clamp(3rem,9vw,5rem)] lg:text-[clamp(4rem,7vw,6.5rem)]">
-                  Nuzhat<br /><span className="bg-brand-gradient bg-clip-text text-transparent">Qureshi</span>
-                </h1>
-                <p className="mt-4 text-[10px] font-semibold text-white sm:text-xs">
-                  <span className="mr-2 text-sm bg-brand-gradient bg-clip-text text-transparent">●</span>CEO &amp; Founder
-                  <span className="mx-3 text-sm bg-brand-gradient bg-clip-text text-transparent">●</span>Content &amp; Social Media Growth Agency
-                </p>
-                <p className="mt-4 max-w-[500px] text-lg leading-6 text-white">
-                  I help brands scale from visibility to revenue through strategic content, storytelling, and performance marketing.
-                </p>
-                <div className="mt-12 flex flex-wrap gap-4">
-                  <Link to="/case-studies" className="btn-primary rounded-full text-[11px]">View case studies <ArrowIcon  className="ml-2"/></Link>
-                  <Link to="/contact" className=" btn-ghost ">Book a consultation</Link>
-                </div>
-              </div>
-              <div className="relative mx-auto aspect-square w-full max-w-[400px] overflow-hidden rounded-full lg:max-w-none">
-          <img
-            src={profileImage}
-            alt="Nuzhat Qureshi recording a podcast"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </div>
-            </div>
-          </div>
-        </section>
+    <section
+  className="relative overflow-hidden px-5 pb-16 pt-[120px] sm:px-6 sm:pb-20 sm:pt-[110px] lg:px-12 lg:pt-[100px] xl:px-[120px]"
+  style={{ background: "#0d0720 " }}
+>
+  <div className="relative z-10 mx-auto w-full max-w-[1199px]">
+    <div className="grid w-full grid-cols-[40%_minmax(0,1fr)] items-center gap-x-5 sm:gap-x-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-10 xl:gap-x-[60px]">
+      {/* Image: left on mobile, right on desktop */}
+      <div className="relative aspect-square w-full overflow-hidden rounded-full  lg:col-start-2 lg:row-start-1 lg:max-w-[600px] lg:justify-self-end lg:shadow-none">
+        <img
+          src={profileImage}
+          alt="Nuzhat Qureshi recording a podcast"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
 
-        <div className="grid grid-cols-1 border-y border-[#7c3aed]/25 bg-[#FFFFFF1F] sm:grid-cols-2 md:grid-cols-4">
+      {/* Text column: "contents" on mobile so each item joins the grid */}
+      <div className="contents text-left lg:col-start-1 lg:row-start-1 lg:flex lg:min-w-0 lg:flex-col lg:justify-center">
+        <h1 className="fade-up font-black leading-[0.92] tracking-tight text-white text-[clamp(2rem,9vw,4rem)] lg:text-[clamp(4rem,8vw,7rem)]">
+          Nuzhat
+          <br />
+          <span className="bg-brand-gradient bg-clip-text text-transparent">Qureshi</span>
+        </h1>
+
+        <p className="col-span-2 mt-6 text-[11px] font-semibold text-white sm:text-xs lg:mt-4">
+          <span className="mr-2 bg-brand-gradient bg-clip-text text-sm text-transparent">●</span>
+          CEO &amp; Founder
+          <span className="mx-3 bg-brand-gradient bg-clip-text text-sm text-transparent">●</span>
+          Content &amp; Social Media Growth Agency
+        </p>
+
+        <p className="col-span-2 mt-4 max-w-[500px] text-base leading-6 text-white/70 lg:text-lg lg:text-white">
+          I help brands scale from visibility to revenue through strategic content, storytelling, and performance marketing.
+        </p>
+
+        <div className="col-span-2 mt-8 flex  gap-3 sm:gap-4 lg:mt-12">
+          <Link to="/case-studies" className="btn-primary py-2 px-4 sm:px-8 sm:text-lg text-xs whitespace-nowrap rounded-full text-[11px]">
+            View case studies <ArrowIcon className="ml-2" />
+          </Link>
+          <Link to="/contact" className="btn-ghost py-2 px-4 sm:px-8  sm:text-lg text-xs whitespace-nowrap">
+            Book a consultation
+          </Link>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <div className="grid grid-cols-2 sm:h-[123px] sm:mt-10 mt-0  bg-transparent sm:bg-[#FFFFFF1F] border-[#7c3aed]/25  sm:grid-cols-2 md:grid-cols-4">
           {stats.map((s, index) => (
             <div key={s.label} className={`relative ${index > 0 ? " before:absolute before:left-0 before:top-1/3 before:h-1/4 before:w-[2px] before:bg-brand-gradient" : ""}`}>
               <AnimatedStat value={s.value} label={s.label} delay={index * 700} />
@@ -669,7 +699,7 @@ const spans = [
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="flex justify-center md:justify-start"
             >
-            <div className="relative aspect-square w-full max-w-[420px] rounded-full bg-brand-gradient p-[7px] md:max-w-none">
+            <div className="relative aspect-square w-full max-w-[150px] sm:max-w-[420px] rounded-full bg-brand-gradient p-[7px] md:max-w-none">
               <div className="h-full w-full overflow-hidden rounded-full bg-[#e8e0ff]">
                 <img src={founderImage} alt="Nuzhat Qureshi portrait" className="h-full w-full object-cover" />
               </div>
@@ -681,7 +711,7 @@ const spans = [
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="text-center md:text-left "
+              className="text-left sm:text-center "
             >
                <h2 className="mb-6 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-[50px]">
                 About <span className="bg-brand-gradient bg-clip-text text-transparent">Me</span>
@@ -722,12 +752,12 @@ const spans = [
         </section>
 
         {/* ══════════ SERVICES ══════════ */}
-        <section className="relative overflow-hidden px-6 py-16 sm:py-20" style={{ background: "#0d0720" }}>
+        <section className="relative overflow-hidden px-6 py-12 sm:py-20" style={{ background: "#0d0720" }}>
           <div className="blob1 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 450, height: 450, background: "#1e1b3a", filter: "blur(100px)", top: 0, left: "-120px" }} />
 
           <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal className="mb-10 text-center sm:mb-14">
+            <Reveal className="mb-10 text-left sm:text-center sm:mb-14">
               <h2 className="mb-2 text-3xl  leading-tight sm:text-4xl md:text-[48px]  font-extrabold bg-brand-gradient bg-clip-text text-transparent">
                 What We Do
               </h2>
@@ -745,27 +775,27 @@ const spans = [
             </div>
 
             <div className="flex justify-center mt-10">
-              <Link to="/services" className="btn-primary rounded-full px-5 py-2 text-xs">View All Services &rarr;</Link>
+              <Link to="/services" className="btn-primary py-2 px-4 sm:px-8 sm:text-lg text-xs whitespace-nowrap rounded-full text-[11px]">View All Services &rarr;</Link>
             </div>
           </div>
         </section>
 
         {/* ══════════ RESULTS ══════════ */}
-        <section className="relative overflow-hidden px-6 py-16 sm:py-18" style={{ background: "#0d0720" }}>
+        <section className="relative overflow-hidden px-6 py-10 sm:py-18" style={{ background: "#0d0720" }}>
           <div className="mx-auto max-w-6xl">
-            <Reveal className="mb-10 text-center sm:mb-14">
+            <Reveal className="mb-10 text-center sm:mb-14  ">
               <h2 className="mb-2 text-3xl font-black leading-tight text-transparent sm:text-4xl md:text-5xl bg-brand-gradient bg-clip-text text-transparent">
                 Case Studies
               </h2>
               <p className="text-3xl font-semibold text-white sm:text-3xl">Real Results. Real Impact.</p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-[141px] md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:gap-[141px] md:grid-cols-3 ">
               {results.map((r) => (
                <MotionCard
             key={r.label}
             delay={results.indexOf(r) * 0.08}
-            className="stat-card flex min-h-[406px] min-w-[306px] flex-col items-center  rounded-xl px-6 py-8 text-center"
+            className="stat-card mx-auto flex min-h-[377px] w-full max-w-[263px] flex-col items-center gap-[10px] rounded-[24px] border-2 border-white/10 p-6 text-center sm:mx-0 sm:min-h-[406px] sm:max-w-none sm:rounded-xl sm:border-0 sm:px-6 sm:py-8"
             style={{
               background:
                 "linear-gradient(209.07deg, rgba(108, 43, 255, 0.2) 7.02%, rgba(255, 46, 159, 0.2) 97.21%)",
@@ -806,7 +836,7 @@ const spans = [
                     ))}
                   </div>
                   <div className="mt-8 flex justify-center mt-10">
-                    <Link to="/case-studies" className="btn-primary rounded-full px-5 py-2 text-xs">View Case Studies &rarr;</Link>
+                    <Link to="/case-studies" className="btn-primary py-2 px-4 sm:px-8 sm:text-lg text-xs whitespace-nowrap rounded-full text-[11px]">View Case Studies &rarr;</Link>
                   </div>
                 </div>
               </section>
@@ -830,11 +860,11 @@ const spans = [
                 Why choose me
               </h2>
               <p className="text-xs text-[#94A3B8] sm:text-base max-w-[600px] mx-auto text-center">
-                A Proven methodologies, cross-disciplinary creative leadership, and high-impact
+                Proven methodologies, cross-disciplinary creative leadership, and high-impact
                 execution engineered for sustainable enterprise growth.</p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 ">
       {whyItems.map((w, index) => (
         <MotionCard
           key={w.text}
@@ -842,17 +872,18 @@ const spans = [
           className={`why-item relative ${spans[index]}`}
         >
           <div
-            className="why-card flex h-full flex-col rounded-[22px] p-6 sm:p-7"
-            style={{
-              background:
-            "linear-gradient(110deg, rgba(255,255,255,0.15) 0%, rgba(108,43,255,0.25) 40%, rgba(255,46,159,0.08) 70%, rgba(255,255,255,0.12) 100%)",
-          border: "1px solid rgba(255,255,255,0.04)",
-        }}
+            className="why-card flex h-full flex-col gap-2 rounded-[14px] p-6 sm:p-7"
+           style={{
+            background:
+              w.bg ??
+              "#FFFFFF1A",
+            border: "1px solid rgba(255,255,255,0.04)",
+          }}
       >
         {/* Icon and title */}
-        <div className="mb-4 flex items-center gap-4">
+        <div className="mb-4 flex items-center gap-4 ">
           <div
-            className="why-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+            className="why-icon  flex h-10 w-10 shrink-0 items-center justify-center "
             style={{
               background: "linear-gradient(135deg, #7c3aed 0%, #e040fb 100%)",
               boxShadow: "0 0 22px rgba(224,64,251,0.35)",
@@ -860,14 +891,13 @@ const spans = [
           >
             <WhyIcon text={w.text} />
           </div>
-
-          <h3 className="text-sm font-bold leading-6 tracking-wide text-white sm:text-base">
-            {w.text}
-          </h3>
         </div>
+         <h3 className="text-sm font-bold leading-6 tracking-wide text-white sm:text-base">
+            {index + 1}. {w.text}
+          </h3>
 
         {/* Description */}
-        <p className="text-xs font-normal leading-6 text-[#a99bbf] sm:text-sm">
+        <p className="text-[12px] max-w-[420px]  font-normal  leading-6 text-[#94A3B8] sm:text-sm">
           {w.description}
         </p>
       </div>
@@ -879,8 +909,8 @@ const spans = [
 
        <section className="relative overflow-hidden py-20 sm:py-24" style={{ background: "#0d0720" }}>
   {/* Header stays inside the constrained container */}
-  <div className="relative z-10 mx-auto max-w-6xl px-6">
-    <Reveal className="relative mb-10 text-center sm:mb-14">
+  <div className="relative z-10 mx-auto max-w-6xl px-6 ">
+    <Reveal className="relative mb-10 text-left sm:text-center sm:mb-14">
       <h2 className="mx-auto max-w-xl text-3xl font-semibold leading-[1.15] text-white sm:text-4xl md:text-[44px]">
         Testimonials That
         <br />
@@ -897,11 +927,11 @@ const spans = [
 
   {/* Full-width row: outside the max-w container, no section padding */}
   <div className="relative z-10 w-full py-3">
-    <div className="flex justify-center gap-5 md:gap-7">
+    <div className="flex justify-center gap-5 md:gap-3">
       {visibleTestimonials.map((testimonial, index) => (
         <div
           key={`${testimonial.name}-${testimonialIndex}-${index}`}
-          className={`w-[88vw] max-w-[620px] shrink-0 md:w-[560px] lg:w-[620px] ${
+          className={`w-[88vw] max-w-[620px] shrink-0 md:w-[560px] lg:w-[620px]${
             index === 1 ? "" : "hidden md:block"
           }`}
         >
