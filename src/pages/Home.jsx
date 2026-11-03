@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import founderImage from "../assets/portfolio/founder-portrait.jpeg";
-import profileImage from "../assets/portfolio/profile.png";
+import nuzhatimage from "../assets/portfolio/nuzhatimg.jpeg";
+// import founderImage from "../assets/portfolio/founder-portrait.jpeg";
+// import profileImage from "../assets/portfolio/profile.png";
+import heroImage from "../assets/portfolio/heroimage.jpeg";
 import galleryBrandSprint from "../assets/portfolio/gallery-brand-sprint.jpg";
 import gallerySocialMedia from "../assets/portfolio/gallery-instagram-carousel.jpg";
 import galleryAdCreative from "../assets/portfolio/gallery-ad-creative-meta.jpg";
@@ -138,6 +140,9 @@ const globalStyles = `
   }
 `;
 
+
+
+const mobileFull = [2, 3];  
 // ── Reusable Badge ──
 const Badge = ({ children }) => (
   <span
@@ -569,18 +574,37 @@ export default function Home() {
     },
   ];
 
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
-  const visibleTestimonials = [-1, 0, 1].map((offset) => (
-    testimonials[(testimonialIndex + offset + testimonials.length) % testimonials.length]
-  ));
+  // const [testimonialIndex, setTestimonialIndex] = useState(0);
+  // const visibleTestimonials = [-1, 0, 1].map((offset) => (
+  //   testimonials[(testimonialIndex + offset + testimonials.length) % testimonials.length]
+  // ));
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setTestimonialIndex((current) => (current + 1) % testimonials.length);
-    }, 4000);
+  // useEffect(() => {
+  //   const timer = window.setInterval(() => {
+  //     setTestimonialIndex((current) => (current + 1) % testimonials.length);
+  //   }, 4000);
 
-    return () => window.clearInterval(timer);
-  }, [testimonials.length]);
+  //   return () => window.clearInterval(timer);
+  // }, [testimonials.length]);
+
+const marqueeItems = [...testimonials, ...testimonials];
+
+const marqueeStyles = `
+  @keyframes testimonialMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .testimonial-track {
+    animation: testimonialMarquee linear infinite;
+    will-change: transform;
+  }
+  .testimonial-marquee:hover .testimonial-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .testimonial-track { animation: none; }
+  }
+`;
 
  const whyItems = [
   {
@@ -631,57 +655,57 @@ const spans = [
   return (
     <>
       <style>{globalStyles}</style>
-      <main className="min-h-screen overflow-x-hidden" style={{ background: "#0d0720", color: "#e8e0ff" }}>
+      <main className="min-h-screen overflow-x-hidden" style={{ background: "#140730", color: "#e8e0ff" }}>
 
         {/* ══════════ HERO ══════════ */}
     <section
-  className="relative overflow-hidden px-5 pb-16 pt-[120px] sm:px-6 sm:pb-20 sm:pt-[110px] lg:px-12 lg:pt-[100px] xl:px-[120px]"
-  style={{ background: "#0d0720 " }}
->
-  <div className="relative z-10 mx-auto w-full max-w-[1199px]">
-    <div className="grid w-full grid-cols-[40%_minmax(0,1fr)] items-center gap-x-5 sm:gap-x-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-10 xl:gap-x-[60px]">
-      {/* Image: left on mobile, right on desktop */}
-      <div className="relative aspect-square w-full overflow-hidden rounded-full  lg:col-start-2 lg:row-start-1 lg:max-w-[600px] lg:justify-self-end lg:shadow-none">
-        <img
-          src={profileImage}
-          alt="Nuzhat Qureshi recording a podcast"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </div>
+  className="relative overflow-hidden px-5 pb-16 pt-[120px] sm:px-6 sm:pb-20 sm:pt-[110px] lg:px-12 lg:pt-[136px] xl:px-[120px] "
 
-      {/* Text column: "contents" on mobile so each item joins the grid */}
-      <div className="contents text-left lg:col-start-1 lg:row-start-1 lg:flex lg:min-w-0 lg:flex-col lg:justify-center">
-        <h1 className="fade-up font-black leading-[0.92] tracking-tight text-white text-[clamp(2rem,9vw,4rem)] lg:text-[clamp(4rem,8vw,7rem)]">
-          Nuzhat
-          <br />
-          <span className="bg-brand-gradient bg-clip-text text-transparent">Qureshi</span>
-        </h1>
+        >
+    <div className="relative z-10 mx-auto w-full max-w-[1199px] lg:h-[499px]">
+      <div className="grid w-full grid-cols-[42%_minmax(0,1fr)] items-center gap-x-5 sm:gap-x-8 lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-[118px]">
+        {/* Image: left on mobile, right on desktop */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-full shadow-[0px_0px_100px_0px_#FF2E9F4D] lg:col-start-2 lg:row-start-1 lg:h-[499px] lg:w-[499px] lg:max-w-none lg:justify-self-end">
+    <img
+      src={heroImage}
+      alt="Nuzhat Qureshi recording a podcast"
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+  </div>
 
-        <p className="col-span-2 mt-6 text-[11px] font-semibold text-white sm:text-xs lg:mt-4">
-          <span className="mr-2 bg-brand-gradient bg-clip-text text-sm text-transparent">●</span>
-          CEO &amp; Founder
-          <span className="mx-3 bg-brand-gradient bg-clip-text text-sm text-transparent">●</span>
-          Content &amp; Social Media Growth Agency
-        </p>
+        {/* Text column: "contents" on mobile so each item joins the grid */}
+        <div className="contents text-left lg:col-start-1 lg:row-start-1 lg:flex lg:min-w-0 lg:flex-col lg:justify-center">
+          <h1 className="fade-up font-black leading-[0.92] tracking-tight text-white text-[clamp(2.5rem,9vw,4rem)] lg:text-[clamp(4rem,8vw,7rem)]">
+            Nuzhat
+            <br />
+            <span className="bg-brand-gradient bg-clip-text text-transparent">Qureshi</span>
+          </h1>
 
-        <p className="col-span-2 mt-4 max-w-[500px] text-base leading-6 text-white/70 lg:text-lg lg:text-white">
-          I help brands scale from visibility to revenue through strategic content, storytelling, and performance marketing.
-        </p>
+          <p className="col-span-2 mt-6 text-[11px] font-semibold text-white sm:text-xs lg:mt-4">
+            <span className="mr-2 bg-brand-gradient bg-clip-text text-sm text-transparent">●</span>
+            CEO &amp; Founder
+            <span className="mx-3 bg-brand-gradient bg-clip-text text-sm text-transparent">●</span>
+            Content &amp; Social Media Growth Agency
+          </p>
 
-        <div className="col-span-2 mt-8 flex  gap-3 sm:gap-4 lg:mt-12">
-          <Link to="/case-studies" className="btn-primary py-2 px-4 sm:px-8 sm:text-lg text-xs whitespace-nowrap rounded-full text-[11px]">
-            View case studies <ArrowIcon className="ml-2" />
-          </Link>
-          <Link to="/contact" className="btn-ghost py-2 px-4 sm:px-8  sm:text-lg text-xs whitespace-nowrap">
-            Book a consultation
-          </Link>
+          <p className="col-span-2 mt-4 max-w-[500px] text-base leading-6 text-white/70 lg:text-lg lg:text-white">
+            I help brands scale from visibility to revenue through strategic content, storytelling, and through Content marketing.
+          </p>
+
+          <div className="col-span-2 mt-8 flex  gap-3 sm:gap-4 lg:mt-12">
+            <Link to="/case-studies" className="btn-primary py-2 px-4 sm:px-8 sm:text-lg text-xs whitespace-nowrap rounded-full text-[11px]">
+              View case studies <ArrowIcon className="ml-2" />
+            </Link>
+            <Link to="/contact" className="btn-ghost py-2 px-4 sm:px-8  sm:text-lg text-xs whitespace-nowrap">
+              Book a consultation
+            </Link>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 </section>
 
-        <div className="grid grid-cols-2 sm:h-[123px] sm:mt-10 mt-0  bg-transparent sm:bg-[#FFFFFF1F] border-[#7c3aed]/25  sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid grid-cols-2 sm:h-[113px] sm:mt-10 mt-0  bg-transparent sm:bg-[#FFFFFF1F] border-[#7c3aed]/25  sm:grid-cols-2 md:grid-cols-4">
           {stats.map((s, index) => (
             <div key={s.label} className={`relative ${index > 0 ? " before:absolute before:left-0 before:top-1/3 before:h-1/4 before:w-[2px] before:bg-brand-gradient" : ""}`}>
               <AnimatedStat value={s.value} label={s.label} delay={index * 700} />
@@ -690,69 +714,89 @@ const spans = [
         </div>
 
         {/* ══════════ ABOUT SNIPPET ══════════ */}
-        <section className="relative overflow-hidden px-6 pb-16 pt-8 sm:pb-2 sm:pt-10" style={{ background: "#0d0720" }}>
-              <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-12 px-6 py-20 md:grid-cols-2 md:gap-12 lg:min-h-[660px] lg:gap-x-[125px] xl:px-0">
-                  <Motion.div
-              initial={{ opacity: 0, x: -90 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="flex justify-center md:justify-start"
-            >
-            <div className="relative aspect-square w-full max-w-[150px] sm:max-w-[420px] rounded-full bg-brand-gradient p-[7px] md:max-w-none">
-              <div className="h-full w-full overflow-hidden rounded-full bg-[#e8e0ff]">
-                <img src={founderImage} alt="Nuzhat Qureshi portrait" className="h-full w-full object-cover" />
-              </div>
-            </div>
-          </Motion.div>
+       <section
+  className="relative overflow-hidden px-6 pb-16 pt-8 sm:pb-2 sm:pt-10 xl:px-[118px]"
+>
+  <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-12 px-2 py-10 md:grid-cols-2 md:gap-12 lg:min-h-[660px] lg:grid-cols-[484px_minmax(0,591px)] lg:justify-between lg:gap-x-[125px] lg:py-20 xl:px-0">
+    {/* Left: image */}
+    <Motion.div
+      initial={{ opacity: 0, x: -90 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      className="flex justify-center md:justify-start"
+    >
+      <div className="relative aspect-square w-full max-w-[150px] rounded-full bg-brand-gradient p-[7px] sm:max-w-[320px] md:max-w-[360px] lg:h-[497px] lg:w-[484px] lg:max-w-none lg:aspect-auto ">
+        <div className="h-full w-full overflow-hidden rounded-full">
+          <img
+            src={nuzhatimage}
+            alt="Nuzhat Qureshi portrait"
+            className="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </Motion.div>
 
-            <Motion.div
-              initial={{ opacity: 0, x: 90 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="text-left sm:text-center "
-            >
-               <h2 className="mb-6 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-[50px]">
-                About <span className="bg-brand-gradient bg-clip-text text-transparent">Me</span>
-              </h2>
-              <p className="mb-5 text-base font-medium text-white sm:text-lg">
-                Building brands that perform, not just exist
-              </p>
-             <h2 className="bg-brand-gradient bg-clip-text text-transparent font-bold mb-6 text-4xl leading-tight sm:text-5xl lg:text-[50px]">Hi, I’m Nuzhat Qureshi</h2>
-             {[
-            <>
-              <span className="text-lg font-semibold text-[#B8B8D0] sm:text-xl">
-                A Content Strategist and CEO helping businesses transform their digital presence into growth engines.
-              </span>{" "}
-    
-          </>,
+    {/* Right: text */}
+    <Motion.div
+      initial={{ opacity: 0, x: 90 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+      className="flex w-full min-w-0 flex-col text-left lg:min-h-[500px] lg:w-[591px] lg:justify-center lg:gap-[32px]"
+    >
+      <div>
+        <h2 className="mb-6 text-4xl font-black leading-tight text-white sm:text-5xl lg:mb-3 lg:text-[50px]">
+          About{" "}
+          <span className="bg-brand-gradient bg-clip-text text-transparent">
+            Me
+          </span>
+        </h2>
+        <p className="text-base font-medium text-white sm:text-lg">
+          Building brands that perform, not just exist
+        </p>
+      </div>
+
+      <div>
+        <h2 className="mb-6 bg-brand-gradient bg-clip-text text-4xl font-bold leading-tight text-transparent sm:text-5xl lg:mb-4 lg:text-[40px]">
+          Hi, I’m Nuzhat Qureshi
+        </h2>
+
+        {[
+          <span
+            key="intro"
+            className="text-lg font-semibold text-[#B8B8D0] sm:text-xl"
+          >
+            A Content Strategist and CEO helping businesses transform their
+            digital presence into growth engines.
+          </span>,
           "From leading marketing teams to executing high-performing campaigns, I specialize in turning ideas into measurable success.",
-          "My approach combines creativity with analytics — ensuring every  piece of content serves a purpose.",
+          "My approach combines creativity with analytics — ensuring every piece of content serves a purpose.",
         ].map((p, i) => (
           <p
             key={i}
-            className="mb-5 text-sm leading-7 text-[#CACAE2] sm:text-base sm:leading-8"
-            style={{ color: "#c3b9d6" }}
+            className="mb-5 text-sm leading-7 text-[#c3b9d6] sm:text-base sm:leading-8 lg:mb-3"
           >
             {p}
           </p>
         ))}
-                      <div className="mt-8 flex items-center">
-          <Link
-            to="/about"
-            className="bg-brand-gradient inline-flex items-center gap-2 rounded-full px-6 py-2 text-base"
-          >
-            Learn More About Me 
-            <ArrowIcon />
-          </Link>
-          </div>
-            </Motion.div>
-          </div>
-        </section>
+      </div>
+
+      <div className="mt-8 flex items-center lg:mt-0">
+        <Link
+          to="/about"
+          className="btn-ghost inline-flex items-center gap-2 rounded-full px-6 py-2 text-base"
+        >
+          Learn More About Me
+          <ArrowIcon />
+        </Link>
+      </div>
+    </Motion.div>
+  </div>
+</section>
 
         {/* ══════════ SERVICES ══════════ */}
-        <section className="relative overflow-hidden px-6 py-12 sm:py-20" style={{ background: "#0d0720" }}>
+        <section className="relative overflow-hidden px-6 py-12 sm:py-20" >
           <div className="blob1 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 450, height: 450, background: "#1e1b3a", filter: "blur(100px)", top: 0, left: "-120px" }} />
 
@@ -774,20 +818,20 @@ const spans = [
               {services.map((s, index) => <ServiceCard key={s.title} {...s} index={index} />)}
             </div>
 
-            <div className="flex justify-center mt-10">
-              <Link to="/services" className="btn-primary py-2 px-4 sm:px-8 sm:text-lg text-xs whitespace-nowrap rounded-full text-[11px]">View All Services &rarr;</Link>
+            <div className="flex  justify-left md:justify-center mt-10">
+              <Link to="/services" className="btn-ghost py-2 px-4 sm:px-8 sm:text-lg font-bold text-xs whitespace-nowrap rounded-full text-[13px]">View All Services &rarr;</Link>
             </div>
           </div>
         </section>
 
         {/* ══════════ RESULTS ══════════ */}
-        <section className="relative overflow-hidden px-6 py-10 sm:py-18" style={{ background: "#0d0720" }}>
+        <section className="relative overflow-hidden px-6 py-10 sm:py-18" >
           <div className="mx-auto max-w-6xl">
-            <Reveal className="mb-10 text-center sm:mb-14  ">
+            <Reveal className="mb-10 text-left md:text-center sm:mb-14  ">
               <h2 className="mb-2 text-3xl font-black leading-tight text-transparent sm:text-4xl md:text-5xl bg-brand-gradient bg-clip-text text-transparent">
                 Case Studies
               </h2>
-              <p className="text-3xl font-semibold text-white sm:text-3xl">Real Results. Real Impact.</p>
+              <p className="text-[11px] font-semibold text-white sm:text-3xl">Real Results. Real Impact.</p>
             </Reveal>
 
             <div className="grid grid-cols-1 gap-5 sm:gap-[141px] md:grid-cols-3 ">
@@ -835,79 +879,103 @@ const spans = [
       </MotionCard>
                     ))}
                   </div>
-                  <div className="mt-8 flex justify-center mt-10">
-                    <Link to="/case-studies" className="btn-primary py-2 px-4 sm:px-8 sm:text-lg text-xs whitespace-nowrap rounded-full text-[11px]">View Case Studies &rarr;</Link>
+                  <div className="mt-8 flex justify-left md:justify-center mt-10">
+                    <Link to="/case-studies" className="btn-ghost py-2 px-4 sm:px-8 sm:text-lg text-xs whitespace-nowrap rounded-full text-[13px]">View Case Studies &rarr;</Link>
                   </div>
                 </div>
               </section>
 
         {/* ══════════ TESTIMONIALS ══════════ */}
-        <section className="relative overflow-hidden px-6 py-16 sm:py-14" style={{ background: "#0d0720" }}>
+        <section className="relative overflow-hidden px-6 py-16 sm:py-14" >
           <div className="blob3 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 400, height: 400, background: "#7c3aed", filter: "blur(90px)", bottom: 80, right: "-80px" }} />
 
-          <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="relative z-10 mx-auto max-w-6xl ">
     
-            <Reveal className="mb-10 text-center sm:mb-14 ">
+            <Reveal className="mb-10 text-left tmd:ext-center sm:mb-14 ">
                       {/* Authority badge */}
-          <div className="mb-4 flex justify-center">
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full  bg-[#281F3B] border-2 border-gray-600 px-8 py-3 text-[10px] font-semibold text-[#FFFFFF80] sm:text-base">
+          <div className="mb-4 flex justify-left sm:justify-center">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full  bg-[#281F3B] border-2 border-gray-600 px-4 md:px-8 py-2 md:py-3 text-[10px] font-semibold text-[#FFFFFF80] sm:text-base">
               <span className="h-2 w-2 rounded-full bg-[#7B0043] "></span>
               Authority
             </p>
           </div>
-              <h2 className="mb-2 text-3xl font-black leading-tight bg-brand-gradient bg-clip-text text-transparent sm:text-4xl md:text-6xl">
+              <h2 className="mb-2 text-3xl font-black leading-tight bg-brand-gradient bg-clip-text text-transparent text-left sm:text-center sm:text-4xl md:text-6xl">
                 Why choose me
               </h2>
-              <p className="text-xs text-[#94A3B8] sm:text-base max-w-[600px] mx-auto text-center">
+              <p className="text-xs text-[#94A3B8] sm:text-base max-w-[600px] mx-auto text-left md:text-center">
                 Proven methodologies, cross-disciplinary creative leadership, and high-impact
                 execution engineered for sustainable enterprise growth.</p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 ">
-      {whyItems.map((w, index) => (
-        <MotionCard
-          key={w.text}
-          delay={index * 0.06}
-          className={`why-item relative ${spans[index]}`}
-        >
-          <div
-            className="why-card flex h-full flex-col gap-2 rounded-[14px] p-6 sm:p-7"
-           style={{
-            background:
-              w.bg ??
-              "#FFFFFF1A",
+         
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12">
+      {whyItems.map((w, index) => {
+        const full = mobileFull.includes(index);
+
+        return (
+          <MotionCard
+            key={w.text}
+            delay={index * 0.06}
+            className={`why-item relative ${
+              full ? "col-span-2" : "col-span-1"
+            } sm:col-span-1 ${spans[index]}`}
+          >
+            <div
+              className={`why-card flex h-full flex-col gap-2 rounded-[14px] sm:p-7 ${
+                full ? "p-5" : "p-4"
+              }`}
+              style={{
+            background: w.bg ?? "#FFFFFF1A",
             border: "1px solid rgba(255,255,255,0.04)",
           }}
-      >
-        {/* Icon and title */}
-        <div className="mb-4 flex items-center gap-4 ">
+        >
+          {/* Mobile: icon + title row (half cards) or stacked (full cards).
+              sm and up: wrapper disappears, so the layout is unchanged. */}
           <div
-            className="why-icon  flex h-10 w-10 shrink-0 items-center justify-center "
-            style={{
-              background: "linear-gradient(135deg, #7c3aed 0%, #e040fb 100%)",
-              boxShadow: "0 0 22px rgba(224,64,251,0.35)",
-            }}
+            className={`flex sm:contents ${
+              full ? "flex-col items-start gap-4" : "flex-row items-center gap-3"
+            }`}
           >
-            <WhyIcon text={w.text} />
-          </div>
-        </div>
-         <h3 className="text-sm font-bold leading-6 tracking-wide text-white sm:text-base">
-            {index + 1}. {w.text}
-          </h3>
+            <div
+              className={`why-icon flex shrink-0 items-center justify-center sm:mb-4 sm:h-10 sm:w-10 ${
+                full ? "h-12 w-12" : "h-9 w-9"
+              }`}
+              style={{
+                background: "linear-gradient(135deg, #7c3aed 0%, #e040fb 100%)",
+                boxShadow: "0 0 22px rgba(224,64,251,0.35)",
+              }}
+            >
+              <WhyIcon text={w.text} />
+            </div>
 
-        {/* Description */}
-        <p className="text-[12px] max-w-[420px]  font-normal  leading-6 text-[#94A3B8] sm:text-sm">
-          {w.description}
-        </p>
-      </div>
-    </MotionCard>
-  ))}
+            <h3
+              className={`font-bold tracking-wide text-white sm:text-base sm:leading-6 ${
+                full ? "text-[12px] leading-6" : "text-[10px]"
+              }`}
+            >
+              <span className="hidden sm:inline">{index + 1}. </span>
+              {w.text}
+            </h3>
+          </div>
+
+          {/* Description */}
+          <p
+            className={`max-w-[420px] font-normal text-[#94A3B8] sm:text-sm sm:leading-6 ${
+              full ? "text-[11px] leading-6" : "text-[8px] leading-4"
+            }`}
+          >
+            {w.description}
+          </p>
+        </div>
+      </MotionCard>
+    );
+  })}
 </div>
           </div>
         </section>
 
-       <section className="relative overflow-hidden py-20 sm:py-24" style={{ background: "#0d0720" }}>
+       <section className="relative overflow-hidden py-20 sm:py-24" >
   {/* Header stays inside the constrained container */}
   <div className="relative z-10 mx-auto max-w-6xl px-6 ">
     <Reveal className="relative mb-10 text-left sm:text-center sm:mb-14">
@@ -919,14 +987,14 @@ const spans = [
           My Results
         </span>
       </h2>
-      <p className="mx-auto mt-5 max-w-[620px] text-[11px] font-bold leading-[1.55] text-[#F9FAFB] sm:text-sm">
+      {/* <p className="mx-auto mt-5 max-w-[620px] text-[11px] font-bold leading-[1.55] text-[#F9FAFB] sm:text-sm">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed congue interdum ligula a dignissim. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lobortis orci elementum egestas lobortis.
-      </p>
+      </p> */}
     </Reveal>
   </div>
 
   {/* Full-width row: outside the max-w container, no section padding */}
-  <div className="relative z-10 w-full py-3">
+  {/* <div className="relative z-10 w-full py-3">
     <div className="flex justify-center gap-5 md:gap-3">
       {visibleTestimonials.map((testimonial, index) => (
         <div
@@ -939,7 +1007,27 @@ const spans = [
         </div>
       ))}
     </div>
+  </div> */}
+
+  <div className="testimonial-marquee relative z-10 w-full overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+  <style>{marqueeStyles}</style>
+
+  <div
+    className="testimonial-track flex w-max"
+    style={{ animationDuration: `${testimonials.length * 7}s` }}
+  >
+    {marqueeItems.map((testimonial, index) => (
+      <div
+        key={`${testimonial.name}-${index}`}
+        aria-hidden={index >= testimonials.length}
+        className="w-[85vw] max-w-[620px] shrink-0 pr-5 md:w-[560px] md:pr-6 lg:w-[620px]"
+      >
+        <TestimonialCard {...testimonial} featured={false} />
+      </div>
+    ))}
   </div>
+</div>
+
 </section>
 
         {/* ══════════ WHY ME ══════════ */}

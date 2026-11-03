@@ -26,7 +26,7 @@ function ArrowIcon() {
 
 export default function ScaleCta() {
   return (
-   <Reveal as="section" className="relative overflow-hidden px-7 py-2 sm:px-6 sm:py-20">
+   <Reveal as="section" className="relative overflow-hidden px-7 pb-30  sm:px-6 sm:py-20">
   <div className="relative mx-auto max-w-6xl pt-10 sm:pt-20 md:pt-12">
     {/* Wrapper: same size as the banner, so the image lines up with it */}
     <div className="relative mx-auto w-full max-w-[374px] sm:max-w-[none]">
@@ -38,17 +38,17 @@ export default function ScaleCta() {
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none absolute bottom-0 left-[2.7%] z-20 h-[168px] w-[43%] overflow-hidden rounded-bl-[17px] sm:left-6 sm:h-[240px] sm:w-[38%] sm:overflow-visible sm:rounded-none md:left-10 md:h-[285px] lg:left-20 lg:h-[390px]"
       >
-      <img
-  src={image}
-  alt=""
-  aria-hidden="true"
-  className="absolute bottom-0 left-0 h-full w-full object-cover object-bottom sm:h-auto sm:max-h-full sm:w-auto sm:max-w-full sm:object-contain"
-/>
+              <img
+          src={image}
+          alt=""
+          aria-hidden="true"
+          className="absolute  bottom-0 left-0 h-full w-full object-cover object-bottom sm:h-auto sm:max-h-full sm:w-auto sm:max-w-full sm:object-contain"
+        />
       </Motion.div>
 
       {/* Banner */}
       <div
-        className="relative block h-[168px] overflow-hidden rounded-3xl text-left sm:flex sm:h-auto sm:min-h-[240px] sm:flex-col sm:justify-center sm:py-12 sm:pl-[44%] sm:pr-10 md:block md:min-h-[270px] md:pl-[46%] md:pr-12"
+        className="relative block h-[168px]  overflow-hidden rounded-3xl text-left sm:flex sm:h-auto sm:min-h-[240px] sm:flex-col sm:justify-center sm:py-12 sm:pl-[44%] sm:pr-10 md:block md:min-h-[270px] md:pl-[46%] md:pr-12"
         style={{
           background:
             "linear-gradient(94.52deg, rgba(255, 255, 255, 0.04) 0%, rgba(108, 43, 255, 0.12) 0.01%, rgba(255, 46, 159, 0.11) 97.9%)",
@@ -58,10 +58,10 @@ export default function ScaleCta() {
         <div className="absolute left-[52%] top-[41%] z-10 flex w-[41.7%] flex-col gap-3 sm:static sm:ml-auto sm:block sm:w-full sm:max-w-xl">
           <div>
             <h2 className="text-[14px] font-black leading-4 text-white sm:text-3xl sm:leading-tight md:text-4xl">
-              Let’s work together
+             Ready to scale your brand?
             </h2>
             <p className="mt-0.5 max-w-lg text-[8px] leading-[11px] text-[#e8e0ff] sm:mt-3 sm:text-sm sm:leading-6 md:text-base">
-              Ready to grow your brand with content that performs?
+              Let's build a content system that drives real growth, not just likes.
             </p>
           </div>
 

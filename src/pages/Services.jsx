@@ -378,8 +378,8 @@ export default function Services() {
           <div className="relative z-10 mx-auto max-w-6xl pt-25">
   {/* Header */}
   <div className="mb-14 max-w-xl fade-up">
-    {/* Pill badge */}
-    <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2 text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
+    {/* Pill badge */}  
+    <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2  text-xs md:text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
       <span className="h-2 w-2 rounded-full bg-[#7B0043]" />
       Our Services
       <span className="h-px w-5 bg-[#8f84b0]" />
@@ -472,7 +472,7 @@ export default function Services() {
         {/* ══════════ PROCESS SECTION ══════════ */}
         <Reveal
           as="section"
-          className="relative overflow-hidden px-6 pb-20 pt-20"
+          className="relative overflow-hidden px-6  pb-2 sm:pb-20 pt-20"
           // style={{ background: "#1e1b3a" }}
         >
           <div
@@ -484,12 +484,12 @@ export default function Services() {
             style={{ width: 320, height: 320, background: "#a855f7", filter: "blur(90px)", top: "0", right: "-60px" }}
           />
 
-          <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="relative z-10 mx-auto max-w-6xl ">
 
   {/* Header */}
-  <div className="mb-14 text-center ">
+  <div className="mb-14 text-center">
     <div className="mb-4 flex justify-center ">
-      <span className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2 text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
+      <span className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2  text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
         <span className="h-2 w-2 rounded-full bg-[#7B0043]" />
         Process
       </span>
@@ -501,39 +501,46 @@ export default function Services() {
 
   {/* Timeline */}
   <div className="relative mb-16 mt-20">
-    {/* Horizontal line behind the circles (desktop only) */}
-    <div
-      aria-hidden="true"
-      className="absolute left-[10%] right-[10%] top-8 hidden h-px bg-[linear-gradient(90deg,rgba(108,43,255,0.4)_0%,#FFFFFF_100%)] lg:block"
-    />
+  {/* Horizontal line behind the circles (desktop only) */}
+  <div
+    aria-hidden="true"
+    className="absolute left-[10%] right-[10%] top-8 hidden h-px bg-[linear-gradient(90deg,rgba(108,43,255,0.4)_0%,#FFFFFF_100%)] lg:block"
+  />
 
-    <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
-      {processSteps.map((step, i) => (
-        <Motion.div
-          key={step.num}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex flex-col items-center"
-        >
-          {/* Number circle with glow */}
-          <div className="relative z-10 flex h-[63px] w-[63px] items-center justify-center rounded-full border border-[#6d3fd0]/40 bg-[#381783] text-lg font-bold text-white shadow-[0_0_22px_6px_rgba(109,40,217,0.45)]">
+  <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-8">
+    {processSteps.map((step, i) => (
+      <Motion.div
+        key={step.num}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="relative flex flex-row items-center lg:flex-col"
+      >
+        {/* Number circle: right side on mobile, top on desktop */}
+        <div className="relative z-10 order-3 flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[#6d3fd0]/40 bg-[#381783] text-sm font-bold text-white shadow-[0_0_22px_6px_rgba(109,40,217,0.45)] lg:order-1 lg:h-[63px] lg:w-[63px] lg:text-lg">
           {step.num}
         </div>
 
-          {/* Small connector from circle to card */}
-          <span aria-hidden="true" className="h-3 w-px bg-white/25" />
+        {/* Connector: horizontal on mobile, vertical on desktop */}
+        <span
+          aria-hidden="true"
+          className="order-2 h-px w-10 shrink-0 bg-white/25 lg:order-2 lg:h-3 lg:w-px"
+        />
 
-          {/* Card */}
-          <div className="flex min-h-[128px]  w-full flex-col rounded-xl bg-[#6C2BFF1A] p-6">
-            <h3 className="mb-2 text-[18px] font-semibold text-white">{step.title}</h3>
-            <p className="text-[14px] whitespace-pre-line leading-relaxed text-[#FFFFFFB2]">{step.desc}</p>
-          </div>
-        </Motion.div>
-      ))}
-    </div>
+        {/* Card: left side on mobile, below circle on desktop */}
+        <div className="order-1 flex min-h-[128px] flex-1 flex-col justify-center rounded-xl bg-[#6C2BFF1A] p-5 text-left lg:order-3 lg:w-full lg:flex-none lg:justify-start lg:p-6">
+          <h3 className="mb-2 text-base font-semibold text-white lg:text-[18px]">
+            {step.title}
+          </h3>
+          <p className="whitespace-pre-line text-[13px] leading-relaxed text-[#FFFFFFB2] lg:text-[14px]">
+            {step.desc}
+          </p>
+        </div>
+      </Motion.div>
+    ))}
   </div>
+</div>
 
   {/* CTA Banner */}
 </div>
