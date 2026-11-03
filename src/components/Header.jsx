@@ -101,7 +101,7 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
                 className={({ isActive }) => `rounded-full px-4 py-2 text-left text-base font-semibold transition-all duration-200 ${
                   isActive
-                  ? "bg-gradient-to-r from-[#8b3bd1] to-[#e040fb] text-white w-20"
+                  ? "inline-flex w-fit items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#8b3bd1] to-[#e040fb] px-6 py-2 text-white"
                   : "text-[#9d8ec0] hover:bg-gradient-to-r hover:from-[#8b3bd1] hover:to-[#e040fb] hover:text-white"
               }`}
             >

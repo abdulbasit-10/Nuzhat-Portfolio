@@ -367,7 +367,7 @@ export default function Gallery() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#140730] pt-5 text-[#e8e0ff]">
       <style>{pageStyles}</style>
-      <Reveal as="section" className="relative px-4 pb-20 pt-12 sm:px-6">
+      <Reveal as="section" className="relative px-8 pb-20 pt-12 sm:px-6">
         <div className="relative z-10 mx-auto max-w-6xl pt-[100px]">
           {/* Page header */}
           <div className="fade-up mb-12">
@@ -396,7 +396,7 @@ export default function Gallery() {
               >
                 {/* Section header */}
                 <div className="mb-8 flex items-start gap-4 ">
-                  <div className="bg-brand-gradient mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
+                  <div className="bg-gradient-to-br from-[#6c2bff]/40 via-0% to-[#ff2e9f]/40 to-100% mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
                     <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                       <path
                         d="M17 11.6667C17 12.0203 16.8314 12.3594 16.5314 12.6095C16.2313 12.8595 15.8243 13 15.4 13H2.6C2.17565 13 1.76869 12.8595 1.46863 12.6095C1.16857 12.3594 1 12.0203 1 11.6667V2.33333C1 1.97971 1.16857 1.64057 1.46863 1.39052C1.76869 1.14048 2.17565 1 2.6 1H6.6L8.2 3H15.4C15.8243 3 16.2313 3.14048 16.5314 3.39052C16.8314 3.64057 17 3.97971 17 4.33333V11.6667Z"
@@ -407,8 +407,8 @@ export default function Gallery() {
                       />
                     </svg>
                   </div>
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A855F7]">
+                  <div className="relative">
+                    <p className="text-[12px] absolute left-[-50px] top-[-20px] font-semibold uppercase tracking-[0.18em] text-[#A855F7]">
                       {section.label}
                     </p>
                     <h2 className="mt-1 font-[Poppins,sans-serif] text-lg font-semibold text-white">
@@ -424,16 +424,16 @@ export default function Gallery() {
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2 mb-35 ">
                   {section.cards.map((card, cardIndex) => {
                     const cardContent = (
-                      <article className="portfolio-card flex h-full min-h-[170px] flex-col rounded-2xl bg-[#FFFFFF1A] p-5">
+                      <article className="portfolio-card flex h-full min-h-[170px] flex-col rounded-2xl bg-[#FFFFFF1A] p-[18px] sm:p-5">
                         <div className="flex items-start gap-4">
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7a2cff] to-[#e040fb] text-white">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#6c2bff]/40 via-0% to-[#ff2e9f]/40 to-100% text-white">
                             <PlatformIcon title={card.title} meta={card.meta} />
                           </div>
                           <div className="min-w-0 ml-2">
-                            <h3 className="font-[Poppins,sans-serif] text-[18px] font-semibold text-white">
+                            <h3 className="font-[Poppins,sans-serif] text-[14px] md:text-[18px] font-semibold text-white">
                               {card.title}
                             </h3>
-                            <p className="mt-1 break-all text-sm text-[#A855F7] font-bold">{card.meta}</p>
+                            <p className="mt-1 break-all text-[12px] md:text-sm text-[#A855F7] font-bold">{card.meta}</p>
                           </div>
                         </div>
 

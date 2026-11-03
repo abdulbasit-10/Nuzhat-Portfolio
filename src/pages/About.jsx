@@ -94,7 +94,7 @@ const Badge = ({ children }) => (
       letterSpacing: "0.12em",
     }}
   >
-    <span className="w-1.5 h-1.5 rounded-full bg-[#7B0043] inline-block" />
+    <span className="w-2.5 h-2.5 rounded-full bg-[#7B0043] inline-block" />
     {children}
   </span>
 );
@@ -137,19 +137,19 @@ const StrengthItem = ({ label, index = 0 }) => (
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
     viewport={{ once: true, amount: 0.4 }}
     transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    className=" flex w-full items-center bg-[#281F3B] gap-4 py-2 px-4  rounded-3xl text-left cursor-default " 
+    className=" flex w-full items-center bg-[#281F3B] gap-4 py-2 px-4   rounded-2xl text-left cursor-default border border-transparent first:border-[#6C2BFF]" 
   >
     <span
-      className="w-8 shrink-0 text-base  py-4 font-bold tracking-[0.10em] bg-brand-gradient text-transparent bg-clip-text"
+      className="w-8 shrink-0 text-base  py-2 sm:py-4 font-bold tracking-[0.10em] bg-brand-gradient text-transparent bg-clip-text"
       // style={{color: "linear-gradient(141.25deg, rgba(108, 43, 255, 0.7) 40.21%, rgba(255, 46, 159, 0.8) 93.3%)" }}
     >
       {String(index + 1).padStart(2, "0")}.
     </span>
-    <span className="flex-1 text-lg font-bold " style={{ color: "white" }}>
+    <span className="flex-1 text-sm sm:text-lg font-bold " style={{ color: "white" }}>
       {label}
     </span>
     <div
-      className="about-icon flex h-7 w-7 shrink-0 items-center justify-center"
+      className="about-icon flex h-8 w-8 shrink-0 items-center justify-center"
       style={{ borderRadius: "999px" }}
     >
       <AboutIcon name={label} />
@@ -263,14 +263,14 @@ export default function AboutPage() {
             }}
           />
 
-          <div className="relative z-10 mx-auto max-w-6xl px-6  py-40">
+          <div className="relative z-10 mx-auto max-w-6xl px-6  py-20 md:py-30">
             {/* ── Header ── */}
             {/* ── Photo + Story ── */}
-            <div className="mb-20 grid grid-cols-1 items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+            <div className="mb-20 grid  grid-cols-1 items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
               {/* Photo */}
               <div className="fade-up delay-1 flex justify-center md:justify-start pt-10">
                 <div
-                  className="relative aspect-square w-full max-w-[420px] rounded-full p-2 bg-brand-gradient"
+                  className="relative aspect-square w-full max-w-[220px] md:max-w-[420px] rounded-full p-2 bg-brand-gradient"
                 >
                   <div className="h-full w-full overflow-hidden rounded-full bg-[#e8e0ff]">
                     <img src={founderImage} alt="Nuzhat Rasheed portrait" className="h-full w-full object-cover" />
@@ -279,8 +279,8 @@ export default function AboutPage() {
               </div>
 
               {/* Story */}
-              <div className="fade-up delay-2 text-center md:text-left pt-10">
-                <div className="mb-5">
+              <div className="fade-up delay-2 text-left sm:text-center md:text-left pt-10 ">
+                <div className="mb-5 flex md:justify-start justify-center">
                   <Badge>About Me</Badge>
                 </div>
                 <p className="mb-5 text-xl font-bold text-white">My Story</p>
@@ -325,7 +325,7 @@ export default function AboutPage() {
 
         {/* ════════════ STRENGTHS SECTION ════════════ */}
         <Reveal as="section"
-          className="relative px-6 py-16 md:py-15"
+          className="relative px-6 py-2   pb-16 md:py-15"
           // style={{ background: "linear-gradient(180deg, #0d0720 0%, #1e1b3a 100%)" }}
         >
           <div
@@ -339,13 +339,13 @@ export default function AboutPage() {
           />
 
           <div
-            className="relative z-10 mx-auto w-full max-w-7xl  px-8 py-10 text-center pb-6 md:pb-20 md:px-14 md:py-0"
+            className="relative z-10 mx-auto w-full max-w-7xl  px-2 md:px-8 py-10  text-left md:text-center pb-6 md:pb-20 md:px-14 md:py-0"
             // style={{ background: "rgba(20, 7, 48, 0.72)" }}
           >
-            <div className="mb-5 flex justify-center">
+            <div className="mb-5 flex justify-left md:justify-center">
               <Badge >Strengths</Badge>
             </div>
-            <h2 className=" mb-8 text-2xl font-bold  text-white md:text-3xl">
+            <h2 className=" mb-8 text-[24px] sm:text-[28px] font-bold  text-white md:text-3xl">
               Core Strengths
             </h2>
 

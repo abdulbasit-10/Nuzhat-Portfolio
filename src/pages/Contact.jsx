@@ -37,10 +37,12 @@ const pageStyles = `
   .delay-4 { animation-delay: .38s; }
   .glow-float { animation: glowFloat 10s ease-in-out infinite; }
   .glow-float-reverse { animation: glowFloatReverse 13s ease-in-out infinite; }
-  .contact-card { transition: border-color .3s; }
-  .contact-card:hover {
-    border-color: rgba(168,85,247,.55);
+  .contact-card { transition: border-color .3s; 
+   border-color: rgba(168,85,247,.55);
   }
+  // .contact-card:hover {
+  //   border-color: rgba(168,85,247,.55);
+  // }
  
  
 `;
@@ -107,147 +109,156 @@ export default function Contact() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0d0720] text-[#e8e0ff] pt-17">
-      <style>{pageStyles}</style>
-      <Reveal as="section" className="relative px-6 pb-20 pt-12">
-        {/* <Glow className="glow-float left-1/2 top-[-180px] h-[360px] w-[420px] -translate-x-1/2 bg-[#7c3aed]" /> */}
-        <Glow className="glow-float-reverse left-[120px] top-1/2 h-[360px] w-[360px] bg-[#7c3aed]" />
-        {/* <Glow className="glow-float left-[10px] bottom-0 h-[500px] w-[500px] bg-gradient-to-b from-[#6c2bff]/30 to-[#ff2e9f]/30 border-2" /> */}
+    <main className="min-h-screen overflow-hidden bg-[#140730] pt-[68px] text-[#e8e0ff]">
+  <style>{pageStyles}</style>
 
-        <div className="relative z-10 mx-auto max-w-6xl pt-[70px] ">
-          <div className="fade-up mx-auto mb-10 max-w-3xl text-center ">
-            <div className="contact-heading rounded-sm px-4 py-3 md:px-8 md:py-4">
-              <h1 className="text-3xl font-black leading-tight mb-8 bg-brand-gradient bg-clip-text text-transparent md:text-5xl">
-                Let&apos;s Build Something Great Together
-              </h1>
-              <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-[#FFFFFF80] mb-10">
-              Ready to start your project? Get in touch today and let&apos;s discuss how we can bring your vision to life.
-              </p>
-            </div>
-          </div>
+  <Reveal as="section" className="relative px-0 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
+    {/* <Glow className="glow-float-reverse left-[-120px] top-1/2 h-[260px] w-[260px] bg-[#7c3aed] sm:left-[120px] sm:h-[360px] sm:w-[360px]" /> */}
 
-          <div className="contact-layout grid grid-cols-1 gap-8 rounded-2xl p-5 md:p-8 lg:grid-cols-[1fr_1fr] lg:gap-10 mb-10">
-            <form
-              onSubmit={handleSubmit}
-              action={formspreeEndpoint}
-              method="POST"
-              className=" contact-card bg-[#FFFFFF1A] fade-up delay-1 order-2 rounded-xl border-2 border-[#A855F7]  p-6 md:p-8 lg:order-2"
+    <div className="relative z-10 mx-auto w-full max-w-6xl pt-10 sm:pt-[70px]">
+      {/* Heading */}
+      <div className="fade-up mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+        <div className="contact-heading rounded-sm px-3 py-3 sm:px-4 md:px-8 md:py-4">
+          <h1 className="mb-5 bg-brand-gradient bg-clip-text text-2xl font-black leading-tight text-transparent sm:mb-8 md:text-5xl">
+            Let&apos;s Build Something Great Together
+          </h1>
+          <p className="mx-auto mt-3 mb-6 max-w-xl text-sm leading-6 text-[#FFFFFF80] sm:mb-10 sm:text-base sm:leading-7">
+            Ready to start your project? Get in touch today and let&apos;s discuss
+            how we can bring your vision to life.
+          </p>
+        </div>
+      </div>
+
+      {/* Layout */}
+      <div className="contact-layout mb-10 grid w-full grid-cols-1 gap-8 rounded-2xl p-0 sm:p-5 md:p-8 lg:grid-cols-2 lg:gap-10">
+        {/* Form */}
+        <form
+          onSubmit={handleSubmit}
+          action={formspreeEndpoint}
+          method="POST"
+        className="contact-card fade-up delay-1  order-2 w-full max-w-none rounded-xl border-0 bg-[#E8E0FF14] p-4 sm:border-2 sm:border-[#A855F7] sm:p-6 md:p-8"
+        >
+          <input type="hidden" name="_subject" value="New portfolio contact message" />
+          <input type="hidden" name="recipient" value={recipientEmail} />
+
+          <label className="block text-sm font-semibold text-[#e8e0ff]" htmlFor="name">
+            Name *
+          </label>
+          <input
+            id="name"
+            name="name"
+            value={form.name}
+            onChange={updateField}
+            placeholder="John Doe"
+            required
+            className="mt-2 w-full rounded-xl border border-[#A855F7E5] bg-[#0000001A] px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
+          />
+
+          <label className="mt-4 block text-sm font-semibold text-[#e8e0ff]" htmlFor="email">
+            Email Address *
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            value={form.email}
+            onChange={updateField}
+            placeholder="john@example.com"
+            required
+            className="mt-2 w-full rounded-xl border border-[#A855F7E5] bg-[#0000001A] px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
+          />
+
+          <label className="mt-4 block text-sm font-semibold text-[#e8e0ff]" htmlFor="message">
+            Your Message *
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            value={form.message}
+            onChange={updateField}
+            placeholder="Tell us about your project..."
+            rows={6}
+            required
+            className="mt-2 w-full resize-none rounded-xl border border-[#A855F7E5] bg-[#0000001A] px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
+          />
+
+          {formStatus.message && (
+            <p
+              className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
+                formStatus.type === "success"
+                  ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-100"
+                  : "border-[#e040fb]/30 bg-[#e040fb]/10 text-[#ffd6ff]"
+              }`}
             >
-              {/* <h2 className="text-xl font-black bg-brand-gradient bg-clip-text text-transparent">Send us a message</h2> */}
-              <input type="hidden" name="_subject" value="New portfolio contact message" />
-              <input type="hidden" name="recipient" value={recipientEmail} />
+              {formStatus.message}
+            </p>
+          )}
 
-              <label className="mt-5 block text-sm font-semibold text-[#e8e0ff]" htmlFor="name">
-              Home *
-              </label>
-              <input
-                id="name"
-                name="name"
-                value={form.name}
-                onChange={updateField}
-                placeholder="John Doe"
-                required
-                className="mt-2 w-full rounded-xl border border-[#A855F7E5] bg-[#0000001A] px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
-              />
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="mt-5 flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-transparent bg-[#A855F7E5] px-6 py-2.5 text-base font-semibold text-[#e8e0ff] transition-colors hover:border-[#e8e0ff]/85 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {isSubmitting ? "Sending..." : "Send Message"}
+            <SendIcon />
+          </button>
+        </form>
 
-              <label className="mt-4 block text-sm font-semibold text-[#e8e0ff]" htmlFor="email">
-                Email Address *
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                value={form.email}
-                onChange={updateField}
-                placeholder="john@example.com"
-                required
-                className="mt-2 w-full rounded-xl border border-[#A855F7E5] bg-[#0000001A] px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
-              />
+        {/* Contact info */}
+        <div className="fade-up delay-2 order-1 w-full min-w-0 lg:pt-2  px-7 sm:px-0">
+          <h2 className="text-[16px] sm:text-left text-center font-black text-white sm:text-4xl">Get in touch</h2>
+          <p className="mt-4 max-w-xl sm:text-left text-center  text-sm leading-6 text-[#FFFFFFB2] mb-10 sm:text-base">
+            We&apos;re here to answer any questions you may have about services,
+            campaigns, and content strategy. Reach out and we&apos;ll respond
+            <br className="hidden sm:block" /> as soon as we can.
+          </p>
 
-              <label className="mt-4 block text-sm font-semibold text-[#e8e0ff]" htmlFor="message">
-                Your Message *
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                value={form.message}
-                onChange={updateField}
-                placeholder="Tell us about your project..."
-                rows={6}
-                required
-                className="mt-2 w-full resize-none rounded-xl border border-[#A855F7E5] bg-[#0000001A] px-4 py-3 text-sm text-[#e8e0ff] outline-none transition focus:border-[#a855f7]"
-              />
-
-              {formStatus.message && (
-                <p
-                  className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
-                    formStatus.type === "success"
-                      ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-100"
-                      : "border-[#e040fb]/30 bg-[#e040fb]/10 text-[#ffd6ff]"
-                  }`}
-                >
-                  {formStatus.message}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="mt-5 flex w-full items-center justify-center cursor-pointer gap-4 rounded-xl border border-transparent bg-[#A855F7E5] px-6 py-2.5 text-base font-semibold text-[#e8e0ff] transition-colors hover:border-[#e8e0ff]/85 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {isSubmitting ? "Sending..." : "Send Message"}
-                <SendIcon />
-              </button>
-            </form>
-
-            <div className="fade-up w-[473px] delay-2 order-1 lg:order-1 lg:pt-2 ">
-              <h2 className="text-4xl text[#FFFFFF]  font-black ">Get in touch</h2>
-              <p className="mt-4 max-w-xl text-base leading-6 text-[#FFFFFFB2]">
-               We're here to answer any questions you may have about services, campaigns, and content strategy. Reach out and we'll respond <br /> as soon as we can.
-              </p>
-
-              <div className="mt-6 space-y-8 ">
-                {contactCards.map((card) => (
-                  <div
-                    key={card.label}
-                    className=" flex items-start gap-6"
-                  >
-                    <div className="bg-brand-gradient rounded-2xl flex h-14 w-14  shrink-0 items-center justify-center">
-                      {card.icon()}
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-white">{card.label}</h3>
-                      <p className="mt-2 text-[15px] text-[#FFFFFFB2]">{card.value}</p>
-                      {card.note && <p className="mt-2 text-sm text-[#A855F7]">{card.note}</p>}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-14">
-                <h3 className="text-2xl font-bold ">Follow us</h3>
-                <div className="mt-4 flex flex-wrap gap-6">
-                  {socials.map((social) => (
-                    <a
-                      key={social.name}
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={social.name}
-                      title={social.name}
-                      className="rounded-full flex bg-gray-800 border border-[#A855F7] h-14 w-14  items-center justify-center"
-                    >
-                      {social.icon()}
-                    </a>
-                  ))}
+          <div className="mt-6 space-y-6 sm:space-y-8 ">
+            {contactCards.map((card) => (
+              <div key={card.label} className="flex items-start gap-4 sm:gap-6 ">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl  sm:h-14 sm:w-14"
+                style={{background: "linear-gradient(142.64deg, rgba(108, 43, 255, 0.35) 14.66%, rgba(255, 46, 159, 0.35) 84.23%)"}}>
+                  {card.icon()}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-white sm:text-lg">{card.label}</h3>
+                  <p className="mt-1 break-words text-sm text-[#FFFFFFB2] sm:mt-2 sm:text-[15px]">
+                    {card.value}
+                  </p>
+                  {card.note && (
+                    <p className="mt-1 text-xs text-[#A855F7] sm:mt-2 sm:text-sm">{card.note}</p>
+                  )}
                 </div>
               </div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center sm:mt-14 sm:text-left ">
+            <h3 className="text-lg font-bold sm:text-2xl">Follow us</h3>
+            <div className="mt-4 flex flex-wrap justify-center gap-4 sm:justify-start sm:gap-6">
+              {socials.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.name}
+                  title={social.name}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A855F7] bg-gray-800 sm:h-14 sm:w-14"
+                >
+                  {social.icon()}
+                </a>
+              ))}
             </div>
           </div>
+          <Glow className="glow-float-reverse left-[-100px] top-100 h-[260px] w-[260px] rounded-full bg-[linear-gradient(180deg,rgba(108,43,255,0.2)_0%,rgba(255,46,159,0.3)_100%)] blur-[40px] sm:left-[100px] sm:h-[360px] sm:w-[360px]" />
         </div>
-      </Reveal>
-      <ScaleCta />
-    </main>
+      </div>
+    </div>
+  </Reveal>
+
+  <ScaleCta />
+</main>
   );
 }
 

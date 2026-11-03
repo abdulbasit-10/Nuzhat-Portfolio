@@ -91,7 +91,7 @@ const emailAddress = "ceo@nuzhatqureshi.com";
 const gmailComposeLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
 export default function Footer() {
   return (
-    <footer className="border-t border-[#1e1b3a] bg-[#0d0720] px-6 pt-16 text-[#9d8ec0] md:px-10">
+    <footer className="border-t border-[#1e1b3a] bg-[#1A0D35] px-6 pt-16  md:px-10">
 
       {/* Top Grid */}
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 pb-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.15fr] lg:gap-16">
@@ -130,7 +130,7 @@ export default function Footer() {
         <div className="lg:pl-2">
           <h3 className="text-[#e8e0ff] font-bold text-base mb-5">Quick Links</h3>
           {quickLinks.map((link) => (
-            <Link key={link.path} to={link.path} className="block text-[#B8B8D0] text-sm font-bold mb-4 hover:text-[#a855f7] transition-colors">{link.label}</Link>
+            <Link key={link.path} to={link.path} className="block text-[#B8B8D0] text-sm font-semibold mb-4 hover:text-[#a855f7] transition-colors">{link.label}</Link>
           ))}
         </div>
 
@@ -138,7 +138,7 @@ export default function Footer() {
         <div>
           <h3 className="text-[#e8e0ff] font-bold text-base mb-5">Services</h3>
           {serviceLinks.map((link) => (
-            <Link key={link.path} to={link.path} className="block text-[#B8B8D0] text-sm mb-4 hover:text-[#a855f7] transition-colors">
+            <Link key={link.path} to={link.path} className="block text-[#B8B8D0] text-sm font-semibold mb-4 hover:text-[#a855f7] transition-colors">
               {link.label}
             </Link>
           ))}
@@ -165,9 +165,9 @@ export default function Footer() {
         </div> */}
 
         <div className="lg:pl-4">
-  <h3 className="mb-4 text-base font-bold text-[#e8e0ff]">
-    Contact
-  </h3>
+      <h3 className="mb-4 text-base font-bold text-[#e8e0ff]">
+        Contact
+      </h3>
 
   {/* Email */}
   <div className="mb-2 flex items-center gap-2">
@@ -228,26 +228,34 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-[#1e1b3a] py-6 md:flex-row">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-4 border-t border-[#1e1b3a] py-6 text-center md:flex-row md:justify-between md:text-left">
+  {/* Left Side */}
+  <p className="text-xs text-[#9d8ec0] sm:text-sm">
+    © 2026 Nuzhat Qureshi. All Rights Reserved.
+  </p>
 
-        {/* Left Side */}
-        <p className="text-[#9d8ec0] text-sm text-center md:text-left">
-          © 2026 Nuzhat Qureshi. All Rights Reserved.
-        </p>
-
-        {/* Right Side */}
-        <div className="flex flex-wrap justify-center md:justify-end gap-6">
-          <Link to="/terms-of-service" className="text-[#9d8ec0] hover:text-[#a855f7] transition-colors text-sm">
-            Terms of Service
-          </Link>
-          <Link to="/privacy-policy" className="text-[#9d8ec0] hover:text-[#a855f7] transition-colors text-sm">
-            Privacy Policy
-          </Link>
-          <Link to="/cookie-policy" className="text-[#9d8ec0] hover:text-[#a855f7] transition-colors text-sm">
-            Cookie Policy
-          </Link>
-        </div>
-      </div>
+  {/* Right Side */}
+  <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-end">
+    <Link
+      to="/terms-of-service"
+      className="text-xs text-[#9d8ec0] transition-colors hover:text-[#a855f7] sm:text-sm"
+    >
+      Terms of Service
+    </Link>
+    <Link
+      to="/privacy-policy"
+      className="text-xs text-[#9d8ec0] transition-colors hover:text-[#a855f7] sm:text-sm"
+    >
+      Privacy Policy
+    </Link>
+    <Link
+      to="/cookie-policy"
+      className="text-xs text-[#9d8ec0] transition-colors hover:text-[#a855f7] sm:text-sm"
+    >
+      Cookie Policy
+    </Link>
+  </div>
+</div>
     </footer>
   );
 }

@@ -69,7 +69,7 @@ export default function ServiceDetailPage({
   toolTitle = "Tools We Use",
 }) {
   return (
-    <main className="min-h-screen overflow-hidden pt-[88px] text-[#e8e0ff]">
+    <main className="min-h-screen overflow-hidden pt-[50px] text-[#e8e0ff] bg-[#140730]">
       <style>{serviceStyles}</style>
       <Reveal as="section" className="relative overflow-hidden  px-6 pb-16 pt-10 ">
 
@@ -100,27 +100,39 @@ export default function ServiceDetailPage({
       </Reveal>
       <hr className="max-w-6xl border-[#FFFFFF33] mx-auto" />
 
-      <Section title="Key Features">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Section title="Key Features" >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ">
           {features.map((feature, index) => (
             <FeatureCard key={feature} index={index}>{feature}</FeatureCard>
           ))}
         </div>
       </Section>
 
-      <Section title={toolTitle}>
-        <div className="flex max-w-5xl flex-wrap  gap-5">
-          {tools.map((tool) => (
-            <span
-              key={tool}
-              className="rounded-3xl border border-[#A855F7] bg-[#281F3B] px-5 py-3 text-base font-semibold text-[#fffff]"
-            >
-              {tool}
-            </span>
-          ))}
-        </div>
-      </Section>
+        {/* <Section title={toolTitle}>
+      <div className="grid max-w-5xl grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-5">
+        {tools.map((tool) => (
+          <span
+            key={tool}
+            className="rounded-3xl border border-[#A855F7] bg-[#FFFFFF1A] px-2 py-3 text-center text-sm font-semibold text-white sm:px-5 sm:text-base"
+          >
+            {tool}
+          </span>
+        ))}
+      </div>
+    </Section> */}
 
+<Section title={toolTitle}>
+  <div className="grid max-w-5xl grid-cols-2 items-center justify-items-center gap-x-4 gap-y-4 sm:flex sm:flex-wrap sm:justify-start sm:gap-5">
+    {tools.map((tool) => (
+      <span
+        key={tool}
+        className="whitespace-nowrap rounded-full border border-[#A855F7]/30 bg-[#FFFFFF1A] px-6 py-3 text-sm font-semibold text-white sm:rounded-3xl sm:px-5 sm:text-base"
+      >
+        {tool}
+      </span>
+    ))}
+  </div>
+</Section>
       
 <Section title="Related Work">
   <div className="relative ">
@@ -139,53 +151,50 @@ export default function ServiceDetailPage({
           }}
           className="w-full"
         >
-          <article className="group flex h-[283px] w-[828px] flex-col gap-[12px] overflow-hidden rounded-[16px] border border-[#A855F7]/40 bg-[#2b2045]/90 p-[16px] transition-all duration-300 hover:border-[#a855f7]/50 hover:bg-[#302348] sm:flex-row sm:items-stretch sm:gap-[14px]">
-            {/* Project Image */}
-            <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[12px] bg-[#0d0720] sm:aspect-auto sm:w-[43%]">
-              <img
-                src={
-                  project.image ??
-                  fallbackImages[index % fallbackImages.length]
-                }
-                alt={project.title}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
+         <article className="group flex h-auto w-full max-w-[828px] flex-col gap-3 overflow-hidden rounded-[16px] border border-[#A855F7]/40 bg-[#2b2045]/90 p-3 transition-all duration-300 hover:border-[#a855f7]/50 hover:bg-[#302348] sm:min-h-[220px] sm:flex-row sm:items-stretch sm:gap-[14px] sm:rounded-[24px] sm:border-[0.2px] sm:p-[18px]">
+  {/* Project Image */}
+        <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[12px] bg-[#0d0720] sm:aspect-auto sm:w-[43%]">
+          <img
+            src={project.image ?? fallbackImages[index % fallbackImages.length]}
+            alt={project.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
 
-            {/* Project Details */}
-            <div className="flex min-w-0 flex-1  flex-col  gap-4 px-[10px] py-[4px] sm:py-[20px]">
-              <p className="mb-[8px] text-[16px] font-semibold uppercase tracking-[0.08em] text-[#A855F7]">
-                {project.category}
-              </p>
+        {/* Project Details */}
+        <div className="flex min-w-0 flex-1 flex-col gap-2 px-1 pb-1 pt-2 sm:gap-3 sm:px-[10px] sm:py-[20px]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#A855F7] sm:text-[16px]">
+            {project.category}
+          </p>
 
-              <h3 className="mb-[8px] text-[18px] font-bold leading-[1.4] text-white">
-                {project.title}
-              </h3>
+          <h3 className="text-[16px] font-bold leading-[1.4] text-white sm:text-[18px]">
+            {project.title}
+          </h3>
 
-              <p className="text-[16px] font-bold leading-[1.55] text-[#FFFFFF99]">
-                {project.description}
-              </p>
+          <p className="text-[12px] font-semibold leading-[1.55] text-[#FFFFFF99] sm:text-[16px]">
+            {project.description}
+          </p>
 
-              {/* Project Tags */}
-              <div className="mt-[10px] flex flex-wrap gap-[6px]">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-[#A855F7] font-semibold px-[12px] py-2 text-[14px] leading-[1.2] text-[#c9bdf0] transition-colors hover:border-[#a855f7]/60"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </article>
+          {/* Project Tags */}
+          <div className="mt-1 flex flex-wrap gap-[6px] sm:mt-[10px]">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-[#A855F7] px-[10px] py-2 text-[12px] font-semibold leading-[1.2] text-[#E5CAFF] transition-colors hover:border-[#a855f7]/60 sm:px-[12px] sm:py-2 sm:text-[14px]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </article>
         </Motion.div>
       ))}
     </div>
 
     {/* View All Projects Button */}
-    <div className="mt-[20px] flex justify-end  md:absolute md:bottom-0 md:right-0 md:mt-0 ">
+    <div className="mt-[20px] flex justify-center md:justify-end  md:absolute md:bottom-0 md:right-0 md:mt-0 ">
       <Link
         to="/portfolio"
         className="inline-flex items-center justify-center rounded-[12px] border border-[#7c3aed]/40 bg-[#2b2045] px-[14px] py-[10px] text-[14px] font-semibold text-white transition-all duration-300 hover:border-[#e040fb]/70 hover:bg-[#7c3aed]"
@@ -213,11 +222,11 @@ export default function ServiceDetailPage({
       }}
       className={`h-full w-full ${
         benefits.length === 4 && index === 3
-          ? "md:col-start-2 "
+          ? "md:col-start-2 f"
           : ""
       }`}
     >
-      <article className="detail-card h-full w-full rounded-3xl border border-[#A855F7] bg-[#281F3B] p-7">
+      <article className="detail-card h-full w-full rounded-3xl border border-[#A855F7] bg-[#281F3B] p-5">
         <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-full border border-[#a855f7]/30 bg-[#a855f7]/15 text-[#e040fb]">
           {CheckIcon()}
         </div>
@@ -242,7 +251,7 @@ export default function ServiceDetailPage({
 
 function Section({ title, children, muted = false }) {
   return (
-    <Reveal as="section" className={`px-6 py-20 ${muted ? "bg-[#1e1b3a]" : "bg-[#0d0720]"}`}>
+    <Reveal as="section" className={`px-6 py-20 ${muted ? "bg-[#1e1b3a]" : ""}`}>
       <div className="mx-auto max-w-6xl">
         <h2 className="service-fade mb-12  text-3xl font-black text-[#e8e0ff] md:text-4xl">{title}</h2>
         {children}
@@ -260,7 +269,7 @@ function FeatureCard({ children, index = 0 }) {
       transition={{ duration: 0.68, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="h-full"
     >
-    <article className="detail-card flex flex-col  h-full min-h-24 items-center gap-4 rounded-3xl border border-[#A855F7] bg-[#281F3B] p-6 ">
+    <article className="detail-card flex flex-col  h-full min-h-24 items-center gap-4 rounded-3xl border border-[#A855F7] bg-[#281F3B] p-4 ">
       <span className="flex  h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#A855F7]  text-[#e040fb]">
         {CheckIcon()}
       </span>

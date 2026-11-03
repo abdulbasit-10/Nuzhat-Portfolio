@@ -396,9 +396,9 @@ function CaseCard({ study, index }) {
 
       {/* Body */}
       <div
-        className={`mt-8 grid grid-cols-1 items-start gap-10 ${
+        className={`mt-8 grid grid-cols-1 items-start gap-10  ${
           wide
-            ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-12 "
+            ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-12"
             : "lg:grid-cols-[390px_1fr] lg:gap-x-16"
         }`}
       >
@@ -426,17 +426,26 @@ function CaseCard({ study, index }) {
                 type="button"
                 onClick={showPreviousImage}
                 aria-label="Previous case study image"
-                className="absolute left-0 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#8b3dff] bg-[#1d0c45] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white"
+                className="absolute -left-1 top-1/2 -translate-y-1/2 -translate-x-1/2 cursor-pointer"
               >
-                <ArrowLeftIcon />
+                {/* <ArrowLeftIcon /> */}
+                <svg width="27" height="27" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.25 7.75L7.75 12.25L12.25 16.75M7.75 12.25H16.75M1 12.25C1 18.4632 6.0368 23.5 12.25 23.5C18.4632 23.5 23.5 18.4632 23.5 12.25C23.5 6.0368 18.4632 1 12.25 1C6.0368 1 1 6.0368 1 12.25Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#A855F7" stroke-opacity="0.7"/>
+              </svg>
               </button>
               <button
                 type="button"
                 onClick={showNextImage}
                 aria-label="Next case study image"
-                className="absolute right-0 top-1/2 flex h-8 w-8 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-[#8b3dff] bg-[#1d0c45] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white"
+                className="absolute -right-1 top-1/2  -translate-y-1/2 translate-x-1/2 cursor-pointer"
               >
-                <ArrowRightIcon />
+                {/* <ArrowRightIcon /> */}
+                {/* <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.25 7.75L7.75 12.25L12.25 16.75M7.75 12.25H16.75M1 12.25C1 18.4632 6.0368 23.5 12.25 23.5C18.4632 23.5 23.5 18.4632 23.5 12.25C23.5 6.0368 18.4632 1 12.25 1C6.0368 1 1 6.0368 1 12.25Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#A855F7" stroke-opacity="0.7"/>
+              </svg> */}
+              <svg width="27" height="27" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.25 7.75L16.75 12.25L12.25 16.75M16.75 12.25H7.75M23.5 12.25C23.5 18.4632 18.4632 23.5 12.25 23.5C6.0368 23.5 1 18.4632 1 12.25C1 6.0368 6.0368 1 12.25 1C18.4632 1 23.5 6.0368 23.5 12.25Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#A855F7" stroke-opacity="0.7"/>
+              </svg>
               </button>
             </>
           )}
