@@ -86,7 +86,7 @@ const globalStyles = `
 // ── Badge Pill ──
 const Badge = ({ children }) => (
   <span
-    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-base font-medium tracking-widest uppercase"
+    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm sm:text-base font-medium tracking-widest uppercase"
     style={{
       background: "#39314A6B",
       // border: "1px solid rgba(168,85,247,0.45)",
@@ -137,7 +137,7 @@ const StrengthItem = ({ label, index = 0 }) => (
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
     viewport={{ once: true, amount: 0.4 }}
     transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    className=" flex w-full items-center bg-[#281F3B] gap-4 py-2 px-4   rounded-2xl text-left cursor-default border border-transparent first:border-[#6C2BFF]" 
+    className=" flex w-full items-center bg-[#281F3B] gap-4 py-1 md:py-2 px-4   rounded-xl md:rounded-3xl text-left cursor-default border border-transparent first:border-[#6C2BFF]" 
   >
     <span
       className="w-8 shrink-0 text-base  py-2 sm:py-4 font-bold tracking-[0.10em] bg-brand-gradient text-transparent bg-clip-text"
@@ -238,7 +238,7 @@ export default function AboutPage() {
       <style>{globalStyles}</style>
 
       <main
-        className="min-h-screen w-full overflow-x-hidden"
+        className="min-h-screen w-full overflow-x-hidden px-2"
         style={{ background: "#140730", color: "#e8e0ff" }}
       >
         {/* ════════════ ABOUT SECTION ════════════ */}
@@ -263,7 +263,7 @@ export default function AboutPage() {
             }}
           />
 
-          <div className="relative z-10 mx-auto max-w-6xl px-6  py-20 md:py-30">
+          <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-0  py-22  md:py-30 ">
             {/* ── Header ── */}
             {/* ── Photo + Story ── */}
             <div className="mb-20 grid  grid-cols-1 items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
@@ -279,12 +279,12 @@ export default function AboutPage() {
               </div>
 
               {/* Story */}
-              <div className="fade-up delay-2 text-left sm:text-center md:text-left pt-10 ">
+              <div className="fade-up delay-2 text-left sm:text-center md:text-left pt-0 sm:pt-10 ">
                 <div className="mb-5 flex md:justify-start justify-center">
                   <Badge>About Me</Badge>
                 </div>
                 <p className="mb-5 text-xl font-bold text-white">My Story</p>
-                <h1 className="mb-5 text-4xl font-black leading-tight bg-brand-gradient text-transparent bg-clip-text md:text-[48px]">
+                <h1 className="mb-5 text-[24px] font-black leading-tight bg-brand-gradient text-transparent bg-clip-text md:text-[48px]">
                   Hi, I&apos;m Nuzhat Qureshi
 
                 </h1>
@@ -339,7 +339,7 @@ export default function AboutPage() {
           />
 
           <div
-            className="relative z-10 mx-auto w-full max-w-7xl  px-2 md:px-8 py-10  text-left md:text-center pb-6 md:pb-20 md:px-14 md:py-0"
+            className="relative z-10 mx-auto w-full max-w-7xl  px-0 md:px-8 py-0   text-left md:text-center pb-6 md:pb-20 md:px-14 md:py-0"
             // style={{ background: "rgba(20, 7, 48, 0.72)" }}
           >
             <div className="mb-5 flex justify-left md:justify-center">

@@ -23,7 +23,9 @@ import rajaFaizanImage from "../assets/testimonials/raja-faizan.jpg";
 import ScaleCta from "../components/ScaleCta";
 import { motion as Motion, useInView } from "framer-motion";
 import { MotionCard, Reveal } from "../components/MotionPrimitives";
-import basitImage from "../assets/testimonials/basit.jpg";
+// import basitImage from "../assets/testimonials/basit.jpg";
+import basitImage from "../assets/testimonials/abdulbasit.jpeg";
+
 import Quote1 from "../assets/icons/quote1.svg";
 
 const globalStyles = `
@@ -169,9 +171,10 @@ const ServiceCard = ({ title, desc, path = "/services", index = 0 }) => (
   >
     <Link
   to={path}
-  className="group flex h-full min-h-[136px] rounded-2xl bg-[#A855F71A] p-6 text-left transition-colors duration-300 hover:border-[#a855f7]/60"
+  className="group flex h-full min-h-[136px] rounded-2xl bg-[#A855F71A] p-6 text-left transition-all duration-400 hover:-translate-y-1.5 hover:shadow-lg transform"
+
 >
-  <div className="flex w-full items-start gap-5">
+  <div className="flex w-full items-start gap-5 ">
     {/* Icon box */}
     <div
       className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-[#f8f5ff] [&>svg]:h-6 [&>svg]:w-6  transition-colors duration-300 group-hover:bg-brand-gradient-hover"
@@ -354,16 +357,16 @@ function AnimatedStat({ value, label, delay = 0 }) {
   }, [numericValue, delay, prefersReducedMotion]);
 
   return (
-    <div className="stat-card flex h-[133px] items-center justify-center gap-2 px-4 py-5 text-left sm:text-center md:px-6">
-      <span >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div className="stat-card flex h-[100px] sm:h-[133px]  items-center justify-center gap-2  px-4 py-0 text-left sm:text-center md:px-4 ">
+      <span className="mb-2">
+        <svg width="26" height="27" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M20 6L9 17L4 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#7B0043"/>
       </svg>  
       </span>
-      <span className="text-xs sm:text-2xl font-black leading-none tracking-tight text-[#e8e0ff] ">
+      <span className="text-sm sm:text-2xl font-black leading-none tracking-tight text-[#e8e0ff] mb-2">
         {prefersReducedMotion ? numericValue : displayValue}{suffix}
       </span>
-      <span className="max-w-[220px]  sm:text-[18px] text-xs font-semibold leading-snug text-[#e8e0ff]">
+      <span className="max-w-[220px]  sm:text-[16px] text-xs font-semibold leading-snug text-[#e8e0ff] mb-2">
         {label}
       </span>
     </div>
@@ -659,13 +662,13 @@ const spans = [
 
         {/* ══════════ HERO ══════════ */}
     <section
-  className="relative overflow-hidden px-5 pb-16 pt-[120px] sm:px-6 sm:pb-20 sm:pt-[110px] lg:px-12 lg:pt-[136px] xl:px-[120px] "
+  className="relative overflow-hidden px-6 border pb-16 pt-[120px] sm:px-6 sm:pb-20 sm:pt-[110px] lg:px-12 lg:pt-[136px] xl:px-[120px] "
 
         >
-    <div className="relative z-10 mx-auto w-full max-w-[1199px] lg:h-[499px]">
+    <div className="relative z-10 mx-auto w-full max-w-[1199px]  lg:h-[499px]">
       <div className="grid w-full grid-cols-[42%_minmax(0,1fr)] items-center gap-x-5 sm:gap-x-8 lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-[118px]">
         {/* Image: left on mobile, right on desktop */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-full shadow-[0px_0px_100px_0px_#FF2E9F4D] lg:col-start-2 lg:row-start-1 lg:h-[499px] lg:w-[499px] lg:max-w-none lg:justify-self-end">
+        <div className="relative aspect-square w-full overflow-hidden rounded-full shadow-[0px_0px_100px_0px_#FF2E9F4D] lg:col-start-2 lg:row-start-1 lg:h-[460px] lg:w-[460px] lg:mb-4 lg:max-w-none lg:justify-self-left">
     <img
       src={heroImage}
       alt="Nuzhat Qureshi recording a podcast"
@@ -705,9 +708,10 @@ const spans = [
     </div>
 </section>
 
-        <div className="grid grid-cols-2 sm:h-[113px] sm:mt-10 mt-0  bg-transparent sm:bg-[#FFFFFF1F] border-[#7c3aed]/25  sm:grid-cols-2 md:grid-cols-4">
+
+        <div className="grid grid-cols-2  sm:h-[113px] mt-0  bg-transparent sm:bg-[#FFFFFF1F] border-[#7c3aed]/25  sm:grid-cols-2 md:grid-cols-4">
           {stats.map((s, index) => (
-            <div key={s.label} className={`relative ${index > 0 ? " before:absolute before:left-0 before:top-1/3 before:h-1/4 before:w-[2px] before:bg-brand-gradient" : ""}`}>
+            <div key={s.label} className={`relative ${index > 0 ? " before:absolute  before:left-0 before:top-1/3 before:h-1/4 before:w-[2px] before:bg-brand-gradient" : ""}`}>
               <AnimatedStat value={s.value} label={s.label} delay={index * 700} />
             </div>
           ))}
@@ -726,12 +730,12 @@ const spans = [
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       className="flex justify-center md:justify-start"
     >
-      <div className="relative aspect-square w-full max-w-[150px] rounded-full bg-brand-gradient p-[7px] sm:max-w-[320px] md:max-w-[360px] lg:h-[497px] lg:w-[484px] lg:max-w-none lg:aspect-auto ">
+      <div className="relative aspect-square w-full max-w-[150px] sm:mt-20 md:mt-0 rounded-full bg-brand-gradient  p-[7px] sm:max-w-[320px] md:max-w-[360px] lg:h-[497px] lg:w-[484px] lg:max-w-none lg:aspect-auto ">
         <div className="h-full w-full overflow-hidden rounded-full">
           <img
             src={nuzhatimage}
             alt="Nuzhat Qureshi portrait"
-            className="h-full w-full object-cover"
+            className=" h-[200px] w-[200px] sm:h-[300px] sm:w-[300px]  md:h-[600px] md:w-[600px] object-cover"
           />
         </div>
       </div>
@@ -796,12 +800,12 @@ const spans = [
 </section>
 
         {/* ══════════ SERVICES ══════════ */}
-        <section className="relative overflow-hidden px-6 py-12 sm:py-20" >
+        <section className="relative overflow-hidden px-7 py-0 pb-6  sm:py-20" >
           <div className="blob1 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 450, height: 450, background: "#1e1b3a", filter: "blur(100px)", top: 0, left: "-120px" }} />
 
-          <div className="relative z-10 mx-auto max-w-6xl">
-            <Reveal className="mb-10 text-left sm:text-center sm:mb-14">
+          <div className="relative z-10 mx-auto max-w-6xl ">
+            <Reveal className="mb-10 text-left sm:text-center sm:mb-14 ">
               <h2 className="mb-2 text-3xl  leading-tight sm:text-4xl md:text-[48px]  font-extrabold bg-brand-gradient bg-clip-text text-transparent">
                 What We Do
               </h2>
@@ -814,6 +818,7 @@ const spans = [
             </Reveal>
 
 
+
             <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s, index) => <ServiceCard key={s.title} {...s} index={index} />)}
             </div>
@@ -824,8 +829,8 @@ const spans = [
           </div>
         </section>
 
-        {/* ══════════ RESULTS ══════════ */}
-        <section className="relative overflow-hidden px-6 py-10 sm:py-18" >
+        {/* ══════════ Case Study Section ══════════ */}
+        <section className="relative overflow-hidden px-7 py-10 sm:py-18" >
           <div className="mx-auto max-w-6xl">
             <Reveal className="mb-10 text-left md:text-center sm:mb-14  ">
               <h2 className="mb-2 text-3xl font-black leading-tight text-transparent sm:text-4xl md:text-5xl bg-brand-gradient bg-clip-text text-transparent">
@@ -885,8 +890,7 @@ const spans = [
                 </div>
               </section>
 
-        {/* ══════════ TESTIMONIALS ══════════ */}
-        <section className="relative overflow-hidden px-6 py-16 sm:py-14" >
+        <section className="relative overflow-hidden px-7 py-10 sm:py-14" >
           <div className="blob3 pointer-events-none absolute rounded-full opacity-20"
             style={{ width: 400, height: 400, background: "#7c3aed", filter: "blur(90px)", bottom: 80, right: "-80px" }} />
 
@@ -895,7 +899,7 @@ const spans = [
             <Reveal className="mb-10 text-left tmd:ext-center sm:mb-14 ">
                       {/* Authority badge */}
           <div className="mb-4 flex justify-left sm:justify-center">
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full  bg-[#281F3B] border-2 border-gray-600 px-4 md:px-8 py-2 md:py-3 text-[10px] font-semibold text-[#FFFFFF80] sm:text-base">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full  bg-[#281F3B] border-2 border-gray-600 px-4 md:px-6 py-2 md:py-2 text-[10px] font-semibold text-[#FFFFFF80] sm:text-base">
               <span className="h-2 w-2 rounded-full bg-[#7B0043] "></span>
               Authority
             </p>
@@ -909,7 +913,7 @@ const spans = [
             </Reveal>
 
          
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 ">
       {whyItems.map((w, index) => {
         const full = mobileFull.includes(index);
 
@@ -922,7 +926,7 @@ const spans = [
             } sm:col-span-1 ${spans[index]}`}
           >
             <div
-              className={`why-card flex h-full flex-col gap-2 rounded-[14px] sm:p-7 ${
+              className={`why-card  flex h-full flex-col gap-1  rounded-[14px] sm:p-5  ${
                 full ? "p-5" : "p-4"
               }`}
               style={{
@@ -975,10 +979,12 @@ const spans = [
           </div>
         </section>
 
-       <section className="relative overflow-hidden py-20 sm:py-24" >
+
+{/* Testimonials section with marquee effect */}
+       <section className="relative overflow-hidden py-14 sm:py-24" >
   {/* Header stays inside the constrained container */}
   <div className="relative z-10 mx-auto max-w-6xl px-6 ">
-    <Reveal className="relative mb-10 text-left sm:text-center sm:mb-14">
+    <Reveal className="relative mb-10 text-center sm:mb-14">
       <h2 className="mx-auto max-w-xl text-3xl font-semibold leading-[1.15] text-white sm:text-4xl md:text-[44px]">
         Testimonials That
         <br />

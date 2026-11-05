@@ -367,7 +367,7 @@ export default function Gallery() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#140730] pt-5 text-[#e8e0ff]">
       <style>{pageStyles}</style>
-      <Reveal as="section" className="relative px-8 pb-20 pt-12 sm:px-6">
+      <Reveal as="section" className="relative px-8 pb-10 pt-12 sm:px-6">
         <div className="relative z-10 mx-auto max-w-6xl pt-[100px]">
           {/* Page header */}
           <div className="fade-up mb-12">
@@ -386,7 +386,7 @@ export default function Gallery() {
           </div>
 
           {/* Sections */}
-          <div className="space-y-12 mt-20 ">
+          <div className="space-y-10 mt-20 ">
             {sections.map((section, sectionIndex) => (
               <Reveal
                 as="section"
@@ -395,7 +395,7 @@ export default function Gallery() {
                 className={`fade-up delay-${Math.min(sectionIndex + 1, 5)}`}
               >
                 {/* Section header */}
-                <div className="mb-8 flex items-start gap-4 ">
+                <div className="mb-8 flex items-start gap-4 mt-20  md:mt-0">
                   <div className="bg-gradient-to-br from-[#6c2bff]/40 via-0% to-[#ff2e9f]/40 to-100% mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
                     <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                       <path
@@ -407,7 +407,7 @@ export default function Gallery() {
                       />
                     </svg>
                   </div>
-                  <div className="relative">
+                  <div className="relative ">
                     <p className="text-[12px] absolute left-[-50px] top-[-20px] font-semibold uppercase tracking-[0.18em] text-[#A855F7]">
                       {section.label}
                     </p>
@@ -421,7 +421,7 @@ export default function Gallery() {
                 </div>
 
                 {/* Cards: 2 columns, an odd last card spans the full width */}
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-2 mb-35 ">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-2   md:mb-30  ">
                   {section.cards.map((card, cardIndex) => {
                     const cardContent = (
                       <article className="portfolio-card flex h-full min-h-[170px] flex-col rounded-2xl bg-[#FFFFFF1A] p-[18px] sm:p-5">
