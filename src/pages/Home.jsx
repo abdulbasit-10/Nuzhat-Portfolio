@@ -662,7 +662,7 @@ const spans = [
 
         {/* ══════════ HERO ══════════ */}
     <section
-  className="relative overflow-hidden px-6 border pb-16 pt-[120px] sm:px-6 sm:pb-20 sm:pt-[110px] lg:px-12 lg:pt-[136px] xl:px-[120px] "
+  className="relative overflow-hidden px-6  pb-16 pt-[120px] sm:px-6 sm:pb-20 sm:pt-[110px] lg:px-12 lg:pt-[136px] xl:px-[120px] "
 
         >
     <div className="relative z-10 mx-auto w-full max-w-[1199px]  lg:h-[499px]">
