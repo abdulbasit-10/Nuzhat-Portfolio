@@ -375,21 +375,21 @@ function CaseCard({ study, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.58, delay: Math.min(index * 0.08, 0.26), ease: [0.22, 1, 0.36, 1] }}
-      className="relative bg-[#6C2BFF1A] overflow-hidden rounded-3xl p-6 sm:p-8"
+      className="relative bg-[#6C2BFF1A] overflow-hidden rounded-3xl py-6 px-10 sm:px-12 "
       // style={{ background: "linear-gradient(180deg, #2a1260 0%, #1d0c45 100%)" }}
     >
       {/* Top row */}
       <div className="flex items-start justify-between gap-6 ">
         <div>
-          <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#a855f7]">
+          <p className="flex items-center gap-2 text-[8px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-[#a855f7]">
             <span className="h-px w-3 bg-[#a855f7]" />
             {category}
           </p>
-          <h2 className="mt-3 font-[Poppins,sans-serif] text-xl font-semibold text-white sm:text-2xl">
+          <h2 className="mt-3 font-[Poppins,sans-serif] text-[12px] sm:text-xl font-semibold text-white sm:text-2xl">
             {title}
           </h2>
         </div>
-        <span className="font-[Poppins,sans-serif] text-3xl font-medium text-[#FFFFFF80]">
+        <span className="font-[Poppins,sans-serif]  text-[12px] sm:text-lg md:text-3xl font-medium text-[#FFFFFF80]">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
@@ -405,7 +405,7 @@ function CaseCard({ study, index }) {
         {/* Image frame */}
         <div className={`relative mx-auto w-full ${wide ? "" : "max-w-[420px]"}`}>
           <div className="rounded-[2rem] bg-[#342358] p-5">
-            <span className="mb-4 inline-block rounded-full bg-[#6C2BFF]/30 px-3 py-1 text-[10px] font-medium text-[#b79cff]">
+            <span className="mb-4 inline-block rounded-full bg-[#FFFFFF33] border border-[#A855F780] px-3 py-1 text-[10px] font-medium text-[#A855F7E5]">
               {tag}
             </span>
 
@@ -459,7 +459,7 @@ function CaseCard({ study, index }) {
               const { value, label } = splitStat(stat.text);
               return (
                 <div key={stat.text}>
-                  <p className="font-[Poppins,sans-serif] text-xl font-semibold bg-brand-gradient text-transparent  bg-clip-text sm:text-2xl">
+                  <p className="font-[Poppins,sans-serif] text-[12px] sm:text-lg md:text-xl font-semibold  bg-gradient-to-b from-[#FF2E9F] to-[#6C2BFF] bg-clip-text text-transparent sm:text-2xl">
                     <AnimatedStatValue value={value} delay={statIndex * 80} />
                   </p>
                   <p className="mt-1 text-[11px] capitalize text-[#FFFFFFB2] sm:text-xs">{label}</p>
@@ -472,10 +472,10 @@ function CaseCard({ study, index }) {
           <div className="mt-12 space-y-7">
             {details.map((item) => (
               <div key={item.heading}>
-                <h3 className="font-[Poppins,sans-serif] text-lg font-semibold text-white">
+                <h3 className="font-[Poppins,sans-serif] text-[12px] md:text-lg font-semibold text-white">
                   {item.n}. {item.heading}
                 </h3>
-                <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[#FFFFFF99]">
+                <p className="mt-2 max-w-md text-[11px] font-medium sm:text-[14px] leading-relaxed text-[#FFFFFF99]">
                   {item.text}
                 </p>
               </div>
@@ -534,7 +534,7 @@ function CaseStudiesPagination({ currentPage, totalPages, onPageChange, onPrevio
         onClick={handlePrevious}
         disabled={currentPage === 0}
         aria-label="Previous case studies page"
-        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#A855F7 ] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex w-6 h-6 md:h-8 md:w-8 cursor-pointer items-center justify-center rounded-full border border-[#A855F7 ] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
       >
         <ArrowLeftIcon />
       </button>
@@ -547,9 +547,9 @@ function CaseStudiesPagination({ currentPage, totalPages, onPageChange, onPrevio
             onClick={() => handlePageChange(page)}
             aria-label={`Go to case studies page ${page + 1}`}
             aria-current={page === currentPage ? "page" : undefined}
-            className={`font-[Poppins,sans-serif] text-3xl ${
+            className={`font-[Poppins,sans-serif] text-[12px] font-bold sm:text-[14px] md:text-3xl ${
               page === currentPage
-                ? "flex h-[50px] w-[56px] cursor-default items-center justify-center rounded-2xl bg-brand-gradient font-medium text-white"
+                ? "flex w-[46px] h-[40px] md:h-[50px] md:w-[56px] cursor-default items-center justify-center rounded-2xl bg-brand-gradient font-medium text-white"
                 : "cursor-pointer font-normal text-white transition-colors hover:text-[#a855f7]"
             }`}
           >
@@ -563,7 +563,7 @@ function CaseStudiesPagination({ currentPage, totalPages, onPageChange, onPrevio
         onClick={handleNext}
         disabled={currentPage === totalPages - 1}
         aria-label="Next case studies page"
-        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#8b3dff] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex w-6 h-6 md:h-8 md:w-8  cursor-pointer items-center justify-center rounded-full border border-[#8b3dff] text-[#8b3dff] transition-colors hover:bg-[#8b3dff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
       >
         <ArrowRightIcon />
       </button>
@@ -591,7 +591,7 @@ export default function CaseStudies() {
       <style>{globalStyles}</style>
      <main className="min-h-screen overflow-x-hidden bg-[#150a31] pt-[50px] text-[#e8e0ff]">
   {/* Header */}
-  <section className="relative overflow-hidden px-6 pb-12 pt-24">
+  <section className="relative overflow-hidden px-7 pb-12 pt-24 ">
     {/* <div
       className="blob1 pointer-events-none absolute rounded-full opacity-25"
       style={{ width: 500, height: 500, background: "#1e1b3a", filter: "blur(110px)", top: "-160px", left: "-160px" }}
@@ -601,28 +601,28 @@ export default function CaseStudies() {
       style={{ width: 320, height: 320, background: "#a855f7", filter: "blur(90px)", top: "40px", right: "-80px" }}
     /> */}
 
-    <div className="relative z-10 mx-auto max-w-6xl pt-5">
+    <div className="relative z-10 mx-auto max-w-6xl pt-5  ">
        <div className="mb-4 flex">
-      <span className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2 text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
+      <span className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2 text-[12px] sm:text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
         <span className="h-1.5 w-1.5 rounded-full bg-[#7B0043]" />
         case studies
       </span>
     </div>
-      <h1 className="fade-up d1 font-[Poppins,sans-serif] text-4xl font-semibold text-white md:text-5xl">
+      <h1 className="fade-up d1 font-[Poppins,sans-serif] text-2xl sm:text-3xl md:text-4xl font-semibold text-white md:text-5xl">
         Real Results.{" "}
         <span className="bg-brand-gradient bg-clip-text text-transparent">
           Real Impact
         </span>
       </h1>
 
-      <p className="fade-up d2 mt-4 max-w-xl text-lg leading-relaxed text-[#FFFFFFB2]">
+      <p className="fade-up d2 mt-4 max-w-xl text-[13px] sm:text-lg leading-relaxed text-[#FFFFFFB2]">
         A look at how strategy, content, and execution come together to deliver real results.
       </p>
     </div>
   </section>
 
   {/* Cards */}
-  <section className="relative px-6 pb-20 ">
+  <section className="relative px-0 pb-20 sm:px-6 ">
     <div
       className="blob3 pointer-events-none absolute rounded-full opacity-15"
       style={{ width: 400, height: 400, background: "#A855F7", filter: "blur(100px)", top: "30%", right: "-100px" }}
@@ -633,12 +633,13 @@ export default function CaseStudies() {
     />
 
     <div className="relative z-10 mx-auto max-w-6xl space-y-12 ">
-      <div className="flex items-center justify-between border-t border-white/10 font-bold py-6 text-lg text-[#A855F7CC]">
+      <div className="flex items-center justify-between border-t border-white/10 px-4 py-6 text-lg font-bold text-[#A855F7CC] sm:px-0">
         <span>
           {String(firstCardIndex + 1).padStart(2, "0")} -{" "}
+         <span className="text-sm">
           {String(firstCardIndex + visibleCaseStudies.length).padStart(2, "0")}
-        </span>
-        <span>
+        </span> </span>
+        <span className="text-sm sm:text-lg">
           Page {String(currentPage + 1).padStart(2, "0")} of{" "}
           {String(totalPages).padStart(2, "0")}
         </span>

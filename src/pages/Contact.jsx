@@ -112,10 +112,10 @@ export default function Contact() {
     <main className="min-h-screen overflow-hidden bg-[#140730] pt-[68px] text-[#e8e0ff]">
   <style>{pageStyles}</style>
 
-  <Reveal as="section" className="relative px-0 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
+  <Reveal as="section" className="relative  px-0 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
     {/* <Glow className="glow-float-reverse left-[-120px] top-1/2 h-[260px] w-[260px] bg-[#7c3aed] sm:left-[120px] sm:h-[360px] sm:w-[360px]" /> */}
 
-    <div className="relative z-10 mx-auto w-full max-w-6xl pt-10 sm:pt-[70px]">
+    <div className="relative  z-10 mx-auto w-full max-w-6xl pt-10 sm:pt-[70px]">
       {/* Heading */}
       <div className="fade-up mx-auto mb-8 max-w-3xl text-center sm:mb-10">
         <div className="contact-heading rounded-sm px-3 py-3 sm:px-4 md:px-8 md:py-4">
@@ -130,7 +130,7 @@ export default function Contact() {
       </div>
 
       {/* Layout */}
-      <div className="contact-layout mb-10 grid w-full grid-cols-1 gap-8 rounded-2xl p-0 sm:p-5 md:p-8 lg:grid-cols-2 lg:gap-10">
+      <div className="contact-layout sm:mb-10  grid w-full grid-cols-1 gap-8 rounded-2xl p-0 sm:p-5 md:p-8 lg:grid-cols-2 lg:gap-10">
         {/* Form */}
         <form
           onSubmit={handleSubmit}

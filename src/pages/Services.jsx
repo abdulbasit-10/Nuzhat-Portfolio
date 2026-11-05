@@ -356,7 +356,7 @@ export default function Services() {
     <>
       <style>{globalStyles}</style>
       <main
-        className="min-h-screen overflow-x-hidden"
+        className="min-h-screen overflow-x-hidden px-2  "
         style={{ background: "#140730", color: "#e8e0ff" }}
       >
         {/* ══════════ SERVICES SECTION ══════════ */}
@@ -425,20 +425,20 @@ export default function Services() {
           </div>
 
           {/* Title */}
-          <h3 className="mt-4 font-[Poppins,sans-serif] text-[18px] font-bold leading-tight text-white">
+          <h3 className="mt-4 font-[Poppins,sans-serif] text-[12p] md:text-[18px] font-bold leading-tight text-white">
             {svc.title}
           </h3>
 
           {/* Description */}
-          <p className="mt-2 text-sm font-semibold leading-relaxed text-[#FFFFFFCC]">
+          <p className="mt-2 text-[11px] sm:text-sm font-semibold leading-relaxed text-[#FFFFFFCC]">
             {svc.summary || svc.desc}
           </p>
 
           {/* Learn More */}
-          <span className="mt-auto flex items-center gap-3 pt-4 font-[Poppins,sans-serif] text-base font-semibold text-white">
+          <span className="mt-auto flex items-center gap-3 pt-4 font-[Poppins,sans-serif] text-[13px] sm:text-base font-semibold text-white">
   Learn More
   <svg
-    className="h-8 w-8 transition-transform duration-300 group-hover:translate-x-1"
+    className="h-6 md:h-8 w-6 md:w-8 transition-transform duration-300 group-hover:translate-x-1"
     viewBox="0 0 24 24"
     fill="none"
     strokeWidth="2"
@@ -472,7 +472,7 @@ export default function Services() {
         {/* ══════════ PROCESS SECTION ══════════ */}
         <Reveal
           as="section"
-          className="relative overflow-hidden px-6  pb-2 sm:pb-20 pt-20"
+          className="relative overflow-hidden px-6   pb-2 pt-0 sm:pb-20 sm:pt-20"
           // style={{ background: "#1e1b3a" }}
         >
           <div
