@@ -16,6 +16,7 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 const Scriptwriting = lazy(() => import("./pages/ScriptWriting"));
 const SocialMediaManagement = lazy(() => import("./pages/SocialMedia"));
+const LinkedInAuthority = lazy(() => import("./pages/LinkedInAuthority"));
 const PaidAdvertising = lazy(() => import("./pages/PaidAdvertising"));
 const AppDevelopment = lazy(() => import("./pages/AppDev"));
 const WebDevelopment = lazy(() => import("./pages/WebDev"));
@@ -81,6 +82,7 @@ const App = () => {
           <Route path="/cookie-policy" element={<CookiePolicy />} />
           <Route path="/scriptwriting" element={<Scriptwriting />} />
           <Route path="/social-media-management" element={<SocialMediaManagement />} />
+          <Route path="/linkedin-authority-branding" element={<LinkedInAuthority />} />
           <Route path="/paid-advertising" element={<PaidAdvertising />} />
           <Route path="/app-development" element={<AppDevelopment />} />
           <Route path="/web-development" element={<WebDevelopment />} />

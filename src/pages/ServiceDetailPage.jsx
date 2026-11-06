@@ -100,7 +100,7 @@ export default function ServiceDetailPage({
       </Reveal>
       <hr className="max-w-6xl border-[#FFFFFF33] mx-auto" />
 
-      <Section title="Key Features" >
+      <Section title="Key Features" compact>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ">
           {features.map((feature, index) => (
             <FeatureCard key={feature} index={index}>{feature}</FeatureCard>
@@ -121,12 +121,12 @@ export default function ServiceDetailPage({
       </div>
     </Section> */}
 
-<Section title={toolTitle}>
-  <div className="grid max-w-5xl grid-cols-2 items-center justify-items-center gap-x-4 gap-y-4 sm:flex sm:flex-wrap sm:justify-start sm:gap-5">
+<Section title={toolTitle} compact>
+  <div className="grid max-w-5xl grid-cols-2 items-center justify-items-center gap-3 sm:flex sm:flex-wrap sm:justify-start">
     {tools.map((tool) => (
       <span
         key={tool}
-        className="whitespace-nowrap rounded-full border border-[#A855F7]/30 bg-[#FFFFFF1A] px-6 py-3 text-sm font-semibold text-white sm:rounded-3xl sm:px-5 sm:text-base"
+        className="whitespace-nowrap rounded-full border border-[#A855F7]/30 bg-[#FFFFFF1A] px-4 py-2 text-sm font-semibold text-white sm:rounded-3xl sm:text-base"
       >
         {tool}
       </span>
@@ -134,10 +134,10 @@ export default function ServiceDetailPage({
   </div>
 </Section>
       
-<Section title="Related Work">
+<Section title="Related Work" compact>
   <div className="relative ">
     {/* Project Cards */}
-    <div className="flex flex-col gap-[30px] pr-0 md:pr-[180px]">
+    <div className="flex flex-col gap-5 pr-0 md:pr-[180px]">
       {relatedProjects.map((project, index) => (
         <Motion.div
           key={project.title}
@@ -151,7 +151,7 @@ export default function ServiceDetailPage({
           }}
           className="w-full"
         >
-         <article className="group flex h-auto w-full max-w-[828px] flex-col gap-3 overflow-hidden rounded-[16px] border border-[#A855F7]/40 bg-[#2b2045]/90 p-3 transition-all duration-300 hover:border-[#a855f7]/50 hover:bg-[#302348] sm:min-h-[220px] sm:flex-row sm:items-stretch sm:gap-[14px] sm:rounded-[24px] sm:border-[0.2px] sm:p-[18px]">
+         <article className="group flex h-auto w-full max-w-[828px] flex-col gap-3 overflow-hidden rounded-[16px] border border-[#A855F7]/40 bg-[#2b2045]/90 p-3 transition-all duration-300 hover:border-[#a855f7]/50 hover:bg-[#302348] sm:flex-row sm:items-stretch sm:gap-[14px] sm:rounded-[24px] sm:border-[0.2px] sm:p-4">
   {/* Project Image */}
         <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[12px] bg-[#0d0720] sm:aspect-auto sm:w-[43%]">
           <img
@@ -163,7 +163,7 @@ export default function ServiceDetailPage({
         </div>
 
         {/* Project Details */}
-        <div className="flex min-w-0 flex-1 flex-col gap-2 px-1 pb-1 pt-2 sm:gap-3 sm:px-[10px] sm:py-[20px]">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 px-1 py-1 sm:px-2 sm:py-2">
           <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#A855F7] sm:text-[16px]">
             {project.category}
           </p>
@@ -177,7 +177,7 @@ export default function ServiceDetailPage({
           </p>
 
           {/* Project Tags */}
-          <div className="mt-1 flex flex-wrap gap-[6px] sm:mt-[10px]">
+          <div className="mt-1 flex flex-wrap gap-[6px]">
             {project.tags.map((tag) => (
               <span
                 key={tag}
@@ -206,9 +206,9 @@ export default function ServiceDetailPage({
 </Section>
 
 
-<Section title="Benefits You'll Get">
+<Section title="Benefits You'll Get" compact>
   
-<div className="grid grid-cols-1 items-stretch justify-items-center gap-5 md:grid-cols-3">
+<div className="grid grid-cols-1 items-stretch justify-items-center gap-4 md:grid-cols-3">
   {benefits.map((benefit, index) => (
     <Motion.div
       key={benefit.title}
@@ -226,16 +226,16 @@ export default function ServiceDetailPage({
           : ""
       }`}
     >
-      <article className="detail-card h-full w-full rounded-3xl border border-[#A855F7] bg-[#281F3B] p-5">
-        <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-full border border-[#a855f7]/30 bg-[#a855f7]/15 text-[#e040fb]">
+      <article className="detail-card h-full w-full rounded-3xl border border-[#A855F7] bg-[#281F3B] p-4">
+        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#a855f7]/30 bg-[#a855f7]/15 text-[#e040fb]">
           {CheckIcon()}
         </div>
 
-        <h3 className="mb-3 text-base font-bold text-white">
+        <h3 className="mb-2 text-base font-bold text-white">
           {benefit.title}
         </h3>
 
-        <p className="text-sm font-bold leading-7 text-[#FFFFFFB2]">
+        <p className="text-sm font-bold leading-6 text-[#FFFFFFB2]">
           {benefit.description}
         </p>
       </article>
@@ -249,11 +249,11 @@ export default function ServiceDetailPage({
   );
 }
 
-function Section({ title, children, muted = false }) {
+function Section({ title, children, muted = false, compact = false }) {
   return (
-    <Reveal as="section" className={`px-6 py-20 ${muted ? "bg-[#1e1b3a]" : ""}`}>
+    <Reveal as="section" className={`px-6 ${compact ? "py-10 sm:py-12" : "py-20"} ${muted ? "bg-[#1e1b3a]" : ""}`}>
       <div className="mx-auto max-w-6xl">
-        <h2 className="service-fade mb-12  text-3xl font-black text-[#e8e0ff] md:text-4xl">{title}</h2>
+        <h2 className={`service-fade text-3xl font-black text-[#e8e0ff] md:text-4xl ${compact ? "mb-6" : "mb-12"}`}>{title}</h2>
         {children}
       </div>
     </Reveal>
@@ -269,11 +269,11 @@ function FeatureCard({ children, index = 0 }) {
       transition={{ duration: 0.68, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
       className="h-full"
     >
-    <article className="detail-card flex flex-col  h-full min-h-24 items-center gap-4 rounded-3xl border border-[#A855F7] bg-[#281F3B] p-4 ">
+    <article className="detail-card flex h-full flex-col items-center gap-2.5 rounded-3xl border border-[#A855F7] bg-[#281F3B] px-4 py-3">
       <span className="flex  h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#A855F7]  text-[#e040fb]">
         {CheckIcon()}
       </span>
-      <p className="text-base font-semibold leading-6 text-[#fffff]] text-center">{children}</p>
+      <p className="text-center text-base font-semibold leading-6 text-white">{children}</p>
     </article>
     </Motion.div>
   );

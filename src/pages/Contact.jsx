@@ -117,12 +117,12 @@ export default function Contact() {
 
     <div className="relative  z-10 mx-auto w-full max-w-6xl pt-10 sm:pt-[70px]">
       {/* Heading */}
-      <div className="fade-up mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+      <div className="fade-up mx-auto mb-5 max-w-3xl text-center sm:mb-6">
         <div className="contact-heading rounded-sm px-3 py-3 sm:px-4 md:px-8 md:py-4">
-          <h1 className="mb-5 bg-brand-gradient bg-clip-text text-2xl font-black leading-tight text-transparent sm:mb-8 md:text-5xl">
+          <h1 className="bg-brand-gradient bg-clip-text text-2xl font-black leading-tight text-transparent md:text-5xl">
             Let&apos;s Build Something Great Together
           </h1>
-          <p className="mx-auto mt-3 mb-6 max-w-xl text-sm leading-6 text-[#FFFFFF80] sm:mb-10 sm:text-base sm:leading-7">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#FFFFFF80] sm:text-base sm:leading-7">
             Ready to start your project? Get in touch today and let&apos;s discuss
             how we can bring your vision to life.
           </p>
@@ -233,7 +233,7 @@ export default function Contact() {
             ))}
           </div>
 
-          <div className="mt-10 text-center sm:mt-14 sm:text-left ">
+          <div className="mt-8 text-center sm:text-left">
             <h3 className="text-lg font-bold sm:text-2xl">Follow us</h3>
             <div className="mt-4 flex flex-wrap justify-center gap-4 sm:justify-start sm:gap-6">
               {socials.map((social) => (
@@ -259,14 +259,6 @@ export default function Contact() {
 
   <ScaleCta />
 </main>
-  );
-}
-
-function Badge({ children }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-[#a855f7]/35 bg-[#a855f7]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a855f7]">
-      {children}
-    </span>
   );
 }
 

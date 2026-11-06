@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion as Motion, useInView, useReducedMotion } from "framer-motion";
 import ScaleCta from "../components/ScaleCta";
+import SectionBadge from "../components/SectionBadge";
 import instagramViewsAnalytics from "../assets/portfolio/instagram-views-analytics.svg";
 import instagramFollowersAnalytics from "../assets/portfolio/instagram-followers-analytics.svg";
 import instagramViewsMarchAnalytics from "../assets/portfolio/instagram-views-march-analytics.svg";
@@ -165,6 +166,7 @@ const caseStudies = [
   },
   {
     tag: "YouTube Analytics",
+    insetImage: true,
     category: "YOUTUBE CHANNEL - MARCH & APRIL CONTENT PERFORMANCE",
     title: "51K+ Views Across March and April",
     problem:
@@ -198,6 +200,7 @@ const caseStudies = [
   },
   {
     tag: "Meta Analytics",
+    insetImage: true,
     category: "FACEBOOK / META PAGE - MARCH & APRIL",
     title: "22,389 Views and 2,431 Engagements",
     problem:
@@ -229,6 +232,7 @@ const caseStudies = [
   },
   {
     tag: "LinkedIn Analytics",
+    insetImage: true,
     category: "LINKEDIN PAGE - MARCH & APRIL",
     title: "12,915 Impressions and 917 Engagements",
     problem:
@@ -258,6 +262,7 @@ const caseStudies = [
   },
   {
     tag: "TikTok Analytics",
+    insetImage: true,
     category: "TIKTOK ACCOUNT - MARCH & APRIL",
     title: "19K Video Views and Follower Growth",
     problem:
@@ -344,7 +349,7 @@ function AnimatedStatValue({ value, delay = 0 }) {
 }
 
 function CaseCard({ study, index }) {
-  const { tag, category, title, problem, strategy, execution, stats, image, images, wide } = study;
+  const { tag, category, title, problem, strategy, execution, stats, image, images, wide, insetImage } = study;
   const [activeImage, setActiveImage] = useState(0);
   const displayImages = images || (image ? [image] : []);
   const selectedImage = displayImages[activeImage % Math.max(displayImages.length, 1)];
@@ -375,7 +380,7 @@ function CaseCard({ study, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.58, delay: Math.min(index * 0.08, 0.26), ease: [0.22, 1, 0.36, 1] }}
-      className="relative bg-[#6C2BFF1A] overflow-hidden rounded-3xl py-6 px-10 sm:px-12 "
+      className="relative bg-[#6C2BFF1A] overflow-hidden rounded-3xl py-5 px-6 sm:px-9"
       // style={{ background: "linear-gradient(180deg, #2a1260 0%, #1d0c45 100%)" }}
     >
       {/* Top row */}
@@ -396,25 +401,25 @@ function CaseCard({ study, index }) {
 
       {/* Body */}
       <div
-        className={`mt-8 grid grid-cols-1 items-start gap-10  ${
+        className={`mt-5 grid grid-cols-1 items-start gap-6 ${
           wide
-            ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-12"
-            : "lg:grid-cols-[390px_1fr] lg:gap-x-16"
+            ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-8"
+            : "lg:grid-cols-[390px_1fr] lg:gap-x-10"
         }`}
       >
         {/* Image frame */}
-        <div className={`relative mx-auto w-full ${wide ? "" : "max-w-[420px]"}`}>
+        <div className={`relative mx-auto w-full ${wide ? "" : "max-w-[420px]"} ${insetImage ? "lg:self-center" : ""}`}>
           <div className="rounded-[2rem] bg-[#342358] p-5">
             <span className="mb-4 inline-block rounded-full bg-[#FFFFFF33] border border-[#A855F780] px-3 py-1 text-[10px] font-medium text-[#A855F7E5]">
               {tag}
             </span>
 
-            <div className="overflow-hidden rounded-2xl bg-[#1a1a1a]">
+            <div className={`overflow-hidden rounded-2xl ${insetImage ? "bg-white/10" : "bg-[#1a1a1a]"}`}>
               {selectedImage && (
                 <img
                   src={selectedImage}
                   alt={`${title} ${activeImage + 1}`}
-                  className="block h-auto w-full"
+                  className={`mx-auto block h-auto ${insetImage ? "w-3/4" : "w-full"}`}
                 />
               )}
             </div>
@@ -452,9 +457,9 @@ function CaseCard({ study, index }) {
         </div>
 
         {/* Right column */}
-        <div className={wide ? "lg:pt-6" : "lg:pt-14"}>
+        <div className={wide ? "lg:pt-3" : "lg:pt-6"}>
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-4 border-y border-white/30 py-6">
+          <div className="grid grid-cols-3 gap-4 border-y border-white/30 py-4">
             {stats.map((stat, statIndex) => {
               const { value, label } = splitStat(stat.text);
               return (
@@ -469,7 +474,7 @@ function CaseCard({ study, index }) {
           </div>
 
           {/* Problem / Strategy / Execution */}
-          <div className="mt-12 space-y-7">
+          <div className="mt-6 space-y-4">
             {details.map((item) => (
               <div key={item.heading}>
                 <h3 className="font-[Poppins,sans-serif] text-[12px] md:text-lg font-semibold text-white">
@@ -602,12 +607,7 @@ export default function CaseStudies() {
     /> */}
 
     <div className="relative z-10 mx-auto max-w-6xl pt-5  ">
-       <div className="mb-4 flex">
-      <span className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2 text-[12px] sm:text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#7B0043]" />
-        case studies
-      </span>
-    </div>
+      <SectionBadge>Case Studies</SectionBadge>
       <h1 className="fade-up d1 font-[Poppins,sans-serif] text-2xl sm:text-3xl md:text-4xl font-semibold text-white md:text-5xl">
         Real Results.{" "}
         <span className="bg-brand-gradient bg-clip-text text-transparent">

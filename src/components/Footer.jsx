@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/portfolio/nuzhat-logo-clean.png";
 
@@ -81,7 +82,8 @@ const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/nuzhat_qureshii?igsh=a2k1bDk3dGhycXlr", icon: InstagramIcon },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/nuzhat-rasheed967/", icon: LinkedInIcon },
   { label: "Twitter", href: "https://x.com/Nuzhat_Qureshii", icon: TwitterIcon },
-  // { label: "TikTok", href: "https://www.tiktok.com/@nuzhat_qureshii?_r=1&_t=ZS-9310UsTL9bI", icon: TikTokIcon },
+  { label: "Facebook", href: "https://www.facebook.com/share/1Cc2wVqx8J/", icon: FacebookIcon },
+  { label: "TikTok", href: "https://www.tiktok.com/@nuzhat_qureshii?_r=1&_t=ZS-9310UsTL9bI", icon: TikTokIcon },
   { label: "YouTube", href: "https://www.youtube.com/@nuzhat_qureshii", icon: YouTubeIcon },
 ];
 
@@ -89,7 +91,27 @@ const emailAddress = "ceo@nuzhatqureshi.com";
 // const phoneNumber = "+92 300 1234567";
 // const address = "123 Main Street, City, Country";
 const gmailComposeLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`;
+const searchableLinks = [
+  ...quickLinks,
+  ...serviceLinks,
+  { label: "LinkedIn Authority Branding", path: "/linkedin-authority-branding" },
+  { label: "Scriptwriting", path: "/scriptwriting" },
+  { label: "App Development", path: "/app-development" },
+];
+
 export default function Footer() {
+  const [searchResults, setSearchResults] = useState(null);
+
+  function handleSearch(event) {
+    event.preventDefault();
+    const query = new FormData(event.currentTarget).get("query").trim().toLowerCase();
+    const words = query.split(/\s+/);
+    setSearchResults(query ? searchableLinks.filter(({ label, path }) => {
+      const searchText = `${label} ${path.replaceAll("-", " ")}`.toLowerCase();
+      return words.every((word) => searchText.includes(word));
+    }) : null);
+  }
+
   return (
     <footer className="border-t border-[#1e1b3a] bg-[#1A0D35] px-6 pt-16  md:px-10">
 
@@ -200,18 +222,18 @@ export default function Footer() {
     </a>
   </div>
 
-  {/* Search bar and icon button */}
-  {/* Search bar */}
 <form
-  // onSubmit={handleSearch}
+  onSubmit={handleSearch}
+  role="search"
+  aria-label="Site search"
   className="flex w-full max-w-xs items-center overflow-hidden rounded-full border-2 border-gray-800 bg-black/5 transition-colors focus-within:border-purple-400"
 >
-  {/* Search input */}
   <input
     type="search"
-    placeholder="you@gmail.com"
-    // value={searchQuery}
-    // onChange={(e) => setSearchQuery(e.target.value)}
+    name="query"
+    aria-label="Search pages and services"
+    placeholder="Search the site"
+    onChange={() => setSearchResults(null)}
     className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm text-white outline-none placeholder:text-gray-400"
   />
 
@@ -224,6 +246,20 @@ export default function Footer() {
     <ArrowIcon className="h-4 w-4" />
   </button>
 </form>
+<div aria-live="polite">
+  {searchResults?.length === 0 && <p className="mt-3 text-sm">No matching pages or services.</p>}
+  {searchResults?.length > 0 && (
+    <ul className="mt-3 space-y-2 text-sm">
+      {searchResults.map(({ label, path }) => (
+        <li key={path}>
+          <Link to={path} className="underline hover:text-[#a855f7]" onClick={() => setSearchResults(null)}>
+            {label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
 </div>
       </div>
 

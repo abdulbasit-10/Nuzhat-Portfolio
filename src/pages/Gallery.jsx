@@ -223,6 +223,7 @@
 
 import { motion as Motion } from "framer-motion";
 import ScaleCta from "../components/ScaleCta";
+import SectionBadge from "../components/SectionBadge";
 import { Reveal } from "../components/MotionPrimitives";
 
 const sections = [
@@ -231,9 +232,9 @@ const sections = [
     title: "Video & Scriptwriting",
     description: "High-performing scripts designed for engagement, retention, and conversions across TikTok, YouTube, and Reels.",
     cards: [
-      { title: "TikTok - SA Consultants", meta: "https://www.tiktok.com/@sa.consultants", href: "https://www.tiktok.com/@sa.consultants" },
-      { title: "YouTube Shorts - Makkaan Official", meta: "https://www.youtube.com/@makkaanofficial/shorts", href: "https://www.youtube.com/@makkaanofficial/shorts" },
-      { title: "Instagram - Shehnoor Ahmed", meta: "https://www.instagram.com/shehnoorahmed/", href: "https://www.instagram.com/shehnoorahmed/" },
+      { title: "TikTok", meta: "https://www.tiktok.com/@sa.consultants", href: "https://www.tiktok.com/@sa.consultants" },
+      { title: "YouTube Shorts", meta: "https://www.youtube.com/@makkaanofficial/shorts", href: "https://www.youtube.com/@makkaanofficial/shorts" },
+      { title: "Instagram", meta: "https://www.instagram.com/shehnoorahmed/", href: "https://www.instagram.com/shehnoorahmed/" },
     ],
   },
   {
@@ -241,9 +242,9 @@ const sections = [
     title: "Social Media Content",
     description: "Strategic social media content built to grow engagement and brand visibility.",
     cards: [
-      { title: "Instagram - Gloria Esoi Meme", meta: "https://www.instagram.com/gloriaesoimeme/", href: "https://www.instagram.com/gloriaesoimeme/" },
-      { title: "LinkedIn - Nuzhat Rasheed", meta: "https://www.linkedin.com/in/nuzhat-rasheed967/", href: "https://www.linkedin.com/in/nuzhat-rasheed967/" },
-      { title: "Instagram - Imaan Healthcare", meta: "https://www.instagram.com/imaanhealthcare/", href: "https://www.instagram.com/imaanhealthcare/" },
+      { title: "Instagram", meta: "https://www.instagram.com/gloriaesoimeme/", href: "https://www.instagram.com/gloriaesoimeme/" },
+      { title: "LinkedIn", meta: "https://www.linkedin.com/in/nuzhat-rasheed967/", href: "https://www.linkedin.com/in/nuzhat-rasheed967/" },
+      { title: "Instagram", meta: "https://www.instagram.com/imaanhealthcare/", href: "https://www.instagram.com/imaanhealthcare/" },
     ],
   },
   {
@@ -251,9 +252,9 @@ const sections = [
     title: "Podcast & Media Projects",
     description: "Podcast production, hosting, and content distribution strategies.",
     cards: [
-      { title: "Podcast Media Production - Dr Gloria Esoimeme", meta: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts", href: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts" },
-      { title: "Podcast Media Production - Shehnoor Ahmed", meta: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts", href: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts" },
-      { title: "Instagram - Gloria Esoi Meme", meta: "https://www.instagram.com/gloriaesoimeme/", href: "https://www.instagram.com/gloriaesoimeme/" },
+      { title: "Podcast Media Production", meta: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts", href: "https://www.youtube.com/@DrGloriaEsoimeme/podcasts" },
+      { title: "Podcast Media Production", meta: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts", href: "https://www.youtube.com/@Shehnoorahmedofficial/podcasts" },
+      { title: "Instagram", meta: "https://www.instagram.com/gloriaesoimeme/", href: "https://www.instagram.com/gloriaesoimeme/" },
     ],
   },
   {
@@ -371,13 +372,8 @@ export default function Gallery() {
         <div className="relative z-10 mx-auto max-w-6xl pt-[100px]">
           {/* Page header */}
           <div className="fade-up mb-12">
-            <div className="mb-4 flex">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-1.5 text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#7B0043]" />
-                Portfolio
-              </span>
-            </div>
-            <h1 className="mt-5 text-4xl font-semibold text-[#e8e0ff] md:text-[48px]">
+            <SectionBadge>Portfolio</SectionBadge>
+            <h1 className="text-4xl font-semibold text-[#e8e0ff] md:text-[48px]">
               A curated <span className="bg-brand-gradient bg-clip-text text-transparent">Selection</span>
             </h1>
             <p className="mt-4 max-w-[620px] text-base leading-6 text-[#B8B8D0]">
@@ -386,7 +382,7 @@ export default function Gallery() {
           </div>
 
           {/* Sections */}
-          <div className="space-y-10 mt-20 ">
+          <div className="mt-10 space-y-10">
             {sections.map((section, sectionIndex) => (
               <Reveal
                 as="section"
@@ -395,7 +391,7 @@ export default function Gallery() {
                 className={`fade-up delay-${Math.min(sectionIndex + 1, 5)}`}
               >
                 {/* Section header */}
-                <div className="mb-8 flex items-start gap-4 mt-20  md:mt-0">
+                <div className="mb-5 flex items-start gap-4">
                   <div className="bg-gradient-to-br from-[#6c2bff]/40 via-0% to-[#ff2e9f]/40 to-100% mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
                     <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                       <path
@@ -421,15 +417,15 @@ export default function Gallery() {
                 </div>
 
                 {/* Cards: 2 columns, an odd last card spans the full width */}
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-2   md:mb-30  ">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {section.cards.map((card, cardIndex) => {
                     const cardContent = (
-                      <article className="portfolio-card flex h-full min-h-[170px] flex-col rounded-2xl bg-[#FFFFFF1A] p-[18px] sm:p-5">
+                      <article className="portfolio-card flex h-full flex-col gap-3 rounded-2xl bg-[#FFFFFF1A] p-4">
                         <div className="flex items-start gap-4">
                           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#6c2bff]/40 via-0% to-[#ff2e9f]/40 to-100% text-white">
                             <PlatformIcon title={card.title} meta={card.meta} />
                           </div>
-                          <div className="min-w-0 ml-2">
+                          <div className="min-w-0">
                             <h3 className="font-[Poppins,sans-serif] text-[14px] md:text-[18px] font-semibold text-white">
                               {card.title}
                             </h3>

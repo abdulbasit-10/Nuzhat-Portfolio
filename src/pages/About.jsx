@@ -2,6 +2,7 @@ import founderImage from "../assets/portfolio/founder-portrait.jpeg";
 import ScaleCta from "../components/ScaleCta";
 import { motion as Motion } from "framer-motion";
 import { Reveal } from "../components/MotionPrimitives";
+import SectionBadge from "../components/SectionBadge";
 
 // ── Inline keyframe styles (Tailwind doesn't cover custom animations) ──
 const globalStyles = `
@@ -83,22 +84,6 @@ const globalStyles = `
   }
 `;
 
-// ── Badge Pill ──
-const Badge = ({ children }) => (
-  <span
-    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm sm:text-base font-medium tracking-widest uppercase"
-    style={{
-      background: "#39314A6B",
-      // border: "1px solid rgba(168,85,247,0.45)",
-      color: "#FFFFFF80",
-      letterSpacing: "0.12em",
-    }}
-  >
-    <span className="w-2.5 h-2.5 rounded-full bg-[#7B0043] inline-block" />
-    {children}
-  </span>
-);
-
 // ── Info Card ──
 const InfoCard = ({ label, title, description, index = 0 }) => (
   <Motion.div
@@ -137,7 +122,7 @@ const StrengthItem = ({ label, index = 0 }) => (
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
     viewport={{ once: true, amount: 0.4 }}
     transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    className=" flex w-full items-center bg-[#281F3B] gap-4 py-1 md:py-2 px-4   rounded-xl md:rounded-3xl text-left cursor-default border border-transparent first:border-[#6C2BFF]" 
+    className="flex w-full cursor-default items-center gap-4 rounded-xl border border-transparent bg-[#281F3B] px-4 py-1 text-left transition-colors hover:border-[#6C2BFF] md:rounded-3xl md:py-2"
   >
     <span
       className="w-8 shrink-0 text-base  py-2 sm:py-4 font-bold tracking-[0.10em] bg-brand-gradient text-transparent bg-clip-text"
@@ -280,9 +265,7 @@ export default function AboutPage() {
 
               {/* Story */}
               <div className="fade-up delay-2 text-left sm:text-center md:text-left pt-0 sm:pt-10 ">
-                <div className="mb-5 flex md:justify-start justify-center">
-                  <Badge>About Me</Badge>
-                </div>
+                <SectionBadge>About Me</SectionBadge>
                 <p className="mb-5 text-xl font-bold text-white">My Story</p>
                 <h1 className="mb-5 text-[24px] font-black leading-tight bg-brand-gradient text-transparent bg-clip-text md:text-[48px]">
                   Hi, I&apos;m Nuzhat Qureshi
@@ -342,9 +325,7 @@ export default function AboutPage() {
             className="relative z-10 mx-auto w-full max-w-7xl  px-0 md:px-8 py-0   text-left md:text-center pb-6 md:pb-20 md:px-14 md:py-0"
             // style={{ background: "rgba(20, 7, 48, 0.72)" }}
           >
-            <div className="mb-5 flex justify-left md:justify-center">
-              <Badge >Strengths</Badge>
-            </div>
+            <SectionBadge>Strengths</SectionBadge>
             <h2 className=" mb-8 text-[24px] sm:text-[28px] font-bold  text-white md:text-3xl">
               Core Strengths
             </h2>

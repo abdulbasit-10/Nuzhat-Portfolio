@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 import ScaleCta from "../components/ScaleCta";
 import { Reveal } from "../components/MotionPrimitives";
+import SectionBadge from "../components/SectionBadge";
 
 const globalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
@@ -279,7 +280,7 @@ const services = [
   {
     icon: "in",
     title: "LinkedIn Authority Building",
-    path: "/social-media-management",
+    path: "/linkedin-authority-branding",
     summary: "Positioning, content, and profile optimization for inbound demand.",
     features: [
       "Founder profile positioning",
@@ -377,14 +378,12 @@ export default function Services() {
 
           <div className="relative z-10 mx-auto max-w-6xl pt-25">
   {/* Header */}
-  <div className="mb-14 max-w-xl fade-up">
-    {/* Pill badge */}  
-    <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gray-700 bg-white/[0.04] px-3.5 py-2  text-xs md:text-[14px] uppercase tracking-[0.2em] text-[#FFFFFF80]">
-      <span className="h-2 w-2 rounded-full bg-[#7B0043]" />
+  <div className="mb-8 max-w-xl fade-up">
+    <SectionBadge>
       Our Services
-      <span className="h-px w-5 bg-[#8f84b0]" />
+      <span aria-hidden="true">—</span>
       {String(services.length).padStart(2, "0")} Offerings
-    </div>
+    </SectionBadge>
 
     {/* Title */}
     <h1 className="fade-up d1 font-[Poppins,sans-serif] text-4xl font-bold bg-brand-gradient text-transparent bg-clip-text md:text-5xl">
@@ -399,7 +398,7 @@ export default function Services() {
   </div>
 
   {/* Services Grid */}
-  <div className="grid grid-cols-1 gap-x-6 gap-y-5 pl-2 sm:grid-cols-2 xl:grid-cols-3">
+  <div className="grid grid-cols-1 gap-x-6 gap-y-4 pl-2 sm:grid-cols-2 xl:grid-cols-3">
     {services.map((svc, i) => (
       <Motion.div
         key={svc.title}
@@ -417,7 +416,7 @@ export default function Services() {
 
         <Link
           to={svc.path}
-          className="group relative z-10 flex  h-full  flex-col rounded-2xl border-2 border-[#8a2fc4]/50  p-7 transition-colors duration-300 hover:border-[#c026d3]/80 hover:bg-[#1c0e40]"
+          className="group relative z-10 flex  h-full  flex-col rounded-2xl border-2 border-[#8a2fc4]/50  px-7 py-5 transition-colors duration-300 hover:border-[#c026d3]/80 hover:bg-[#1c0e40]"
         >
           {/* Icon */}
           <div className="flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-[#4a1a8f] to-[#7d1a86] text-white">
@@ -425,7 +424,7 @@ export default function Services() {
           </div>
 
           {/* Title */}
-          <h3 className="mt-4 font-[Poppins,sans-serif] text-[12p] md:text-[18px] font-bold leading-tight text-white">
+          <h3 className="mt-3 font-[Poppins,sans-serif] text-[12px] md:text-[18px] font-bold leading-tight text-white">
             {svc.title}
           </h3>
 
@@ -435,7 +434,7 @@ export default function Services() {
           </p>
 
           {/* Learn More */}
-          <span className="mt-auto flex items-center gap-3 pt-4 font-[Poppins,sans-serif] text-[13px] sm:text-base font-semibold text-white">
+          <span className="mt-auto flex items-center gap-3 pt-3 font-[Poppins,sans-serif] text-[13px] sm:text-base font-semibold text-white">
   Learn More
   <svg
     className="h-6 md:h-8 w-6 md:w-8 transition-transform duration-300 group-hover:translate-x-1"
