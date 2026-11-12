@@ -29,14 +29,14 @@ const globalStyles = `
 
   .playfair { font-family: 'Playfair Display', serif; }
 
-  .card-hover {
-    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
-  }
-  .card-hover:hover {
-    border-color: rgba(232, 224, 255, 0.82) !important;
-    box-shadow: 0 22px 70px rgba(124, 58, 237, 0.22);
-    transform: translateY(-5px);
-  }
+  // .card-hover {
+  //   transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  // }
+  // .card-hover:hover {
+  //   border-color: rgba(232, 224, 255, 0.82) !important;
+  //   box-shadow: 0 22px 70px rgba(124, 58, 237, 0.22);
+  //   transform: translateY(-5px);
+  // }
 
   .strength-hover {
     transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
@@ -91,9 +91,9 @@ const InfoCard = ({ label, title, description, index = 0 }) => (
     whileInView={{ opacity: 1, x: 0 }}
     viewport={{ once: true, amount: 0.35 }}
     transition={{ duration: 0.82, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-    className="card-hover rounded-2xl p-7  border-2 border-gray-700 "
+    className="group rounded-2xl p-7  border-2 border-gray-700  bg-[#281F3B] hover:border-[#c026d3]/80 hover:bg-[#2F2547] transition-colors duration-300"
     style={{
-      background: "#281F3B",
+      // background: "#281F3B",
       // border: "1px solid rgba(124,58,237,0.15)",
     }}
   >
@@ -122,7 +122,8 @@ const StrengthItem = ({ label, index = 0 }) => (
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
     viewport={{ once: true, amount: 0.4 }}
     transition={{ duration: 0.68, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    className="flex w-full cursor-default items-center gap-4 rounded-xl border border-transparent bg-[#281F3B] px-4 py-1 text-left transition-colors hover:border-[#6C2BFF] md:rounded-3xl md:py-2"
+    // className="flex w-full cursor-default items-center gap-4 rounded-xl border border-gray-600 bg-[#281F3B] hover:bg-[#2F2547] px-4 py-1 text-left transition-colors hover:border-[#2F2547]  md:rounded-3xl md:py-2"
+    className="flex w-full cursor-default items-center gap-4 rounded-xl border border-gray-600 bg-[#281F3B] px-4 py-1 text-left transition-colors hover:border-[#c026d3]/80  hover:bg-[#2F2547] md:rounded-3xl md:py-2"
   >
     <span
       className="w-8 shrink-0 text-base  py-2 sm:py-4 font-bold tracking-[0.10em] bg-brand-gradient text-transparent bg-clip-text"

@@ -411,7 +411,7 @@ export default function Services() {
         {/* Left accent bar behind the card */}
         <span
           aria-hidden="true"
-          className="absolute -left-[7px] bottom-[20%] top-[20%] w-[7px] rounded-l-md bg-gradient-to-b from-[#3a1fa8] to-[#b0179c]"
+          className="absolute -left-[7px] bottom-[20%] top-[20%] w-[7px] rounded-l-md bg-gradient-to-b from-[#3a1fa8] to-[#b0179c] "
         />
 
         <Link

@@ -121,8 +121,8 @@ const globalStyles = `
   }
   .btn-ghost:hover { border-color: rgba(224,64,251,.75); }
 
-  .stat-card { transition: border-color .3s; }
-  .stat-card:hover { border-color: rgba(168,85,247,.55) !important; }
+  // .stat-card { transition: border-color .3s; }
+  // .stat-card:hover { border-color: rgba(168,85,247,.55) !important; }
 
   .why-card, .home-service-card { transition: border-color .3s; }
   .why-card:hover, .home-service-card:hover { border-color: rgba(168,85,247,.55) !important; }
@@ -166,30 +166,137 @@ const Badge = ({ children }) => (
 const mobileFull = [2, 3];  
 
 // ── Service Card ──
-const ServiceCard = ({ title, desc, path = "/services", index = 0 }) => (
-  <MotionCard className="h-full" delay={index * 0.06}>
-    <Link
-  to={path}
-  className="home-service-card flex h-full rounded-2xl border border-transparent bg-[#A855F71A] p-4 text-left sm:p-[18px]"
 
->
-  <div className="flex w-full items-start gap-3">
-    {/* Icon box */}
-    <div
-      className="home-service-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-transparent bg-[linear-gradient(142.64deg,rgba(108,43,255,0.35)_14.66%,rgba(255,46,159,0.35)_84.23%)] text-[#f8f5ff] [&>svg]:h-5 [&>svg]:w-5"
-    >
+const ServiceCard = ({ title, desc, path = "/services", index = 0 }) => {
+  const number = String(index + 1).padStart(2, "0");
+
+  return (
+    <MotionCard className="h-full" delay={index * 0.06}>
+      <Link to={path} className="stat-flip block h-full text-left">
+
+        <div className="stat-flip-inner">
+
+          {/* Front */}
+         <div className="stat-flip-side flex min-h-[150px] rounded-2xl border border-white/5 bg-[#A855F71A] p-4 px-4 sm:p-[18px]">
+
+  <div className="flex w-full flex-row items-center gap-3 md:flex-col md:items-center">
+
+    {/* Icon */}
+    <div className="flex w-14 h-14 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(142.64deg,rgba(108,43,255,0.35)_14.66%,rgba(255,46,159,0.35)_84.23%)] text-[#f8f5ff] [&>svg]:h-5 [&>svg]:w-5">
       <ServiceIcon index={index} />
     </div>
 
-    {/* Text */}
-    <div className="min-w-0 flex-1">
-      <h3 className="text-base font-bold leading-6 text-white sm:text-lg">{title}</h3>
-      <p className="mt-1.5 text-xs leading-5 text-[#c9bdf0] sm:text-sm">{desc}</p>
+    {/* Title + Description */}
+    <div className="min-w-0 flex-1 md:text-center">
+      <h3 className="text-base font-bold leading-6 text-white sm:text-lg">
+        {title} 
+      </h3>
+
+      <p className="mt-2 text-xs leading-5 text-[#c9bdf0] sm:hidden">
+        {desc}
+      </p>
     </div>
+
   </div>
-</Link>
-  </MotionCard>
-);
+</div>
+
+          {/* Back - Desktop only */}
+          <div
+            className="stat-flip-side stat-flip-back hidden min-h-[150px] flex-col justify-center gap-2 rounded-2xl border border-[#A855F7]/60 p-4 text-left sm:flex sm:p-[18px]"
+            style={{
+              background:
+                "linear-gradient(209.07deg, rgba(108,43,255,0.5) 7.02%, rgba(255,46,159,0.45) 97.21%)",
+            }}
+          >
+            <span className="text-2xl font-black text-white">
+              #{number}
+            </span>
+
+            <p className="mt-1.5 text-xs leading-5 text-[#c9bdf0] sm:text-sm">
+              {desc}
+            </p>
+          </div>
+
+        </div>
+      </Link>
+    </MotionCard>
+  );
+};
+
+
+const WhyChooseCard = ({ item, index }) => {
+  const number = String(index + 1).padStart(2, "0");
+
+  return (
+    <MotionCard delay={index * 0.06} className="why-item relative h-full">
+      {/* MOBILE / TOUCH: poora content hamesha nazar aata hai */}
+      <div
+        className="flex h-full min-h-[130px] flex-col gap-2 rounded-[14px] border border-white/5 p-4 text-left [@media(hover:hover)]:hidden"
+        style={{ background: item.bg ?? "#FFFFFF1A" }}
+      >
+       <div
+  className={`flex gap-3 ${
+    index === 2 || index === 3
+      ? "flex-col items-start"
+      : "items-center "
+  }`}
+>
+  <div
+    className="why-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+    style={{ boxShadow: "0 0 22px rgba(251, 64, 133, 0.35)" }}
+  >
+    <WhyIcon text={item.text} />
+  </div>
+          <h3 className="text-[10px] font-bold leading-5 tracking-wide text-white">
+            {item.text}
+          </h3>
+        </div>
+
+        <p className="text-[9px] font-normal leading-5 text-[#c9bdf0]  ">
+          {item.description}
+        </p>
+      </div>
+
+      {/* DESKTOP (mouse hover): flip card */}
+      <div className="stat-flip hidden h-full [@media(hover:hover)]:block">
+        <div className="stat-flip-inner">
+          {/* Front */}
+          <div
+            className="stat-flip-side flex h-full min-h-[130px] flex-col justify-center gap-3 rounded-[14px] border border-white/5 p-4"
+            style={{ background: item.bg ?? "#FFFFFF1A" }}
+          >
+            <div className="flex flex-col items-center gap-3">
+              <div
+                className="why-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+                style={{ boxShadow: "0 0 22px rgba(224,64,251,0.35)" }}
+              >
+                <WhyIcon text={item.text} />
+              </div>
+              <h3 className="text-center text-base font-bold leading-6 tracking-wide text-white">
+                <span>{index + 1}. </span>
+                {item.text}
+              </h3>
+            </div>
+          </div>
+
+          {/* Back */}
+          <div
+            className="stat-flip-side stat-flip-back flex min-h-[130px] flex-col justify-center gap-2 rounded-[14px] border border-[#A855F7]/60 p-4"
+            style={{
+              background:
+                "linear-gradient(209.07deg, rgba(108,43,255,0.5) 7.02%, rgba(255,46,159,0.45) 97.21%), #1a0d36",
+            }}
+          >
+            <span className="text-2xl font-black text-white">#{number}</span>
+            <p className="text-sm font-normal leading-5 text-[#c9bdf0]">
+              {item.description}
+            </p>
+          </div>
+        </div>
+      </div>
+    </MotionCard>
+  );
+};
 
 function ServiceIcon({ index }) {
   const common = {
@@ -354,7 +461,7 @@ function AnimatedStat({ value, label, delay = 0 }) {
   }, [numericValue, delay, prefersReducedMotion]);
 
   return (
-    <div className="stat-card flex min-h-[88px] items-center justify-center gap-2 px-4 py-2 text-left sm:min-h-[98px] sm:text-center">
+    <div className="flex min-h-[88px] items-center justify-center gap-2 px-4 py-2 text-left sm:min-h-[98px] sm:text-center">
       <span className="mb-2">
         <svg width="26" height="27" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M20 6L9 17L4 12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#7B0043"/>
@@ -480,10 +587,10 @@ export default function Home() {
   ];
 
   const services = [
-    { title: "Content Strategy & Brand Positioning", path: "/content-strategy", desc: "Data-driven content systems that align with your brand goals.", image: galleryBrandSprint },
-    { title: "Social Media Growth & Management", path: "/social-media-management", desc: "End-to-end social presence planning, creation, engagement..", image: gallerySocialMedia },
+    { title: "Content Strategy ", path: "/content-strategy", desc: "Data-driven content systems that align with your brand goals.", image: galleryBrandSprint },
+    { title: "Social Media Growth ", path: "/social-media-management", desc: "End-to-end social presence planning, creation, engagement..", image: gallerySocialMedia },
     { title: "Copywriting", path: "/copywriting", desc: "High-converting copy for websites, ads, landing and social media that drives action. ", image: galleryContentScripts },
-    { title: "Script writing & Video Content ", path: "/scriptwriting", desc: "Scripts and concepts engineered for retention and conversion.", image: galleryScriptwriting },
+    { title: "Script writing", path: "/scriptwriting", desc: "Scripts and concepts engineered for retention and conversion.", image: galleryScriptwriting },
     { title: "Paid Advertising", path: "/paid-advertising", desc: "Meta, Google, and TikTok campaigns built for measurable ROI.", image: galleryAdCreative },
     { title: "SEO Content", path: "/seo-content", desc: "Search-optimized content that ranks, attracts, and converts.", image: gallerySeo },
   ];
@@ -838,12 +945,12 @@ const spans = [
               <p className="text-[11px] font-semibold text-white sm:text-3xl">Real Results. Real Impact.</p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-5 sm:gap-[141px] md:grid-cols-3 ">
+            <div className="grid grid-cols-1 gap-5 sm:gap-[141px] md:grid-cols-3">
               {results.map((r) => (
                <MotionCard
             key={r.label}
             delay={results.indexOf(r) * 0.08}
-            className="stat-card mx-auto flex min-h-[377px] w-full max-w-[263px] flex-col items-center gap-[10px] rounded-[24px] border-2 border-white/10 p-6 text-center sm:mx-0 sm:min-h-[406px] sm:max-w-none sm:rounded-xl sm:border-0 sm:px-6 sm:py-8"
+            className="stat-card mx-auto flex min-h-[377px] w-full   max-w-[263px] flex-col items-center gap-[10px] rounded-[24px]  p-6 text-center sm:mx-0 sm:min-h-[406px] sm:max-w-none sm:rounded-xl  sm:px-6 sm:py-8 "
             style={{
               background:
                 "linear-gradient(209.07deg, rgba(108, 43, 255, 0.2) 7.02%, rgba(255, 46, 159, 0.2) 97.21%)",
@@ -908,63 +1015,19 @@ const spans = [
             </Reveal>
 
          
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-12">
-      {whyItems.map((w, index) => {
-        const full = mobileFull.includes(index);
+   <div className="grid grid-cols-2 gap-3 lg:grid-cols-12">
+  {whyItems.map((w, index) => {
+    const full = mobileFull.includes(index);
 
-        return (
-          <MotionCard
-            key={w.text}
-            delay={index * 0.06}
-            className={`why-item relative ${
-              full ? "col-span-2" : "col-span-1"
-            } sm:col-span-1 ${spans[index]}`}
-          >
-            <div
-              className={`why-card flex h-full flex-col gap-2 rounded-[14px] sm:p-4 ${
-                full ? "p-4" : "p-3"
-              }`}
-              style={{
-            background: w.bg ?? "#FFFFFF1A",
-            border: "1px solid rgba(255,255,255,0.04)",
-          }}
-        >
-          <div
-            className={`flex gap-2 sm:flex-row sm:items-center sm:gap-3 ${
-              full ? "flex-col items-start" : "items-center"
-            }`}
-          >
-            <div
-              className={`why-icon flex shrink-0 items-center justify-center sm:h-9 sm:w-9 ${
-                full ? "h-10 w-10" : "h-9 w-9"
-              }`}
-              style={{
-                boxShadow: "0 0 22px rgba(224,64,251,0.35)",
-              }}
-            >
-              <WhyIcon text={w.text} />
-            </div>
-
-            <h3
-              className={`font-bold tracking-wide text-white sm:text-base sm:leading-6 ${
-                full ? "text-[12px] leading-6" : "text-[10px]"
-              }`}
-            >
-              <span className="hidden sm:inline">{index + 1}. </span>
-              {w.text}
-            </h3>
-          </div>
-
-          {/* Description */}
-          <p
-            className={`font-normal text-[#94A3B8] sm:text-sm sm:leading-5 ${
-              full ? "text-[11px] leading-6" : "text-[8px] leading-4"
-            }`}
-          >
-            {w.description}
-          </p>
-        </div>
-      </MotionCard>
+    return (
+      <div
+        key={w.text}
+        className={`${
+          full ? "col-span-2" : "col-span-1"
+        } sm:col-span-1 ${spans[index]}`}
+      >
+        <WhyChooseCard item={w} index={index} />
+      </div>
     );
   })}
 </div>

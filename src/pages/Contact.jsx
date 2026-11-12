@@ -11,11 +11,14 @@ const formspreeEndpoint = "https://formspree.io/f/xbdbjrgw";
 const recipientEmail = "nuzhatqureshi.uae@gmail.com";
 
 const socials = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/nuzhat-rasheed967/", icon: LinkedInIcon },
   { name: "Instagram", href: "https://www.instagram.com/nuzhat_qureshii?igsh=a2k1bDk3dGhycXlr", icon: InstagramIcon },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/nuzhat-rasheed967/", icon: LinkedInIcon },
   { name: "Twitter", href: "https://x.com/Nuzhat_Qureshii", icon: TwitterIcon },
   { name: "Facebook", href: "https://www.facebook.com/share/1Cc2wVqx8J/", icon: FacebookIcon },
+  { name: "TikTok", href: "https://www.tiktok.com/@nuzhat_qureshii?_r=1&_t=ZS-9310UsTL9bI", icon: TikTokIcon },
+  { name: "YouTube", href: "https://www.youtube.com/@nuzhat_qureshii", icon: YouTubeIcon },
 ];
+
 
 const pageStyles = `
   @keyframes fadeUp {
@@ -113,7 +116,7 @@ export default function Contact() {
   <style>{pageStyles}</style>
 
   <Reveal as="section" className="relative  px-0 pb-14 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
-    {/* <Glow className="glow-float-reverse left-[-120px] top-1/2 h-[260px] w-[260px] bg-[#7c3aed] sm:left-[120px] sm:h-[360px] sm:w-[360px]" /> */}
+    <Glow className="top-14 h-[160px] w-[160px]  opacity-2 bg-[#FF2E9F] sm:left-[650px] sm:h-[160px] sm:w-[200px]" />
 
     <div className="relative  z-10 mx-auto w-full max-w-6xl pt-10 sm:pt-[70px]">
       {/* Heading */}
@@ -244,7 +247,7 @@ export default function Contact() {
                   rel="noreferrer"
                   aria-label={social.name}
                   title={social.name}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A855F7] bg-gray-800 sm:h-14 sm:w-14"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#A855F7] bg-gray-800 icon-theme  sm:h-12 sm:w-12"
                 >
                   {social.icon()}
                 </a>
@@ -308,10 +311,29 @@ function TwitterIcon() {
 function FacebookIcon() {
   return <SmallIcon path="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z" />;
 }
+function YouTubeIcon(){
+  return <SmallIcon path="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />;
+} 
+
+function TikTokIcon() {
+  return <SmallIcon path="M16.6 2c.3 2.4 1.7 4.1 4.1 4.3v3.4a7.7 7.7 0 0 1-4-1.2v6.6c0 4.3-2.8 6.9-6.7 6.9-3.8 0-6.7-2.8-6.7-6.4 0-3.9 3-6.5 7.4-6.2v3.5c-2-.3-3.7.6-3.7 2.6 0 1.6 1.3 2.8 3 2.8 1.9 0 3-1.2 3-3.5V2h3.6Z" />;
+}
+
+// const YouTubeIcon = () => (
+//  <svg width="19" height="13" viewBox="0 0 19 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+// <path d="M7.53825 8.89731L7.53765 3.70414L12.6712 6.30969L7.53825 8.89731ZM18.81 2.80424C18.81 2.80424 18.6242 1.53064 18.0548 0.969791C17.3322 0.233354 16.5223 0.229881 16.1512 0.187139C13.4924 -2.71201e-06 9.50416 0 9.50416 0H9.49584C9.49584 0 5.50763 -2.71201e-06 2.84881 0.187139C2.47713 0.229881 1.66785 0.233354 0.944658 0.969791C0.375252 1.53064 0.189998 2.80424 0.189998 2.80424C0.189998 2.80424 0 4.30022 0 5.79562V7.19803C0 8.69401 0.189998 10.1894 0.189998 10.1894C0.189998 10.1894 0.375252 11.463 0.944658 12.0239C1.66785 12.7603 2.61725 12.7372 3.04 12.814C4.56 12.9561 9.5 13 9.5 13C9.5 13 13.4924 12.9942 16.1512 12.8071C16.5223 12.7638 17.3322 12.7603 18.0548 12.0239C18.6242 11.463 18.81 10.1894 18.81 10.1894C18.81 10.1894 19 8.69401 19 7.19803V5.79562C19 4.30022 18.81 2.80424 18.81 2.80424Z" fill-rule="evenodd" clip-rule="evenodd" fill="#B8B8D0"/>
+// </svg>
+// );
+// const TikTokIcon = () => (
+//   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+//     <path d="M16.6 2c.3 2.4 1.7 4.1 4.1 4.3v3.4a7.7 7.7 0 0 1-4-1.2v6.6c0 4.3-2.8 6.9-6.7 6.9-3.8 0-6.7-2.8-6.7-6.4 0-3.9 3-6.5 7.4-6.2v3.5c-2-.3-3.7.6-3.7 2.6 0 1.6 1.3 2.8 3 2.8 1.9 0 3-1.2 3-3.5V2h3.6Z"/>
+//   </svg>
+// );
+
 
 function SmallIcon({ path }) {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="20" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d={path} />
     </svg>
   );

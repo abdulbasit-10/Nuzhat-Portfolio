@@ -91,3 +91,41 @@ body {
   color: #f8f5ff !important;
   box-shadow: none !important;
 }
+
+
+/* Card Animation */
+
+.stat-flip {
+  perspective: 1200px;
+}
+
+.stat-flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .stat-flip:hover .stat-flip-inner,
+  .stat-flip:focus-visible .stat-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.stat-flip-side {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.stat-flip-back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-flip-inner {
+    transition-duration: 0.01ms;
+  }
+}
