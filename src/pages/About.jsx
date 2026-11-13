@@ -1,4 +1,4 @@
-import founderImage from "../assets/portfolio/founder-portrait.jpeg";
+import founderImage from "../assets/portfolio/nuzhatHeroImage.jpg";
 import ScaleCta from "../components/ScaleCta";
 import { motion as Motion } from "framer-motion";
 import { Reveal } from "../components/MotionPrimitives";

@@ -30,7 +30,14 @@
   background: linear-gradient(180deg, #6c2bff, #ff2e9f);
   border-radius: 999px;
 }
-
+@keyframes borderSweep {
+  0%   { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
+}
+@keyframes lineSweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
 html {
   background: var(--color-background);
   scrollbar-width: thin;

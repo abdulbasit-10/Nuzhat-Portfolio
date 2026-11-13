@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import nuzhatimage from "../assets/portfolio/nuzhatimg.jpeg";
+import nuzhatimage from "../assets/portfolio/nuzhatHeroImage.jpeg";
 // import founderImage from "../assets/portfolio/founder-portrait.jpeg";
 // import profileImage from "../assets/portfolio/profile.png";
 import heroImage from "../assets/portfolio/heroimage.jpeg";
@@ -580,7 +580,7 @@ const TestimonialCard = ({ image, initials, name, role, quote, featured = false 
 
 export default function Home() {
   const stats = [
-    { value: "5+", label: "Years Experience" },
+    { value: "5+", label: "Years of Experience" },
     { value: "900+", label: "Scripts Created" },
     { value: "3.5x", label: "Brand Growth Delivered" },
     { value: "80%", label: "Organic Traffic Growth" },
@@ -772,13 +772,13 @@ const spans = [
     <div className="relative z-10 mx-auto w-full max-w-[1199px]  lg:h-[499px]">
       <div className="grid w-full grid-cols-[42%_minmax(0,1fr)] items-center gap-x-5 sm:gap-x-8 lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-[118px]">
         {/* Image: left on mobile, right on desktop */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-full shadow-[0px_0px_100px_0px_#FF2E9F4D] lg:col-start-2 lg:row-start-1 lg:h-[460px] lg:w-[460px] lg:mb-4 lg:max-w-none lg:justify-self-left">
-    <img
+       <div className="relative aspect-square w-full overflow-hidden rounded-full shadow-[0px_0px_100px_0px_#FF2E9F4D] lg:col-start-2 lg:row-start-1 lg:h-[460px] lg:w-[460px] lg:mb-4 lg:max-w-none lg:justify-self-start">
+      <img
       src={heroImage}
       alt="Nuzhat Qureshi recording a podcast"
-      className="absolute inset-0 h-full w-full object-cover"
+      className="absolute inset-0 h-full w-full object-cover object-fit"
     />
-  </div>
+</div>
 
         {/* Text column: "contents" on mobile so each item joins the grid */}
         <div className="contents text-left lg:col-start-1 lg:row-start-1 lg:flex lg:min-w-0 lg:flex-col lg:justify-center">
@@ -839,7 +839,7 @@ const spans = [
           <img
             src={nuzhatimage}
             alt="Nuzhat Qureshi portrait"
-            className=" h-[200px] w-[200px] sm:h-[300px] sm:w-[300px]  md:h-[600px] md:w-[600px] object-cover"
+            className=" h-[160px] w-[160px] sm:h-[300px] sm:w-[300px]  md:h-[500px] md:w-[500px] object-cover "
           />
         </div>
       </div>

@@ -499,12 +499,14 @@ export default function Services() {
   </div>
 
   {/* Timeline */}
-  <div className="relative mb-16 mt-20">
+ <div className="relative mb-16 mt-20">
   {/* Horizontal line behind the circles (desktop only) */}
   <div
     aria-hidden="true"
-    className="absolute left-[10%] right-[10%] top-8 hidden h-px bg-[linear-gradient(90deg,rgba(108,43,255,0.4)_0%,#FFFFFF_100%)] lg:block"
-  />
+    className="absolute left-[10%] right-[10%] top-8 hidden h-px overflow-hidden bg-[linear-gradient(90deg,rgba(108,43,255,0.4)_0%,#FFFFFF_100%)] lg:block"
+  >
+    <span className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-[#d4bfff] to-transparent animate-[lineSweep_2.5s_linear_infinite]" />
+  </div>
 
   <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-8">
     {processSteps.map((step, i) => (
@@ -517,8 +519,14 @@ export default function Services() {
         className="relative flex flex-row items-center lg:flex-col"
       >
         {/* Number circle: right side on mobile, top on desktop */}
-        <div className="relative z-10 order-3 flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[#6d3fd0]/40 bg-[#381783] text-sm font-bold text-white shadow-[0_0_22px_6px_rgba(109,40,217,0.45)] lg:order-1 lg:h-[63px] lg:w-[63px] lg:text-lg">
-          {step.num}
+        <div
+          className="relative z-10 order-3 flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full p-[1.5px] shadow-[0_0_22px_6px_rgba(109,40,217,0.45)] lg:order-1 lg:h-[63px] lg:w-[63px]
+                     bg-[linear-gradient(90deg,rgba(109,63,208,0.35)_0%,rgba(109,63,208,0.35)_42%,#d4bfff_50%,rgba(109,63,208,0.35)_58%,rgba(109,63,208,0.35)_100%)]
+                     bg-[length:300%_100%] animate-[borderSweep_2.5s_linear_infinite]"
+        >
+          <div className="flex h-full w-full items-center justify-center rounded-full bg-[#381783] text-sm font-bold text-white lg:text-lg">
+            {step.num}
+          </div>
         </div>
 
         {/* Connector: horizontal on mobile, vertical on desktop */}
