@@ -156,15 +156,27 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Services */}
-        <div>
+              {/* Services */}
+            <div className="hidden md:block">
+              <h3 className="text-[#e8e0ff] font-bold text-base mb-5">Services</h3>
+              {serviceLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className="block text-[#B8B8D0] text-sm font-semibold mb-4 hover:text-[#a855f7] transition-colors"
+                >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+              {/* <div >
           <h3 className="text-[#e8e0ff] font-bold text-base mb-5">Services</h3>
           {serviceLinks.map((link) => (
             <Link key={link.path} to={link.path} className="block text-[#B8B8D0] text-sm font-semibold mb-4 hover:text-[#a855f7] transition-colors">
               {link.label}
             </Link>
           ))}
-        </div>
+        </div>  */}
 
         {/* Contact */}
         {/* <div className="lg:pl-4">
