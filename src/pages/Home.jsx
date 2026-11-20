@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import nuzhatimage from "../assets/portfolio/nuzhatHeroImage.jpeg";
 // import founderImage from "../assets/portfolio/founder-portrait.jpeg";
 // import profileImage from "../assets/portfolio/profile.png";
-import heroImage from "../assets/portfolio/heroimage.jpeg";
+import heroImage from "../assets/portfolio/heroimage.png";
 import galleryBrandSprint from "../assets/portfolio/gallery-brand-sprint.jpg";
 import gallerySocialMedia from "../assets/portfolio/gallery-instagram-carousel.jpg";
 import galleryAdCreative from "../assets/portfolio/gallery-ad-creative-meta.jpg";
@@ -776,7 +776,7 @@ const spans = [
       <img
       src={heroImage}
       alt="Nuzhat Qureshi recording a podcast"
-      className="absolute inset-0 h-full w-full object-cover object-fit"
+      className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
     />
 </div>
 
@@ -839,7 +839,7 @@ const spans = [
           <img
             src={nuzhatimage}
             alt="Nuzhat Qureshi portrait"
-            className=" h-[160px] w-[160px] sm:h-[300px] sm:w-[300px]  md:h-[500px] md:w-[500px] object-cover "
+            className=" h-full w-full object-cover object-[50%_20%]"
           />
         </div>
       </div>
