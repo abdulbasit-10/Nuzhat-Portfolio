@@ -922,8 +922,6 @@ const spans = [
               </p>
             </Reveal>
 
-
-
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s, index) => <ServiceCard key={s.title} {...s} index={index} />)}
             </div>
